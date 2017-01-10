@@ -25,3 +25,11 @@ If you want to save the connected model to a Model.bim file, choose "Save As..."
 
 ### Deployment
 If you want to deploy the currently loaded model to a new database, or overwrite an existing database with the model changes (for example when loading from a Model.bim file), use the Deployment Wizard under "Model" > "Deploy...". The wizard will guide you through the deployment process, and allow you to choose which areas of the model to deploy. More information can be found [here](https://github.com/otykier/TabularEditor/wiki/Advanced-features#deployment-wizard).
+
+## Hierarchical display
+## Editing properties
+## Duplicate objects and batch renamings
+## Drag and drop objects
+## Working with Perspectives and Translations
+## Perspectives/Translations within object context
+## Undo/Redo support
