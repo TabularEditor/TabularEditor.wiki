@@ -61,5 +61,17 @@ Notice how the display folder property of every single object below the folder i
 (This works with translations too!)
 
 ## Working with Perspectives and Translations
+You can add/edit existing perspectives and translations (cultures), by clicking the Model node in the Explorer Tree, and locating the relevant properties at the bottom of the property grid.
+
+On the toolbar near the top of the screen, you can choose which perspective and/or translation to "simulate". Choosing a perspective will hide all objects that are not included in that perspective, while choosing a translation will show all objects in the tree using the translated names and display folders. When hitting F2 to change the names of objects/display folders or when dragging objects around in the tree, the changes will only apply to the selected translation.
+
 ## Perspectives/Translations within object context
+When one or more objects are selected in the tree, you will find 4 special property collections within the Property Grid:
+
+* **Captions**, **Descriptions** and **Display Folders** shows a list of all cultures in the model, with the translated names, descripions and display folders respectively of the selected objects for each culture.
+* **Perspectives** shows a list of all perspectives in the model, with an indication of whether or nor the selected objects belong to each perspective.
+
+You can use these collections in the Property Grid to change the translations and perspective inclusions for one or more objects at at time.
+
 ## Undo/Redo support
+Any change you make in Tabular Editor can be undone using CTRL+Z and subsequently redone using CTRL+Y. There is no limit to the number of operations that can be undone, but the stack is reset when you open a Model.bim file or load a model from a database.
