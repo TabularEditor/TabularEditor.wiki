@@ -27,9 +27,39 @@ If you want to save the connected model to a Model.bim file, choose "Save As..."
 If you want to deploy the currently loaded model to a new database, or overwrite an existing database with the model changes (for example when loading from a Model.bim file), use the Deployment Wizard under "Model" > "Deploy...". The wizard will guide you through the deployment process, and allow you to choose which areas of the model to deploy. More information can be found [here](https://github.com/otykier/TabularEditor/wiki/Advanced-features#deployment-wizard).
 
 ## Hierarchical display
+Objects of the loaded model are shown in the Explorer Tree, on the left side of the screen. By default, visible tables of the model are shown. Below each table, you will find the measures, columns and hierarchies contained. These objects are shown in their respective display folders, similar to how end-users would see them in client tools.
+
+![](https://raw.githubusercontent.com/otykier/TabularEditor/master/Documentation/Main%20UI.png)
+
+Use the buttons immediately above the Explorer Tree, to toggle invisible objects, display folders, measures, columns and hierarchies, or to filter objects by name. You can rename an object by selecting it in then hitting F2. This also works for display folders. If you double-click a measure or calculated column, you may edit its [DAX expression](https://github.com/otykier/TabularEditor/wiki/Advanced-features#dax-expression-editor). Right-clicking will show a context menu, providing a range of handy shortcuts for operations such as setting visibility, perspective inclusion, adding columns to a hierarchy, etc.
+
 ## Editing properties
+The Property Grid on the lower right side of the screen, shows most of the properties for the object(s) selected in the Explorer Tree. If you select multiple objects at once, the Property Grid lets you simultaneously edit properties for the selected objects. This is useful for example when setting the Format String property. Examples of properties you can set through the Property Grid:
+
+* Name (you can rename objects directly in the Explorer Tree by hitting F2)
+* Description
+* Display Folder (can also be renamed directly in the Explorer Tree, also [drag/drop](https://github.com/otykier/TabularEditor/wiki/Features-at-a-glance#drag-and-drop-objects))
+* Hidden (can be set for multiple objects through the right-click context menu in the Explorer Tree)
+* Format String
+
+Different properties exist, depending on what kind of object was selected.
+
 ## Duplicate objects and batch renamings
+The right-click context menu in the Explorer Tree lets you duplicate measures and columns. The duplicated objects will have their names suffixed by "copy". Furthermore, you can perform batch renames by selecting multiple objects and right-clicking in the Explorer Tree.
+
+![](https://github.com/otykier/TabularEditor/blob/master/Documentation/BatchRename.png)
+
+You may use RegEx for your renamings, and optionally choose whether translations should be renamed as well.
+
 ## Drag and drop objects
+By far the most useful feature of Tabular Editor, when working on models with many measures/columns organised in display folders. Check out the animation below:
+
+![](https://github.com/otykier/TabularEditor/blob/master/Documentation/DragDropFolders.gif)
+
+Notice how the display folder property of every single object below the folder is changed, when the entire folder is dragged. No more going over measures/columns one-by-one, to change the display folder structure. What you see is what you get.
+
+(This works with translations too!)
+
 ## Working with Perspectives and Translations
 ## Perspectives/Translations within object context
 ## Undo/Redo support
