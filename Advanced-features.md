@@ -1,4 +1,3 @@
-# Advanced features
 In addition to the features mentioned in the [Features at a glance](https://github.com/otykier/TabularEditor/wiki/Features-at-a-glance) article, Tabular Editor also supports the following features for advanced usage:
 
 * View table partition definitions
