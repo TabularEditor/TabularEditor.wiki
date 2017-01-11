@@ -1,5 +1,3 @@
-# FAQ
-
 ### Why do we need yet another tool for SSAS Tabular?
 Working with Analysis Services Tabular, you may already be familiar with SQL Server Data Tools (Visual Studio), [DAX Editor](https://www.sqlbi.com/tools/dax-editor/), [DAX Studio](https://www.sqlbi.com/tools/dax-studio/), [BISM Normalizer](http://bism-normalizer.com/) and [BIDSHelper](https://bidshelper.codeplex.com/). These are all excellent tools, each with their own purposes. Tabular Editor is not intended to replace any of these tools, but should rather be seen as a supplement to them. Please view the [Features at a glance](https://github.com/otykier/TabularEditor/wiki/Features-at-a-glance) article, to see why Tabular Editor is justified.
 
