@@ -1,4 +1,3 @@
-# Features at a glance
 The following article will give you a quick overview of the most important features of Tabular Editor. Click an item on the list below for additional details:
 
 * [Load/save Model.bim files](https://github.com/otykier/TabularEditor/wiki/Features-at-a-glance#loadsave-modelbim-files)
