@@ -10,4 +10,5 @@ Tabular Editor uses the [Tabular Object Model](https://msdn.microsoft.com/en-us/
 * [Getting Started](https://github.com/otykier/TabularEditor/wiki/Getting-Started)
 * [Features at a Glance](https://github.com/otykier/TabularEditor/wiki/Features-at-a-glance)
 * [Advanced Features](https://github.com/otykier/TabularEditor/wiki/Advanced-Features)
+* [Advanced Scripting](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting)
 * [FAQ](https://github.com/otykier/TabularEditor/wiki/FAQ)
