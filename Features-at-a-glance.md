@@ -26,9 +26,13 @@ If you want to save the connected model to a Model.bim file, choose "Save As..."
 If you want to deploy the currently loaded model to a new database, or overwrite an existing database with the model changes (for example when loading from a Model.bim file), use the Deployment Wizard under "Model" > "Deploy...". The wizard will guide you through the deployment process, and allow you to choose which areas of the model to deploy. More information can be found [here](https://github.com/otykier/TabularEditor/wiki/Advanced-features#deployment-wizard).
 
 ## Hierarchical display
-Objects of the loaded model are shown in the Explorer Tree, on the left side of the screen. By default, visible tables of the model are shown. Below each table, you will find the measures, columns and hierarchies contained. These objects are shown in their respective display folders, similar to how end-users would see them in client tools.
+Objects of the loaded model are shown in the Explorer Tree, on the left side of the screen. By default, all object types (visible tables, roles, relationships, etc.) are shown. If you only want to see tables, measures, columns and hierarchies, go to the "View" menu and toggle off "Show all object types".
 
-![](https://raw.githubusercontent.com/otykier/TabularEditor/master/Documentation/Main%20UI.png)
+![](https://raw.githubusercontent.com/otykier/TabularEditor/master/Documentation/AllObjectTypes.png)
+
+Expanding a table in the "Tables" group, you will find the measures, columns and hierarchies contained in the table presented in their respective display folders by default. This way, objects are arranged similar to how end-users would see them in client tools:
+
+![](https://raw.githubusercontent.com/otykier/TabularEditor/master/Documentation/DisplayFolders.png)
 
 Use the buttons immediately above the Explorer Tree, to toggle invisible objects, display folders, measures, columns and hierarchies, or to filter objects by name. You can rename an object by selecting it in then hitting F2. This also works for display folders. If you double-click a measure or calculated column, you may edit its [DAX expression](https://github.com/otykier/TabularEditor/wiki/Advanced-features#dax-expression-editor). Right-clicking will show a context menu, providing a range of handy shortcuts for operations such as setting visibility, perspective inclusion, adding columns to a hierarchy, etc.
 
