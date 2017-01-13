@@ -9,5 +9,7 @@ Working with Analysis Services Tabular, you may already be familiar with SQL Ser
 ### Why isn't Tabular Editor available as a plug-in for Visual Studio?
 While a better user experience for working with Tabular Models inside Visual Studio would definitely be appreciated, a stand-alone tool provides some benefits over a plug-in: First of all, you **don't need a Visual Studio/SSDT installation to use Tabular Editor**. Tabular Editor only requires the AMO libraries, which is quite a small installation compared to VS. Secondly, TabularEditor.exe can be executed with command-line options for deployment, scripting, etc., which would not be possible in a .vsix (plug-in) project.
 
+Also worth mentioning: Tabular Editor can be downloaded as a standalone .exe file, meaning you do not need to install anything (provided you already have the [prerequisites](https://github.com/otykier/TabularEditor/wiki#prerequisites)). In other words, you can run Tabular Editor without having admin rights on your Windows machine.
+
 ### What features are planned for upcoming releases?
 You can view the current roadmap [here](https://github.com/otykier/TabularEditor/blob/master/Documentation/Roadmap.md).
