@@ -8,7 +8,7 @@ In addition to the features mentioned in the [Features at a glance](https://gith
 * [Scripting/referencing objects as DAX/TMSL/TOM(C#)](https://github.com/otykier/TabularEditor/wiki/Advanced-features#scriptingreferencing-objects)
 * [Deployment Wizard supporting partial deployment](https://github.com/otykier/TabularEditor/wiki/Advanced-features#deployment-wizard)
 * [Command-line deployment](https://github.com/otykier/TabularEditor/wiki/Advanced-features#command-line-deployment)
-* [Metadata Backup]
+* [Metadata Backup](https://github.com/otykier/TabularEditor/wiki/Advanced-features#metadata-backup)
 
 ## Roles and Row-Level Security
 As of version 2.1, Roles are now visible in the Explorer Tree. You can right-click the tree to create new roles, delete or duplicate existing roles. Since you cannot set the members of a role through Tabular Editor (you would have to use Management Studio for that), the [Deployment Wizard]() does not deploy role members by default.
