@@ -22,9 +22,13 @@ Of course, you can also view the filters across all tables in one particular rol
 ![](https://raw.githubusercontent.com/otykier/TabularEditor/master/Documentation/RLSRoleContext.png)
 
 ## View Table Partitions
+TODO
 ## DAX Expression Editor
+TODO
 ## Script Editor
+TODO (For now, please view [this article](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting))
 ## Custom Actions
+TODO (For now, please view [this section](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting#creating-custom-actions)
 ## Scripting/referencing objects
 You can use drag-and-drop functionality, to script out objects in the following ways:
 
@@ -35,7 +39,40 @@ Dragging an object (measure, column or table) into the DAX expression editor, wi
 
 Dragging an object to the Advanced Script editor, will insert the C# code necessary to access the object through the TOM tree.
 ## Deployment Wizard
+Tabular Editor comes with a deployment wizard that provides a few benefits compared to deploying from SSDT - especially when deploying to an existing database. After choosing a server and a database to deploy to, you have the following options for the deployment at hand:
+
+![Deployment Wizard](https://raw.githubusercontent.com/otykier/TabularEditor/master/Documentation/Deployment.png)
+
+Leaving the "Deploy Connections" box unchecked, will make sure that all the data sources on the target database stay untouched. You will get an error if your model contains one or more tables with a data source, that does not already exist in the target database.
+
+Similarly, leaving out "Deploy Table Partitions", will make sure that existing partitions on your tables are not changed, leaving the data in the partitions intact.
+
+When the "Deploy Roles" box is checked, the roles in the target database will be updated to reflect what you have in the loaded model, however if the "Deploy Role Members" is unchecked, the members of each role will be unchanged in the target database.
 ## Command-line Deployment
+You can use the command line for automated deployment. All deployment options that are available through the GUI, are also available through the command line.
+
+#### Deployment Examples
+
+`TabularEditor.exe c:\Projects\Model.bim`
+
+Opens the Tabular Editor GUI and loads the specified Model.bim file (without deploying anything).
+
+`TabularEditor.exe c:\Projects\Model.bim -deploy localhost AdventureWorks`
+
+Deploys the specified Model.bim file to the SSAS instance running on localhost, overwriting or creating the AdventureWorks database. The GUI will not be loaded.
+
+By default, partitions, data sources and roles will not be overwritten in the target database. This behaviour can be changed by adding one or more of the following switches to the command above:
+
+* `-P` Overwrite **p**artitions
+* `-C` Overwrite **c**onnections (data sources)
+* `-R` Overwrite **r**oles
+* `-M` Overwrite role **m**embers
+
+#### Note
+Since TabularEditor.exe is a Windows Forms application, running it from the command line will execute the application in a different thread, returning control to the caller immediately. This may cause issues when running deployments as part of a batch job where you need to await succesful deployment before proceeding with the job. If you experience these issues, use `start /wait` to let TabularEditor finish its job before returning control to the caller:
+
+`start /wait TabularEditor.exe c:\Projects\Model.bim -deploy localhost AdventureWorks`
+
 ## Metadata Backup
 If you wish, Tabular Editor can automatically save a backup copy of the existing model metadata, prior to each save (when connected to an existing database) or deployment. This is useful if you're not using Version Control software, but still need to rollback to a previous version of your model.
 
