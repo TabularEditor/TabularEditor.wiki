@@ -18,7 +18,7 @@ Hitting CTRL+SHIFT+O lets you open a Tabular Model directly from a Tabular Datab
 
 ![](https://github.com/otykier/TabularEditor/blob/master/Documentation/Connect.png)
 
-The dialog shown also lets you connect to Azure Analysis Services instances. The "Local Instance" dropdown, may be used to browse and connect to any running instances of Power BI Desktop or Visual Studio Integrated Workspaces. Note that although Tabular Editor can make changes to a Power BI model through the TOM, this is not supported by Microsoft and may corrupt your .pbix file. Proceed at your own risk!
+The dialog shown also lets you connect to Azure Analysis Services instances. The "Local Instance" dropdown, may be used to browse and connect to any running instances of Power BI Desktop or Visual Studio Integrated Workspaces. **Note that although Tabular Editor can make changes to a Power BI model through the TOM, this is not supported by Microsoft and may corrupt your .pbix file. Proceed at your own risk!**
 
 Any time you press CTRL+S after the database has been loaded, the database will be updated with any changes you've made in Tabular Editor. Client tools (Excel, Power BI, DAX Studio, etc.) should be able to immediately view the changes in the database after this. Note that you may need to manually recalculate objects in the model, depending on the changes made, to successfully query the model.
 
