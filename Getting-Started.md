@@ -4,7 +4,7 @@ Load a Model.bim file by choosing the Open > From File... option in the File men
 
 ![Connecting to an already deployed Tabular Model](https://github.com/otykier/TabularEditor/blob/master/Documentation/Connect.png)
 
-This also works with the new Azure Analysis Services PaaS. The "Local Instance" dropdown, may be used to browse and connect to any running instances of Power BI Desktop or Visual Studio Integrated Workspaces. Note however, that there are some limitations when saving changes to these kind of instances.
+This also works with the new Azure Analysis Services PaaS. The "Local Instance" dropdown, may be used to browse and connect to any running instances of Power BI Desktop or Visual Studio Integrated Workspaces. **Note that although Tabular Editor can make changes to a Power BI model through the TOM, this is not supported by Microsoft and may corrupt your .pbix file. Proceed at your own risk!**
 
 After clicking "OK", you will be presented with a list of databases on the server.
 
