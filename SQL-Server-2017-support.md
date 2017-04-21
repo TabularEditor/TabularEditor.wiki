@@ -1,2 +1,11 @@
 Starting from version 2.3, Tabular Editor now also supports SQL Server 2017 (Compatibility Level 1400). This means that the Tabular Editor UI exposes some of the new functionality described [here](https://blogs.msdn.microsoft.com/analysisservices/2017/04/19/whats-new-in-sql-server-2017-ctp-2-0-for-analysis-services/).
 
+Please note, however, that you need to download [proper build of Tabular Editor](https://github.com/otykier/TabularEditor/releases/tag/2.3.6320-CL1400) to use these features. This is because a new set of client libraries are provided by Microsoft for SQL Server 2017 / SSDT 17.0. These can be obtained [here](https://docs.microsoft.com/en-us/sql/ssdt/download-sql-server-data-tools-ssdt).
+
+If you don't need Compatibility Level 1400 features, you can still use the build of [Tabular Editor from the Master branch](https://github.com/otykier/TabularEditor/releases/latest).
+
+Here is a quick rundown of how the new features are used in Tabular Editor:
+
+## Date relationships
+All relationships now expose the "Join on Date Behavior" property in the property grid:
+![image](https://cloud.githubusercontent.com/assets/8976200/25297821/9dd46be0-26f0-11e7-92bf-10a921ed20dc.png)
