@@ -2,7 +2,7 @@ Inspired by [this excellent suggestion](https://github.com/otykier/TabularEditor
 
 ![image](https://cloud.githubusercontent.com/assets/8976200/25298153/07cb3ae0-26f3-11e7-84cb-1c27a5911560.png)
 
-BPA lets you define rules on the metadata of your model, to encourage certain conventions and best practices while developing Tabular Models.
+BPA lets you define rules on the metadata of your model, to encourage certain conventions and best practices while developing in SSAS Tabular.
 
 Clicking one of the rules in the top list, will show you all objects that satisfy the conditions of the given rule in the bottom list:
 
