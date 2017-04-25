@@ -12,6 +12,7 @@ In addition to the features mentioned in the [Features at a glance](https://gith
 * [Formula Fix-up and Formula Dependencies](https://github.com/otykier/TabularEditor/wiki/Advanced-features#formula-fix-up-and-formula-dependencies)
 * [Import/Export Translations](https://github.com/otykier/TabularEditor/wiki/Advanced-features#importexport-translations)
 * [Save to Folder / Open from Folder (Experimental)](https://github.com/otykier/TabularEditor/wiki/Advanced-features#save-to-folder--open-from-folder-experimental)
+* [Best Practice Analyzer](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer)
 
 ## Roles and Row-Level Security
 As of version 2.1, Roles are now visible in the Explorer Tree. You can right-click the tree to create new roles, delete or duplicate existing roles. Since you cannot set the members of a role through Tabular Editor (you would have to use Management Studio for that), the [Deployment Wizard]() does not deploy role members by default.
