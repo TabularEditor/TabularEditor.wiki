@@ -12,6 +12,7 @@ In addition to the features mentioned in the [Features at a glance](https://gith
 * [Formula Fix-up and Formula Dependencies](https://github.com/otykier/TabularEditor/wiki/Advanced-features#formula-fix-up-and-formula-dependencies)
 * [Import/Export Translations](https://github.com/otykier/TabularEditor/wiki/Advanced-features#importexport-translations)
 * [Save to Folder / Open from Folder (Experimental)](https://github.com/otykier/TabularEditor/wiki/Advanced-features#save-to-folder--open-from-folder-experimental)
+* [User Settings Files](https://github.com/otykier/TabularEditor/wiki/Advanced-features#user-settings-files)
 * [Best Practice Analyzer](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer)
 
 ## Roles and Row-Level Security
@@ -104,3 +105,24 @@ This is an experimental feature, that allows you to more easily integrate your S
 Object are stored down to the individual table object (meaning measures, columns and hierarchies are stored as individual .json files).
 
 Additionally, Tabular Editor's [command-line syntax](https://github.com/otykier/TabularEditor/wiki/Advanced-features#command-line-deployment) supports loading a model from this folder structure and deploying it directly to a database, making it easy for you to automate builds for continuous integration workflows.
+
+If you want to customize the granularity at which metadata is saved to individual files, go to File > Preferences and click the "Save to folder"-tab. Here, it's possible to toggle some serialization options which are passed to the TOM when serializing into JSON. Furthermore, you can check/uncheck the types of objects for which individual files will be generated. In some Version Control scenarios, you might want to store everything related to one table in a file on its own, where as in other scenarios you may need individual files for columns and measures.
+
+![image](https://cloud.githubusercontent.com/assets/8976200/25333606/30578a78-28eb-11e7-9885-0fc66f5e4046.png)
+
+## User Settings Files
+
+When Tabular Editor is executed, it writes some additional files to the disk at various locations. What follows is a description of these files and their content:
+
+### In %ProgramData%\TabularEditor
+
+- **BPARules.json** Best Practice Analyzer rules that are available to all users.
+- **TOMWrapper.dll** This file is used when executing scripts inside Tabular Editor. You can also reference the .dll in your own .NET projects, to utilise the wrapper code. If you are having issues executing advanced scripts after upgrading Tabular Editor, please delete this file and restart Tabular Editor.
+- **Preferences.json** This file stores all preferences set in the File > Preferences dialog.
+
+### In %AppData%\Local\TabularEditor
+
+- **BPARules.json** Best Practice Analyzer rules that are available only to the current user.
+- **CustomActions.json** Custom script actions that can be invoked from the right-click menu or the Tools-menu of the Explorer Tree. These actions can be created on the Advanced Script Editor tab.
+- **RecentFiles.json** Stores a list of recently opened .bim files. The last most 10 items in this list is displayed in the File > Recent Files menu.
+- **RecentServers.json** Stores a list of recently accessed server names. These are displayed in the dropdown portion of the "Connect to Database" dialog box and in the Deployment Wizard.
