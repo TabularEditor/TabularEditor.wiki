@@ -31,7 +31,7 @@ In this section, you'll see some examples of Dynamic LINQ expressions that can b
 
 Your rule expressions may access any public properties on the objects in the TOM. If you try to access a property that does not exist on that type of object, an error will also be shown:
 
-![image](https://cloud.githubusercontent.com/assets/8976200/25380389/67dae8bc-29b0-11e7-8eeb-0c54102a47b9.png)
+![image](https://cloud.githubusercontent.com/assets/8976200/25381302/798bab98-29b3-11e7-931e-789e5286fc45.png)
 
 "Expression" does not exist on the "Column" object, but if we switch the dropdown to "Calculated Columns", the statement above works fine:
 
