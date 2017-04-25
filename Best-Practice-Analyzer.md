@@ -43,7 +43,7 @@ Dynamic LINQ supports all the standard arithmetic, logical and comparison operat
 String.IsNullOrWhitespace(Expression) and not Name.StartsWith("Dummy")
 ```
 
-The above statement, applied to Calculated Column, Calculated Tables or Measures, flags those that have an empty DAX expression unless the object's name starts with the text "Dummy".
+The above statement, applied to Calculated Columns, Calculated Tables or Measures, flags those that have an empty DAX expression unless the object's name starts with the text "Dummy".
 
 Using LINQ, we can also work with collections of objects. The following expression, applied to tables, will find those that have more than 10 columns which are not organized in Display Folders:
 
@@ -53,7 +53,7 @@ Columns.Count(DisplayFolder = "") > 10
 
 Whenever we use a LINQ method to iterate over a collection, the expression used as an argument to the LINQ method is evaluated on the children of the collection. Indeed, DisplayFolder is a property on columns that does not exist at the Table level.
 
-Here, we see this rule in action on the Adventure Works tabular model. Note how the "Reseller" table shows up as being in violation, while the "Reseller Sales" does not show up (columns in the former have been organized in Display Folders):
+Here, we see this rule in action on the Adventure Works tabular model. Note how the "Reseller" table shows up as being in violation, while the "Reseller Sales" does not show up (columns in the latter have been organized in Display Folders):
 
 ![image](https://cloud.githubusercontent.com/assets/8976200/25380809/d9d1c3a4-29b1-11e7-839e-29450ad39c8a.png)
 
@@ -63,7 +63,7 @@ To refer to the parent object inside a LINQ method, use the special "outerIt" sy
 Columns.Any(not Name.StartsWith(outerIt.Name))
 ```
 
-This rule probably makes more sense to apply to columns, in which case it should be written as:
+It would probably make more sense to apply this rule to Columns directly, in which case it should be written as:
 
 ```
 not Name.StartsWith(Table.Name)
