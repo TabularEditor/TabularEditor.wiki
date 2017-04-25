@@ -43,7 +43,7 @@ Dynamic LINQ supports all the standard arithmetic, logical and comparison operat
 String.IsNullOrWhitespace(Expression) and not Name.StartsWith("Dummy")
 ```
 
-The above statement, applied to Calculated Column, flags those that have an empty DAX expression unless the column name starts with the text "Dummy".
+The above statement, applied to Calculated Column, Calculated Tables or Measures, flags those that have an empty DAX expression unless the object's name starts with the text "Dummy".
 
 Using LINQ, we can also work with collections of objects. The following expression, applied to tables, will find those that have more than 10 columns which are not organized in Display Folders:
 
