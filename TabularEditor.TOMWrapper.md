@@ -139,7 +139,7 @@ Properties
 | `TranslationIndexer` | TranslatedDescriptions | Collection of localized descriptions for this Column. | 
 | `TranslationIndexer` | TranslatedDisplayFolders | Collection of localized Display Folders for this Column. | 
 | `ColumnType` | Type | Gets or sets the Type of the Column. | 
-| `IEnumerable<Hierarchy>` | UsedInHierarchies | Enumerates all hierarchies in which this column is used as a level. | 
+| `IEnumerable<Hierarchy>` | UsedInHierarchies<a id="used-in-hierarchy"></a> | Enumerates all hierarchies in which this column is used as a level. | 
 | `IEnumerable<Relationship>` | UsedInRelationships | Enumerates all relationships in which this column participates (either as  or ). | 
 
 
