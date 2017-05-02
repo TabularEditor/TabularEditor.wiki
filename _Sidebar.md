@@ -1,4 +1,4 @@
-# References
+# API references
 
 ## [TabularEditor.TOMWrapper](TabularEditor.TOMWrapper)
 
