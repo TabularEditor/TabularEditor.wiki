@@ -107,7 +107,7 @@ Selected.Measures
 ```
 
 ## Creating Custom Actions
-_Please note that this functionality is unrelated to the "Customers actions" ability available for Multidimensional_
+_Please note that this functionality is unrelated to the "Customers actions" ability available for Multidimensional._
 Say you have created a useful script using the `Selected` object, and you want to be able to execute the script several times on different objects in the explorer tree. Instead of hitting the "Play" button whenever you want to execute the script, Tabular Editor lets you save it as a Custom Action:
 
 ![Creating a Custom Action from a script]
