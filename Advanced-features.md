@@ -34,6 +34,7 @@ TODO
 TODO (For now, please view [this article](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting))
 ## Custom Actions
 TODO (For now, please view [this section](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting#creating-custom-actions)
+
 _Please note that this functionality is unrelated to the custom actions ability available for Multidimensional._
 ## Scripting/referencing objects
 You can use drag-and-drop functionality, to script out objects in the following ways:
