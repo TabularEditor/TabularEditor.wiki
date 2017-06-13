@@ -7,7 +7,7 @@ In addition to the features mentioned in the [Features at a glance](https://gith
 * [Custom actions to boost productivity](https://github.com/otykier/TabularEditor/wiki/Advanced-features#custom-actions)
 * [Scripting/referencing objects as DAX/TMSL/TOM(C#)](https://github.com/otykier/TabularEditor/wiki/Advanced-features#scriptingreferencing-objects)
 * [Deployment Wizard supporting partial deployment](https://github.com/otykier/TabularEditor/wiki/Advanced-features#deployment-wizard)
-* [Command-line deployment](https://github.com/otykier/TabularEditor/wiki/Advanced-features#command-line-deployment)
+* [Command-line options and deployment](https://github.com/otykier/TabularEditor/wiki/Command-line-Options)
 * [Metadata Backup](https://github.com/otykier/TabularEditor/wiki/Advanced-features#metadata-backup)
 * [Formula Fix-up and Formula Dependencies](https://github.com/otykier/TabularEditor/wiki/Advanced-features#formula-fix-up-and-formula-dependencies)
 * [Import/Export Translations](https://github.com/otykier/TabularEditor/wiki/Advanced-features#importexport-translations)
@@ -55,30 +55,6 @@ Leaving the "Deploy Connections" box unchecked, will make sure that all the data
 Similarly, leaving out "Deploy Table Partitions", will make sure that existing partitions on your tables are not changed, leaving the data in the partitions intact.
 
 When the "Deploy Roles" box is checked, the roles in the target database will be updated to reflect what you have in the loaded model, however if the "Deploy Role Members" is unchecked, the members of each role will be unchanged in the target database.
-## Command-line Deployment
-You can use the command line for automated deployment. All deployment options that are available through the GUI, are also available through the command line.
-
-#### Deployment Examples
-
-`TabularEditor.exe c:\Projects\Model.bim`
-
-Opens the Tabular Editor GUI and loads the specified Model.bim file (without deploying anything).
-
-`TabularEditor.exe c:\Projects\Model.bim -deploy localhost AdventureWorks`
-
-Deploys the specified Model.bim file to the SSAS instance running on localhost, overwriting or creating the AdventureWorks database. The GUI will not be loaded.
-
-By default, partitions, data sources and roles will not be overwritten in the target database. This behaviour can be changed by adding one or more of the following switches to the command above:
-
-* `-P` Overwrite **p**artitions
-* `-C` Overwrite **c**onnections (data sources)
-* `-R` Overwrite **r**oles
-* `-M` Overwrite role **m**embers
-
-#### Note
-Since TabularEditor.exe is a Windows Forms application, running it from the command line will execute the application in a different thread, returning control to the caller immediately. This may cause issues when running deployments as part of a batch job where you need to await succesful deployment before proceeding with the job. If you experience these issues, use `start /wait` to let TabularEditor finish its job before returning control to the caller:
-
-`start /wait TabularEditor.exe c:\Projects\Model.bim -deploy localhost AdventureWorks`
 
 ## Metadata Backup
 If you wish, Tabular Editor can automatically save a backup copy of the existing model metadata, prior to each save (when connected to an existing database) or deployment. This is useful if you're not using Version Control software, but still need to rollback to a previous version of your model.
