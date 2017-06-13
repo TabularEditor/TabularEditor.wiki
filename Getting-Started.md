@@ -67,6 +67,8 @@ By default, partitions, data sources and roles will not be overwritten in the ta
 * `-R` Overwrite **r**oles
 * `-M` Overwrite role **m**embers
 
+More information on command-line options can be found [here](https://github.com/otykier/TabularEditor/wiki/Command-line-Options).
+
 #### Note
 Since TabularEditor.exe is a Windows Forms application, running it from the command line will execute the application in a different thread, returning control to the caller immediately. This may cause issues when running deployments as part of a batch job where you need to await succesful deployment before proceeding with the job. If you experience these issues, use `start /wait` to let TabularEditor finish its job before returning control to the caller:
 
