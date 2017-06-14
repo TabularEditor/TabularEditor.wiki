@@ -14,7 +14,7 @@ Tabular Editor 2.3.6369.27481
 Usage:
 
 TABULAREDITOR file [-S script] [-B output] [-D server database [-L username password]
-    [-O [-C [placeholder1 value1 [placeholder2 value2 [...]]]] [-P]] [-R [-M]]] [-V] [-W]
+    [-O [-C [placeholder1 value1 [placeholder2 value2 [...]]]] [-P]] [-R [-M]]] [-V [-W]]
 
 file                Full path of the Model.bim file or database.json model folder to load.
 -S / -SCRIPT        Execute the specified script on the model after loading.
@@ -66,3 +66,10 @@ start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D localhost\tabul
 ```
 
 The command above, will deploy the Model.bim file as a new SSAS database "MyModel" on the "localhost\tabular" SSAS instance. During deployment, any ocurrence of the placeholder `%server%` in the connection string of any data source in the model, will be replaced with the value `localhost`. Similarly, `%database%` will be replaced with `DWH`. This is useful for scenarios, where you want to deploy the same model to multiple environments that should process data from different (identical) sources.
+
+## Integration with Visual Studio Team Services
+If you want to use the Tabular Editor command-line options inside a build script executed by VSTS, you should use the "-V" switch on any TabularEditor.exe command executed by your script. This switch will cause Tabular Editor to output logging commands in a [format readable by VSTS](https://github.com/Microsoft/vsts-tasks/blob/master/docs/authoring/commands.md). This allows VSTS to react properly to errors, etc.
+
+When performing deployment through the command-line, information about unprocessed objects will be outputtet to the prompt. In automated deployment scenarios, you may want your build agent to react to situations where objects become unprocessed, for example when adding new columns, changing the DAX expression of a calculated table, etc. In this case, you can use the "-W" switch in addition to the "-V" switch mentioned above, to output this information as warnings. Doing so, will cause the deployment to return the "SucceededWithIssues" status to VSTS, after deployment is completed.
+
+If the deployment fails for any reason, Tabular Editor returns the "Failed" status to VSTS, regardless of whether or not you are using the "-W" switch.
