@@ -72,6 +72,10 @@ If you want to use the Tabular Editor command-line options inside a build script
 
 When performing deployment through the command-line, information about unprocessed objects will be outputtet to the prompt. In automated deployment scenarios, you may want your build agent to react to situations where objects become unprocessed, for example when adding new columns, changing the DAX expression of a calculated table, etc. In this case, you can use the "-W" switch in addition to the "-V" switch mentioned above, to output this information as warnings. Doing so, will cause the deployment to return the "SucceededWithIssues" status to VSTS, after deployment is completed. The figure below shows what such a build looks like in VSTS:
 
+```
+start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D ssasserver databasename -O -C -P -V -W
+```
+
 ![image](https://user-images.githubusercontent.com/8976200/27128146-bc044356-50fd-11e7-9a67-b893fc48ea50.png)
 
 If the deployment fails for any reason, Tabular Editor returns the "Failed" status to VSTS, regardless of whether or not you are using the "-W" switch.
