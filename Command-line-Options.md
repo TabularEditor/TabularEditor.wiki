@@ -39,3 +39,30 @@ file                Full path of the Model.bim file or database.json model folde
 -V / -VSTS          Output Visual Studio Team Services logging commands.
 -W / -WARN          Outputs information about unprocessed objects as warnings.
 ```
+
+## Automating script changes
+If you have created a script inside Tabular Editor, and you want to apply this script to a Model.bim file prior to deployment, you can use the command-line option "-S" (Script):
+
+```
+start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -S "C:\Projects\MyModel\MyScript.cs" -D localhost\tabular MyModel
+```
+
+This command will load the Model.bim file in Tabular Editor, apply the specified script and deploy the modified model to the "localhost\tabular" server as a new database "MyModel". Use the "-O" (Overwrite) switch if you want to overwrite an existing database on the server with the same name.
+
+You can use the "-B" (Build) switch instead of the "-D" (Deploy) switch, to output the modified model as a new Model.bim file, instead of deploying it directly to a server. This is useful if you want to deploy the model using another deployment tool, or if you want to inspect the model in Visual Studio or Tabular Editor prior to deployment. It could also be useful for automated build scenarios, where you want to store the modified model as an artifact of the release, before deploying.
+
+## Using placeholders in Data Source connection strings
+
+Let's assume you have a model containing a Data Source with the following connection string:
+
+```
+Provider=SQLOLEDB.1;Data Source=%server%;Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=%database%
+```
+
+During deployment, you want to assign a proper server and database name to the connection string, instead of the placeholders `%server%` and `%database%`. Tabular Editor can replace the placeholder values by using the command-line switch "-C":
+
+```
+start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D localhost\tabular MyModel -C %server% localhost %database% DWH
+```
+
+The command above, will deploy the Model.bim file as a new SSAS database "MyModel" on the "localhost\tabular" SSAS instance. During deployment, any ocurrence of the placeholder `%server%` in the connection string of any data source in the model, will be replaced with the value `localhost`. Similarly, `%database%` will be replaced with `DWH`. This is useful for scenarios, where you want to deploy the same model to multiple environments that should process data from different (identical) sources.
