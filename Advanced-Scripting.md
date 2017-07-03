@@ -17,12 +17,16 @@ If you want to change a property of one object in particular, obviously the easi
 
 Say you want to change the Format String of your [Sales Amount] measure in the 'FactInternetSales' table. If you locate the measure in the explorer tree, you can simply drag it onto the script editor. Tabular Editor will then generate the following code, which represents this particular measure in the Tabular Object Model:
 
-`Model.Tables["FactInternetSales"].Measure["Sales Amount"]`
+```csharp
+Model.Tables["FactInternetSales"].Measure["Sales Amount"]
+```
 
 Adding an extra dot (.) after the right-most bracket, should make the autocomplete menu pop up, showing you which properties and methods exist on this particular measure. Simply choose “FormatString” in the menu, or write the first few letters and hit Tab. Then, enter an equal sign followed by “0.0%”. Let us also change the Display Folder of this measure. Your final code should look like this:
 
-`Model.Tables["FactInternetSales"].Measure["Sales Amount"].FormatString = "0.0%";
-Model.Tables["FactInternetSales"].Measure["Sales Amount"].DisplayFolder = "New Folder";`
+```csharp
+Model.Tables["FactInternetSales"].Measure["Sales Amount"].FormatString = "0.0%";
+Model.Tables["FactInternetSales"].Measure["Sales Amount"].DisplayFolder = "New Folder";
+```
 
 **Note:** Remember to put the semicolon (;) at the end of each line. This is a requirement of C#. If you forget it, you will get a syntax error message when trying to execute the script.
 
@@ -98,7 +102,7 @@ Selected.Measures
         .ForEach(m => if(m.Name.Contains("Reseller")) m.Name += " DEPRECATED");
 ```
 
-This example will prepend the text " DEPRECATED" to the names of all selected measures where the names contain the word "Reseller". Alternatively, we could use the LINQ extension method `Where()` to filter the collection before applying the `ForEach()` operation, which would yield exactly the same result:
+This example will append the text " DEPRECATED" to the names of all selected measures where the names contain the word "Reseller". Alternatively, we could use the LINQ extension method `Where()` to filter the collection before applying the `ForEach()` operation, which would yield exactly the same result:
 
 ```cs
 Selected.Measures
@@ -107,7 +111,7 @@ Selected.Measures
 ```
 
 ## Creating Custom Actions
-_Please note that this functionality is unrelated to the custom actions ability available for Multidimensional._
+_Please note that this functionality is unrelated to the Custom Actions feature available for Multidimensional models._
 
 Say you have created a useful script using the `Selected` object, and you want to be able to execute the script several times on different objects in the explorer tree. Instead of hitting the "Play" button whenever you want to execute the script, Tabular Editor lets you save it as a Custom Action:
 
