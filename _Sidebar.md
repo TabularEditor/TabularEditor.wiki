@@ -5,6 +5,7 @@
 * [Getting Started](https://github.com/otykier/TabularEditor/wiki/Getting-Started)
 * [FAQ](https://github.com/otykier/TabularEditor/wiki/FAQ)
 * [SQL Server 2017](https://github.com/otykier/TabularEditor/wiki/SQL-Server-2017-support)
+* [Roadmap](https://github.com/otykier/TabularEditor/wiki/Roadmap)
 
 ## Feature Overview
 * [Basic](https://github.com/otykier/TabularEditor/wiki/Features-at-a-glance)
