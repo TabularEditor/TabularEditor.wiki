@@ -15,6 +15,7 @@ Tabular Editor uses the [Tabular Object Model](https://msdn.microsoft.com/en-us/
 * [Getting Started](https://github.com/otykier/TabularEditor/wiki/Getting-Started)
 * [FAQ](https://github.com/otykier/TabularEditor/wiki/FAQ)
 * [SQL Server 2017](https://github.com/otykier/TabularEditor/wiki/SQL-Server-2017-support)
+* [Roadmap](https://github.com/otykier/TabularEditor/wiki/Roadmap)
 
 ### Feature Overview
 * [Basic](https://github.com/otykier/TabularEditor/wiki/Features-at-a-glance)
@@ -30,4 +31,3 @@ Tabular Editor uses the [Tabular Object Model](https://msdn.microsoft.com/en-us/
 * TabularEditor.PlugIn
 * [TabularEditor.TOMWrapper](https://github.com/otykier/TabularEditor/wiki/TabularEditor.TOMWrapper)
 * [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions)
-* [Roadmap](https://github.com/otykier/TabularEditor/wiki/Roadmap)
