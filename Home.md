@@ -30,3 +30,4 @@ Tabular Editor uses the [Tabular Object Model](https://msdn.microsoft.com/en-us/
 * TabularEditor.PlugIn
 * [TabularEditor.TOMWrapper](https://github.com/otykier/TabularEditor/wiki/TabularEditor.TOMWrapper)
 * [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions)
+* [Roadmap](https://github.com/otykier/TabularEditor/wiki/Roadmap)
