@@ -9,9 +9,24 @@ Tabular Editor is a tool that lets you easily manipulate and manage measures, ca
 ### Prerequisites
 Tabular Editor uses the [Tabular Object Model](https://msdn.microsoft.com/en-us/library/mt706505.aspx) to load and save metadata to and from Model.bim files or existing databases. For this reason, make sure you have the latest AMO libraries available before installing Tabular Editor. They can be downloaded from the [SQL Server 2016 Feature Pack](https://www.microsoft.com/en-us/download/details.aspx?id=52676) (Click "Download" and choose either "\X64\SQL_AS_AMO.msi" or "\X86\SQL_AS_AMO.msi").
 
-### Documentation
+## Documentation
+
+### Introduction
 * [Getting Started](https://github.com/otykier/TabularEditor/wiki/Getting-Started)
-* [Features at a Glance](https://github.com/otykier/TabularEditor/wiki/Features-at-a-glance)
-* [Advanced Features](https://github.com/otykier/TabularEditor/wiki/Advanced-Features)
-* [Advanced Scripting](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting)
 * [FAQ](https://github.com/otykier/TabularEditor/wiki/FAQ)
+* [SQL Server 2017](https://github.com/otykier/TabularEditor/wiki/SQL-Server-2017-support)
+
+### Feature Overview
+* [Basic](https://github.com/otykier/TabularEditor/wiki/Features-at-a-glance)
+* [Advanced](https://github.com/otykier/TabularEditor/wiki/Advanced-features)
+
+### Advanced Topics
+* [Scripting](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting)
+* [Command Line](https://github.com/otykier/TabularEditor/wiki/Command-line-Options)
+* [Best Practice Analyzer](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer)
+
+### For Developers
+* TabularEditor.Scripting
+* TabularEditor.PlugIn
+* [TabularEditor.TOMWrapper](https://github.com/otykier/TabularEditor/wiki/TabularEditor.TOMWrapper)
+* [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions)
