@@ -42,9 +42,9 @@ You can use drag-and-drop functionality, to script out objects in the following 
 * Drag one or more objects to another Windows application (text editor or SSMS)
 JSON code representing the dragged object(s) will be created. When dragging the Model node, a Table, a Role or a Data Source, a "createOrReplace" script is created.
 
-Dragging an object (measure, column or table) into the DAX expression editor, will insert a fully-qualified DAX-reference to the object in question.
+* Dragging an object (measure, column or table) into the DAX expression editor, will insert a fully-qualified DAX-reference to the object in question.
 
-Dragging an object to the Advanced Script editor, will insert the C# code necessary to access the object through the TOM tree.
+* Dragging an object to the Advanced Script editor, will insert the C# code necessary to access the object through the TOM tree.
 ## Deployment Wizard
 Tabular Editor comes with a deployment wizard that provides a few benefits compared to deploying from SSDT - especially when deploying to an existing database. After choosing a server and a database to deploy to, you have the following options for the deployment at hand:
 
@@ -80,11 +80,13 @@ This is an experimental feature, that allows you to more easily integrate your S
 
 ![image](https://cloud.githubusercontent.com/assets/8976200/22483167/5e07ad52-e7fc-11e6-890f-5c0d20fff0cb.png)
 
-Object are stored down to the individual table object (meaning measures, columns and hierarchies are stored as individual .json files).
+By default, objects are serialized down to the lowest object level (meaning measures, columns and hierarchies are stored as individual .json files).
 
 Additionally, Tabular Editor's [command-line syntax](https://github.com/otykier/TabularEditor/wiki/Command-line-Options) supports loading a model from this folder structure and deploying it directly to a database, making it easy for you to automate builds for continuous integration workflows.
 
 If you want to customize the granularity at which metadata is saved to individual files, go to File > Preferences and click the "Save to folder"-tab. Here, it's possible to toggle some serialization options which are passed to the TOM when serializing into JSON. Furthermore, you can check/uncheck the types of objects for which individual files will be generated. In some Version Control scenarios, you might want to store everything related to one table in a file on its own, where as in other scenarios you may need individual files for columns and measures.
+
+These settings are saved in an annotation on the model, the first time you use the Save to Folder function, so that the settings are reused when the model is loaded and the "Save"-button is subsequently clicked. If you want to apply new settings, use "File > Save to Folder..." again.
 
 ![image](https://cloud.githubusercontent.com/assets/8976200/25333606/30578a78-28eb-11e7-9885-0fc66f5e4046.png)
 
