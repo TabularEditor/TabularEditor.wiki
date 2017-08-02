@@ -51,7 +51,7 @@ Using LINQ, we can also work with collections of objects. The following expressi
 Columns.Count(DisplayFolder = "") > 10
 ```
 
-Whenever we use a LINQ method to iterate over a collection, the expression used as an argument to the LINQ method is evaluated on the children of the collection. Indeed, DisplayFolder is a property on columns that does not exist at the Table level.
+Whenever we use a LINQ method to iterate over a collection, the expression used as an argument to the LINQ method is evaluated on the items in the collection. Indeed, DisplayFolder is a property on columns that does not exist at the Table level.
 
 Here, we see this rule in action on the Adventure Works tabular model. Note how the "Reseller" table shows up as being in violation, while the "Reseller Sales" does not show up (columns in the latter have been organized in Display Folders):
 
