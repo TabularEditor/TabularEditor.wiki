@@ -2,7 +2,7 @@ Starting from version 2.3, Tabular Editor now also supports SQL Server 2017 (Com
 
 Please note, however, that you need to download the [proper build of Tabular Editor](https://github.com/otykier/TabularEditor/releases/tag/2.5-CL1400) to use these features. This is because a new set of client libraries are provided by Microsoft for SQL Server 2017 / SSDT 17.0, and these libs are incompatible with the SQL Server 2016-build of Tabular Editor. The new libraries can be obtained through the new [version of SSDT](https://docs.microsoft.com/en-us/sql/ssdt/download-sql-server-data-tools-ssdt) (requires Visual Studio 2015).
 
-If you don't need Compatibility Level 1400 features, you can still use the SQL Server 2016-build of [Tabular Editor](https://github.com/otykier/TabularEditor/releases/tag/2.3.6321).
+If you don't need Compatibility Level 1400 features, you can still use the SQL Server 2016-build of [Tabular Editor](https://github.com/otykier/TabularEditor/releases/tag/2.5).
 
 Here is a quick rundown of how the new features are used in Tabular Editor:
 
