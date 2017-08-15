@@ -12,4 +12,4 @@ While a better user experience for working with Tabular Models inside Visual Stu
 Also worth mentioning: Tabular Editor can be downloaded as a standalone .exe file, meaning you do not need to install anything (provided you already have the [prerequisites](https://github.com/otykier/TabularEditor/wiki#prerequisites)). In other words, you can run Tabular Editor without having admin rights on your Windows machine.
 
 ### What features are planned for upcoming releases?
-You can view the current roadmap [here](https://github.com/otykier/TabularEditor/blob/master/Documentation/Roadmap.md).
+You can view the current roadmap [here](https://github.com/otykier/TabularEditor/wiki/Roadmap).
