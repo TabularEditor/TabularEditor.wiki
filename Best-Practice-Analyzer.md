@@ -103,3 +103,7 @@ This rule finds all columns that are used in a relationship (on the "Many"/"From
 Remember that you can always undo (CTRL+Z) changes done to a model after script execution.
 
 Feedback on this new tool is most welcome! In the future, we plan to provide a set of universal Best Practices that will ship with Tabular Editor to get you started. Furthermore, plans are in motion to make the Best Practice Analyzer available as a plug-in to Visual Studio, so those of you not using Tabular Editor can still benefit from it.
+
+## Official Best Practice Rules
+
+To provide Tabular Editor users with a set of standard Best Practices, a new GitHub [repository has been created here](https://github.com/TabularEditor/BestPracticeRules), that will serve as a public collection of Best Practice Rules that the community can contribute to. Any rules that are deemed to be generally viable for all kinds of Tabular Modelling, will be included in periodic "Releases" at that repository. At a later time, Tabular Editor will be able to automatically fetch these rules from the GitHub repository, eliminating the need to manually download the BPARules.json file from the repository.
