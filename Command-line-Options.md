@@ -15,6 +15,7 @@ Usage:
 
 TABULAREDITOR file [-S script] [-B output] [-D server database [-L username password]
     [-O [-C [placeholder1 value1 [placeholder2 value2 [...]]]] [-P]] [-R [-M]]] [-V [-W]]
+    [-A [rulefile]]
 
 file                Full path of the Model.bim file or database.json model folder to load.
 -S / -SCRIPT        Execute the specified script on the model after loading.
@@ -38,6 +39,9 @@ file                Full path of the Model.bim file or database.json model folde
 -M / -MEMBERS       Deploy role members.
 -V / -VSTS          Output Visual Studio Team Services logging commands.
 -W / -WARN          Outputs information about unprocessed objects as warnings.
+-A / -ANALYZE       Runs Best Practice Analyzer and outputs the result to the console.
+  rulefile            Optional path of file containing BPA rules to be analyzed. If not
+                      specified, model is analyzed against global rules on the machine.
 ```
 
 ## Automating script changes
