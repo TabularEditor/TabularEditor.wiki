@@ -9,7 +9,7 @@ start /wait TabularEditor.exe /?
 ```
 Output:
 ```
-Tabular Editor 2.3.6369.27481
+Tabular Editor 2.6.6489.13575
 --------------------------------
 Usage:
 
