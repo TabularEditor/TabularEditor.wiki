@@ -110,55 +110,19 @@ Selected.Measures
         .ForEach(m => m.Name += " DEPRECATED");
 ```
 
-## Creating Custom Actions
-_Please note that this functionality is unrelated to the Custom Actions feature available for Multidimensional models._
+## Helper methods
+To make debugging scripts easier, Tabular Editor provides a set of special helper methods. Internally, these are static methods decorated with the `[ScriptMethod]`-attribute. This attribute allows scripts to call the methods directly, without the need to specify a namespace or class name. Plugins may also use the `[ScriptMethod]` attribute to expose public static methods for scripting in a similar way.
 
-Say you have created a useful script using the `Selected` object, and you want to be able to execute the script several times on different objects in the explorer tree. Instead of hitting the "Play" button whenever you want to execute the script, Tabular Editor lets you save it as a Custom Action:
+As of 2.7, Tabular Editor provides the following script methods:
 
-![Creating a Custom Action from a script](https://raw.githubusercontent.com/otykier/TabularEditor/master/Documentation/SaveCustomAction.png)
+* `Output(object);` - halts script execution and displays information about the provided object.
+* `SaveFile(filePath, content);` - convenient way to save text data to a file.
+* `ReadFile(filePath);` - convenient way to load text data from a file.
+* `ExportProperties(objects, properties);` - convenient way to export a set of properties from multiple objects as a TSV string.
+* `ImportProperties(tsvData);` - convenient way to load properties into multiple objects from a TSV string.
 
-After you restart Tabular Editor, you will see that this action is now available directly from the right-click context menu of the explorer tree, making it very easy to invoke the script on any objects selected in the tree. You can create as many custom actions as you want. Use backslashes (\\) in the names to create a submenu structure within the context menu.
-
-![Custom Actions show up directly in the context menu](https://raw.githubusercontent.com/otykier/TabularEditor/master/Documentation/InvokeCustomAction.png)
-
-Custom Actions are stored in the CustomActions.json file within %AppData%\Local\TabularEditor. In the above example, the contents of this file will look like this:
-
-```json
-{
-  "Actions": [
-    {
-      "Name": "Custom Formatting\\Number with 1 decimal",
-      "Enabled": "true",
-      "Execute": "Selected.Measures.ForEach(m => m.FormatString = \"0.0\");",
-      "Tooltip": "Sets the FormatString to 0.0"
-    }
-  ]
-}
-```
-
-As you can see, `Name` and `Tooltip` gets their values from whatever was specified when the action was saved. `Execute` is the actual script to be executed when the action is invoked. Note that any syntax errors in the CustomActions.json file will cause Tabular Editor to skip loading all Custom Actions entirely.
-
-By default, when saving a Custom Action through the UI, `Enabled` is set to "true". This means that the action will always be enabled, regardless of where you invoke the context menu in the explorer tree. For an action that uses the `ForEach()` LINQ method on any of the collections on the Selected object, this does not matter, since these collections would just be empty in cases where the user did not select any objects in the explorer tree, corresponding to the object type of the collection. The actions would still be available in the context menu, however.
-
-To change this behaviour, we can provide a custom expression as the `Enabled` value. This expression should return a boolean value of `true`, only when we want the action to be available. In the example above, if we want the action to only be available when one or more measures have been selected, we could change the code in the CustomActions.json file to:
-
-```json
-{
-  "Actions": [
-    {
-      "Name": "Custom Formatting\\Number with 1 decimal",
-      "Enabled": "Selected.Measures.Count > 0",
-      "Execute": "Selected.Measures.ForEach(m => m.FormatString = \"0.0\");",
-      "Tooltip": "Sets the FormatString to 0.0"
-    }
-  ]
-}
-```
-
-This will disable the context menu item, unless at least one measure has been selected in the tree.
-
-## Debugging scripts
-To make debugging scripts easier, Tabular Editor provides a special extension method `.Output()` which will pause the script execution whenever it is encountered, and open a dialog box with information about the object on which the `.Output()` method was invoked. The script is resumed when the dialog is closed.
+### Debugging scripts
+As mentioned above, you can use the `Output(object);` method to pause script execution, and open a dialog box with information about the passed object. You can also use this method as an extension method, invoking it as `object.Output();`. The script is resumed when the dialog is closed.
 
 The dialog will appear in one of four different ways, depending on the kind of object being output:
 
