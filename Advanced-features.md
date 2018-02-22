@@ -1,5 +1,6 @@
 In addition to the features mentioned in the [Features at a glance](https://github.com/otykier/TabularEditor/wiki/Features-at-a-glance) article, Tabular Editor also supports the following features for advanced usage:
 
+* [Replace tables](https://github.com/otykier/TabularEditor/wiki/Advanced-features#replace-tables)
 * [Roles and Row-Level Security](https://github.com/otykier/TabularEditor/wiki/Advanced-features#roles-and-row-level-security)
 * [View table partition definitions](https://github.com/otykier/TabularEditor/wiki/Advanced-features#view-table-partitions)
 * [DAX expression editor with syntax highlighting (for measures and calculated columns)](https://github.com/otykier/TabularEditor/wiki/Advanced-features#dax-expression-editor)
@@ -14,6 +15,13 @@ In addition to the features mentioned in the [Features at a glance](https://gith
 * [Save to Folder / Open from Folder (Experimental)](https://github.com/otykier/TabularEditor/wiki/Advanced-features#save-to-folder--open-from-folder-experimental)
 * [User Settings Files](https://github.com/otykier/TabularEditor/wiki/Advanced-features#user-settings-files)
 * [Best Practice Analyzer](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer)
+
+## Replace tables
+As of version 2.7, you can now replace a table simply by copying (CTRL+C) one table - even from another instance of Tabular Editor - and then selecting the table you want to replace, before hitting paste (CTRL+V). A prompt will ask you to confirm whether you really want to replace the table ("Yes"), insert as a new table ("No") or cancel the operation entirely:
+
+![image](https://user-images.githubusercontent.com/8976200/36545892-40983114-17ea-11e8-8825-e8de6fd4e284.png)
+
+If you choose "Yes", the selected tables will be replaced with the table in the clipboard. Furthermore, all relationships pointing to or from that table will be updated to use the new table. For this to work, columns participating in relationships must have the same name and data type in both the original table, and the inserted table.
 
 ## Roles and Row-Level Security
 As of version 2.1, Roles are now visible in the Explorer Tree. You can right-click the tree to create new roles, delete or duplicate existing roles. You can view and edit the members of each role, by locating the role in the Explorer Tree, and navigating to the "Role Members" property in the Property Grid. Note that when deploying, the [Deployment Wizard](https://github.com/otykier/TabularEditor/wiki/Advanced-features#deployment-wizard) does not deploy role members by default.
