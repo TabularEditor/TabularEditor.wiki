@@ -120,6 +120,8 @@ As of 2.7, Tabular Editor provides the following script methods:
 * `ReadFile(filePath);` - convenient way to load text data from a file.
 * `ExportProperties(objects, properties);` - convenient way to export a set of properties from multiple objects as a TSV string.
 * `ImportProperties(tsvData);` - convenient way to load properties into multiple objects from a TSV string.
+* `CustomAction(name);` - invoke a Custom Action by name.
+* `CustomAction(objects, name);` - invoke a Custom Action on the specified objects.
 
 ### Debugging scripts
 As mentioned above, you can use the `Output(object);` method to pause script execution, and open a dialog box with information about the passed object. You can also use this method as an extension method, invoking it as `object.Output();`. The script is resumed when the dialog is closed.
