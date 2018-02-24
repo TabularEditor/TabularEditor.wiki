@@ -13,6 +13,7 @@
 
 ## Advanced Topics
 * [Scripting](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting)
+* [Useful script snippets](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets)
 * [Custom Actions](https://github.com/otykier/TabularEditor/wiki/Custom-Actions)
 * [Command Line](https://github.com/otykier/TabularEditor/wiki/Command-line-Options)
 * [Best Practice Analyzer](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer)
