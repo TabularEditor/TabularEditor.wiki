@@ -13,7 +13,7 @@ foreach(var c in Selected.Columns)
     c.IsHidden = true;
 }
 ```
-This snippet uses the `<Table>.AddMeasure(<name>, <expression>, <displayFolder>)` function to create a new measure on the table.
+This snippet uses the `<Table>.AddMeasure(<name>, <expression>, <displayFolder>)` function to create a new measure on the table. We use the `DaxObjectFullName` property to get the fully qualified name of the column for use in the DAX expression: `'TableName'[ColumnName]`.
 
 #### Generate Time Intelligence measures
 First, create custom actions for individual Time Intelligence aggregations. For example:
@@ -27,7 +27,7 @@ foreach(var m in Selected.Measures) {
     );
 }
 ```
-Save this as a Custom Action called "Time Intelligence\Create YTD measure" that applies to measures. Create similar actions for MTD, LY, and whatever else you need. Then, create the following as a new action:
+Here, we use the `DaxObjectName` property, to generate an unqualified reference for use in the DAX expression, as this is a measure: `[MeasureName]`. Save this as a Custom Action called "Time Intelligence\Create YTD measure" that applies to measures. Create similar actions for MTD, LY, and whatever else you need. Then, create the following as a new action:
 
 ```csharp
 // Invoke all Time Intelligence Custom Actions:
@@ -35,4 +35,58 @@ CustomAction(@"Time Intelligence\Create YTD measure");
 CustomAction(@"Time Intelligence\Create MTD measure");
 CustomAction(@"Time Intelligence\Create LY measure");
 ```
-This illustrates how you can execute one (or more) Custom Actions from within another action (beware of circular references - that will cause Tabular Editor to crash). Save this as a new Custom Action "Time Intelligence\All of the above", and you will have an easy way to generate all your Time Intelligence measures with a single click.
+This illustrates how you can execute one (or more) Custom Actions from within another action (beware of circular references - that will cause Tabular Editor to crash). Save this as a new Custom Action "Time Intelligence\All of the above", and you will have an easy way to generate all your Time Intelligence measures with a single click:
+
+![image](https://user-images.githubusercontent.com/8976200/36632257-5565c8ca-197c-11e8-8498-82667b6e1049.png)
+
+#### Export object properties to a file
+For some workflows, it may be useful to edit multiple object properties in bulk using Excel. Use the following snippet to export a standard set of properties to a .TSV file, which can then be subsequently imported (see below).
+```csharp
+// Export all columns and their properties, for the selected objects:
+var tsv = ExportProperties(Selected);
+SaveFile("Exported Properties 1.tsv", tsv);
+```
+The resulting .TSV file looks like this, when opened in Excel:
+![image](https://user-images.githubusercontent.com/8976200/36632472-e8e96ef6-197e-11e8-8285-6816b09ad036.png)
+The contents of the first column (Object) is a reference to the object. If the contents of this column is changed, subsequent import of the properties might not work correctly. To change the name of an object, only change the value in the second column (Name).
+
+By default, the file is saved to the same folder as TabularEditor.exe is located. By default, only the following properties are exported (where applicable, depending on the type of object exported):
+
+* Name
+* Description
+* SourceColumn
+* Expression
+* FormatString
+* DataType
+
+To export different properties, supply a comma-separated list of property names to be exported as the 2nd argument to `ExportProperties`:
+```csharp
+// Export the names and Detail Rows Expressions for all measures on the currently selected table:
+var tsv = ExportProperties(Selected.Table.Measures, "Name,DetailRowsExpression");
+SaveFile("Exported Properties 2.tsv", tsv);
+```
+The available property names can be found in the [TOM API documentation](https://msdn.microsoft.com/en-us/library/microsoft.analysisservices.tabular.aspx). These are mostly identical to the names shown in the Tabular Editor property grid in CamelCase and with spaces removed (with a few exceptions, for example, the "Hidden" property is called `IsHidden` in the TOM API).
+
+To import properties, use the following snippet:
+```csharp
+// Imports and applies the properties in the specified file:
+var tsv = ReadFile("Exported Properties 1.tsv");
+ImportProperties(tsv);
+```
+
+#### Creating Data Columns from Partition Source metadata
+If a table uses a Query partition based on an OLE DB provider data source, we can automatically refresh the column metadata of that table by executing the following snippet:
+```csharp
+Model.Tables["Reseller Sales"].RefreshDataColumns();
+```
+This is useful when adding new tables to a model, to avoid having to create every Data Column on the table manually. The snippet above assumes that the partition source can be accessed locally, using the existing connection string of the Partition Source for the 'Reseller Sales' table. The snippet above will extract the schema from the partition query, and add a Data Column to the table for every column in the source query.
+
+If you need to supply a different connection string for this operation, you can do that in the snippet as well:
+```csharp
+var source = Model.DataSources["DWH"] as ProviderDataSource;
+var oldConnectionString = source.ConnectionString;
+source.ConnectionString = "...";   // Enter the connection string you want to use for metadata refresh
+Model.Tables["Reseller Sales"].RefreshDataColumns();
+source.ConnectionString = oldConnectionString;
+```
+This assumes that the partitions of the 'Reseller Sales' table is using a Provider Data Source with the name "DWH".
