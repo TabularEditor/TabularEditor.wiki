@@ -21,7 +21,9 @@ Tabular Editor uses the [Tabular Object Model](https://msdn.microsoft.com/en-us/
 * [Advanced](https://github.com/otykier/TabularEditor/wiki/Advanced-features)
 
 ### Advanced Topics
-* [Scripting](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting)
+* [Useful Script Snippets](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets)
+* [Advanced Scripting](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting)
+* [Custom Actions](https://github.com/otykier/TabularEditor/wiki/Custom-Actions)
 * [Command Line](https://github.com/otykier/TabularEditor/wiki/Command-line-Options)
 * [Best Practice Analyzer](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer)
 
