@@ -2,7 +2,7 @@ Here's a collection of small script snippets to get you started using the [Advan
 
 #### Create measure from columns
 ```csharp
-// Create a SUM measure for all currently selected columns and hides the column.
+// Creates a SUM measure for every currently selected column and hide the column.
 foreach(var c in Selected.Columns)
 {
     c.Table.AddMeasure(
