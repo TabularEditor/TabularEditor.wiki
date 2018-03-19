@@ -39,6 +39,55 @@ This illustrates how you can execute one (or more) Custom Actions from within an
 
 ![image](https://user-images.githubusercontent.com/8976200/36632257-5565c8ca-197c-11e8-8498-82667b6e1049.png)
 
+#### Handling perspectives ####
+Measures, columns, hierarchies and tables all expose the `InPerspective` property, which holds a True/False value for every perspective in the model, that indicates if the given object is a member of that perspective or not. So for example:
+
+```csharp
+foreach(var measure in Selected.Measures)
+{
+    measure.InPerspective["Inventory"] = true;
+    measure.InPerspective["Reseller Operation"] = false;
+}
+```
+
+The script above ensures that all selected measures are visible in the "Inventory" perspective and hidden in the "Reseller Operation" perspective.
+
+In addition to getting/setting the membership in an individual perspective, the `InPerspective` property also supports the following methods:
+
+* `<<object>>.InPerspective.None()` - removes the object from all perspectives.
+* `<<object>>.InPerspective.All()` - includes the object in all perspectives.
+* `<<object>>.CopyFrom(string[] perspectives)` - includes the object in all specified perspectives (array of string containing names of the perspectives).
+* `<<object>>.CopyFrom(perspectiveIndexer perspectives)` - copies perspective inclusions from another `InPerspective` property.
+
+The latter may be used to copy perspective memberships from one object to another. For example, say have a base measure [Reseller Total Sales], and you want to make sure that all currently selected measures are visible in the same perspectives as this base measure. The following script does the trick:
+
+```csharp
+var baseMeasure = Model.Tables["Reseller Sales"].Measures["Reseller Total Sales"];
+
+foreach(var measure in Selected.Measures)
+{
+    /* Uncomment the line below, if you want 'measure' to be hidden
+       from perspectives that 'baseMeasure' is hidden in: */
+    // measure.InPerspective.None();
+
+    measure.InPerspective.CopyFrom(baseMeasure.InPerspective);
+}
+```
+
+This technique can be used also when generating new objects from code. For example, if we want to ensure that auto-generated Time Intelligence measures are only visible in the same perspectives as their base measure, we can extend the script from the previous section as:
+
+```csharp
+// Creates a TOTALYTD measure for every selected measure.
+foreach(var m in Selected.Measures) {
+    var newMeasure = m.Table.AddMeasure(
+        m.Name + " YTD",                                       // Name
+        "TOTALYTD(" + m.DaxObjectName + ", 'Date'[Date])",     // DAX expression
+        m.DisplayFolder                                        // Display Folder
+    );
+    newMeasure.InPerspective.CopyFrom(m.InPerspective);        // Apply perspectives from the base measure
+}
+```
+
 #### Export object properties to a file
 For some workflows, it may be useful to edit multiple object properties in bulk using Excel. Use the following snippet to export a standard set of properties to a .TSV file, which can then be subsequently imported (see below).
 ```csharp
