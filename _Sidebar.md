@@ -17,6 +17,7 @@
 * [Custom Actions](https://github.com/otykier/TabularEditor/wiki/Custom-Actions)
 * [Command Line](https://github.com/otykier/TabularEditor/wiki/Command-line-Options)
 * [Best Practice Analyzer](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer)
+* [Advanced Filtering](https://github.com/otykier/TabularEditor/wiki/Advanced-Filtering-of-the-Explorer-Tree)
 
 ## For Developers
 * TabularEditor.Scripting
