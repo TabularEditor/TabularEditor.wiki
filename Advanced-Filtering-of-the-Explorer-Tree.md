@@ -1,4 +1,4 @@
-As of release 2.7.1, Tabular Editor provides a neat new feature to help you navigate large and complex models.
+As of release [2.7.1](https://github.com/otykier/TabularEditor/releases/tag/2.7.1), Tabular Editor provides a neat new feature to help you navigate large and complex models.
 
 The filter textbox now supports the [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions) syntax, which as the same syntax used to create [Best Practice Rules](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer).
 
