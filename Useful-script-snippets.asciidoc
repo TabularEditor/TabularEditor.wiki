@@ -139,3 +139,22 @@ Model.Tables["Reseller Sales"].RefreshDataColumns();
 source.ConnectionString = oldConnectionString;
 ```
 This assumes that the partitions of the 'Reseller Sales' table is using a Provider Data Source with the name "DWH".
+
+#### Format DAX expressions
+```csharp
+// Formats expression of all selected measures.
+foreach(var m in Selected.Measures) {
+    var textToFormat = "x :=" + m.Expression;
+            
+    try {
+        var result = TabularEditor.Dax.DaxFormatterProxy.FormatDax(textToFormat).FormattedDax;
+
+        if (!string.IsNullOrWhiteSpace(result)) {
+            m.Expression = result.Substring(6);
+        }
+    } catch {
+        // ignore errors
+    } 
+}
+```
+This snippet uses the TabularEditor's proxy that connects to the external webservice and returns nicely formatted DAX expression. Do nothing in case of error.
