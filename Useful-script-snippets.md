@@ -123,6 +123,24 @@ var tsv = ReadFile("Exported Properties 1.tsv");
 ImportProperties(tsv);
 ```
 
+#### Generating documentation
+The `ExportProperties` method shown above, can also be used if you want to document all or parts of your model. The following snippet will extract a set of properties from all visible measures or columns in a Tabular Model, and save it as a TSV file:
+
+```csharp
+// Construct a list of all visible columns and measures:
+var objects = Model.AllMeasures.Where(m => !m.IsHidden && !m.Table.IsHidden).Cast<ITabularNamedObject>()
+      .Concat(Model.AllColumns.Where(c => !c.IsHidden && !c.Table.IsHidden));
+
+// Get their properties in TSV format (tabulator-separated):
+var tsv = ExportProperties(objects,"Name,ObjectType,Parent,Description,FormatString,DataType,Expression");
+
+// (Optional) Output to screen (can then be copy-pasted into Excel):
+// tsv.Output();
+
+// ...or save the TSV to a file:
+SaveFile("documentation.tsv", tsv);
+```
+
 #### Creating Data Columns from Partition Source metadata
 If a table uses a Query partition based on an OLE DB provider data source, we can automatically refresh the column metadata of that table by executing the following snippet:
 ```csharp
