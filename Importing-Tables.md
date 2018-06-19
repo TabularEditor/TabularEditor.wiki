@@ -34,4 +34,7 @@ When you're ready to import a table, choose "Import Table..." from the "Model" m
 Before you hit "Import", you can remove columns that you don't want imported, change data types or rename imported columns, [although it is usually best to do that in the source](https://www.sqlbi.com/articles/data-import-best-practices-in-power-bi/).
 
 After clicking "Import", a new table with the chosen columns will be created. Provide a name for the table, and notice that the table includes one partition which uses the same query that you specified in the Import Table dialog:
+
 ![image](https://user-images.githubusercontent.com/8976200/41612206-79f69e0a-73f2-11e8-92cc-8c7ea2e07cc7.png)
+
+That's it! No more going back and forth between Tabular Editor and SSDT.
