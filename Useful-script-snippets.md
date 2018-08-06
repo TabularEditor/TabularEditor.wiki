@@ -91,7 +91,7 @@ foreach(var m in Selected.Measures) {
 #### Export object properties to a file
 For some workflows, it may be useful to edit multiple object properties in bulk using Excel. Use the following snippet to export a standard set of properties to a .TSV file, which can then be subsequently imported (see below).
 ```csharp
-// Export all columns and their properties, for the selected objects:
+// Export properties for the currently selected objects:
 var tsv = ExportProperties(Selected);
 SaveFile("Exported Properties 1.tsv", tsv);
 ```
