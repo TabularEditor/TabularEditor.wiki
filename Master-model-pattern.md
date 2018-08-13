@@ -13,7 +13,7 @@ The idea is quite simple. Start by adding a number of new perspectives to your m
 
 ![image](https://user-images.githubusercontent.com/8976200/43960154-6b637042-9cb1-11e8-906b-6671bbb9558e.png)
 
-Here, we use a `$`-sign as the prefix on the perspective names. We will describe a technique later on, that removes these perspectives from the final models, so that users will not see them. They are only used by the model developers.
+Here, we use a `$`-sign as the prefix on the perspective names. Later on we will see how these perspectives are stripped from the model, so that end users will not see them. They are only used by the model developers.
 
 Now, simply add all objects needed in the individual models to these perspectives. Use the Perspective dropdown in Tabular Editor to confirm that a model contains the necessary objects. Here's a handy script that can be used to ensure that all dependencies are included in the perspective as well:
 
@@ -123,7 +123,7 @@ If you're a team of developers working on the model, you should already be using
 ![image](https://user-images.githubusercontent.com/8976200/44029969-935e0efe-9eff-11e8-93de-c1223f7ebe7f.png)
 
 ### Adding more fine-grained control
-By now, you've probably guessed that we're going to use scripting, to create one version of the model for every of our prefixed "developer" perspectives, by simply removing all objects from the model, that are not included in the perspective. However, before we do that, there are a couple more situations we need to handle.
+By now, you've probably guessed that we're going to use scripting to create one version of the model for every of our prefixed developer perspectives. The script will simply remove all objects from the model, that are not included in a given developer perspective. However, before we do that, there are a couple more situations we need to handle.
 
 #### Controlling non-perspective objects
 Some objects, such as perspectives, data sources and roles, are not included nor excluded from perspectives themselves, but we may still need a way to specify which of our model versions they should belong to. For this, we're going to use annotations. So going back to our Adventure Works model, we may want the "Inventory" and "Internet Operation" perspectives to appear in "$InternetModel" and "$ManagementModel", while "Reseller Operation" should appear in "$ResellerModel" and "$ManagementModel".
@@ -168,12 +168,12 @@ Use your new custom actions to apply model version specific changes to the devel
 In the screenshot above, we have 3 annotations for each of the developer perspectives. In reality, though, we would only need to create these annotations for those developer perspectives where the properties should differ from their native values.
 
 ### Deploying different versions
-Finally, we are ready to deploy our model as 3 different versions. Unfortunately, the Deployment Wizard UI in Tabular Editor cannot split up the model for us, based on the perspectives and annotations we created, so we'd have to create an additional script, that strips down our model to a specific version. This script can then be executed as part of a command-line deployment, so that the whole deployment process can be packaged in a command file, a PowerShell executable or maybe even integrated in your build/automated deployment process?
+Finally, we are ready to deploy our model as 3 different versions. Unfortunately, the Deployment Wizard UI in Tabular Editor cannot split up the model for us based on the perspectives and annotations we created, so we'd have to create an additional script, that strips down our model to a specific version. This script can then be executed as part of a command-line deployment, so that the whole deployment process can be packaged in a command file, a PowerShell executable or maybe even integrated in your build/automated deployment process?
 
 The script we need looks like the following. The idea is that we create one script per dveloper perspective. Save the script as a text file and name it something like `ResellerModel.cs`:
 
 ```csharp
-var version = "$ResellerModel"; // TODO: Replace this with the proper value
+var version = "$ResellerModel"; // TODO: Replace this with the name of your developer perspective
 
 // Remove tables, measures, columns and hierarchies that are not part of the perspective:
 foreach(var t in Model.Tables.ToList()) {
@@ -185,10 +185,14 @@ foreach(var t in Model.Tables.ToList()) {
     }
 }
 
-// Remove perspectives based on annotations:
+// Remove user perspectives based on annotations and all developer perspectives:
 foreach(var p in Model.Perspectives.ToList()) {
-    if(p.GetAnnotation("DevPerspectives") == null) continue;
-    if(!p.GetAnnotation("DevPerspectives").Contains(version)) p.Delete();
+    if(p.Name.StartsWith("$")) p.Delete();
+
+    // Keep all other perspectives that do not have the "DevPerspectives" annotation, while removing
+    // those that have the annotation, if <version> is not specified in the annotation:
+    if(p.GetAnnotation("DevPerspectives") != null && !p.GetAnnotation("DevPerspectives").Contains(version)) 
+        p.Delete();
 }
 
 // Remove data sources based on annotations:
@@ -214,7 +218,7 @@ foreach(Measure m in Model.AllMeasures) {
 // TODO: Modify other objects based on annotations, if applicable...
 ```
 
-**Explanation:** First, we remove all tables, columns, measures and hierarchies, that are not part of the perspective defined in line 1 of the script. Then, we remove any additional objects where we may have applied the "DevPerspectives" annotation as described previously. Finally, we apply any changes to measure expressions, format strings or descriptions based on the annotations, if any. Note that we could also just add additional model changes directly to this script, if we wanted to, but the whole point of this exercise was how we can maintain several models directly from within Tabular Editor.
+**Explanation:** First, we remove all tables, columns, measures and hierarchies, that are not part of the perspective defined in line 1 of the script. Then, we remove any additional objects where we may have applied the "DevPerspectives" annotation as described previously, along with all the developer perspectives themselves. Finally, we apply any changes to measure expressions, format strings or descriptions based on the annotations, if any. Note that we could also just add additional model changes directly to this script, if we wanted to, but the whole point of this exercise was how we can maintain several models directly from within Tabular Editor.
 
 Finally, we can load our Model.bim file, execute the script, and deploy the modified model in one go, using the following [command line syntax](https://github.com/otykier/TabularEditor/wiki/Command-line-Options):
 
