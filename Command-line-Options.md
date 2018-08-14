@@ -9,39 +9,40 @@ start /wait TabularEditor.exe /?
 ```
 Output:
 ```
-Tabular Editor 2.6.6489.13575
---------------------------------
+Tabular Editor 2.7.xxxx.xxxxx
+-----------------------------
 Usage:
 
-TABULAREDITOR file [-S script] [-B output] [-D server database [-L username password]
-    [-O [-C [placeholder1 value1 [placeholder2 value2 [...]]]] [-P]] [-R [-M]]] [-V [-W]]
-    [-A [rulefile]]
+TABULAREDITOR ( file | server database ) [-S script] [-B output] [-A [rulefile]] [-V]
+    [-D server database [-L user pass] [-O [-C [plch1 value1 [plch2 value2 [...]]]] [-P]] [-R [-M]] [-W]]
 
 file                Full path of the Model.bim file or database.json model folder to load.
+server              Server\instance name or connection string from which to load the model
+database            Database ID of the model to load
 -S / -SCRIPT        Execute the specified script on the model after loading.
   script              Full path of a file containing a C# script to execute.
 -B / -BUILD         Saves the model (after optional script execution) as a Model.bim file.
   output              Full path of the Model.bim file to save to.
--D / -DEPLOY        Command-line deployment
-  server              Name of server to deploy to.
-  database            ID of the database to deploy (create/overwrite).
--L / -LOGIN         Disables integrated security when connecting to the server. Specify:
-  username            Username (must be a user with admin rights on the server)
-  password            Password
--O / -OVERWRITE     Allow deploy (overwrite) of an existing database.
--C / -CONNECTIONS   Deploy (overwrite) existing data sources in the model. After the -C
-                    switch, you can (optionally) specify any number of placeholder-value
-                    pairs. Doing so, will replace any occurrence of the specified
-                    "placeholder" in the connection strings of every data source in
-                    the model, with the specified "value".
--P / -PARTITIONS    Deploy (overwrite) existing table partitions in the model.
--R / -ROLES         Deploy roles.
--M / -MEMBERS       Deploy role members.
 -V / -VSTS          Output Visual Studio Team Services logging commands.
--W / -WARN          Outputs information about unprocessed objects as warnings.
 -A / -ANALYZE       Runs Best Practice Analyzer and outputs the result to the console.
   rulefile            Optional path of file containing BPA rules to be analyzed. If not
                       specified, model is analyzed against global rules on the machine.
+-D / -DEPLOY        Command-line deployment
+  server              Name of server to deploy to or connection string to Analysis Services.
+  database            ID of the database to deploy (create/overwrite).
+  -L / -LOGIN         Disables integrated security when connecting to the server. Specify:
+    user                Username (must be a user with admin rights on the server)
+    pass                Password
+  -O / -OVERWRITE     Allow deploy (overwrite) of an existing database.
+    -C / -CONNECTIONS   Deploy (overwrite) existing data sources in the model. After the -C
+                        switch, you can (optionally) specify any number of placeholder-value
+                        pairs. Doing so, will replace any occurrence of the specified
+                        placeholders (plch1, plch2, ...) in the connection strings of every
+                        data source in the model, with the specified values (value1, value2, ...).
+    -P / -PARTITIONS    Deploy (overwrite) existing table partitions in the model.
+  -R / -ROLES         Deploy roles.
+    -M / -MEMBERS       Deploy role members.
+  -W / -WARN          Outputs information about unprocessed objects as warnings.
 ```
 
 ## Automating script changes
@@ -83,3 +84,13 @@ start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D ssasserver data
 ![image](https://user-images.githubusercontent.com/8976200/27128146-bc044356-50fd-11e7-9a67-b893fc48ea50.png)
 
 If the deployment fails for any reason, Tabular Editor returns the "Failed" status to VSTS, regardless of whether or not you are using the "-W" switch.
+
+## Running the Best Practice Analyzer
+
+You can use the "-A" switch to have Tabular Editor scan your model for all objects that are in violation of any Best Practice Rules defined on the local machine (in the %AppData%\..\Local\TabularEditor\BPARules.json file), or as annotations within the model itself. Alternatively, you can specify a path of a .json file containing Best Practice Rules after the "-A" switch, to scan the model using the rules defined in the file. Objects that are in violation will be outputted to the console.
+
+If you're also using the "-V" switch, the severity level of each rule will determine how the rule violation is reported to VSTS:
+
+* Severity = 1 will cause an ERROR
+* Severity = 2 will cause a WARNING
+* Severity >= 3 will be informational only
