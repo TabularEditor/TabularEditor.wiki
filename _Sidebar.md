@@ -19,6 +19,7 @@
 * [Command Line](https://github.com/otykier/TabularEditor/wiki/Command-line-Options)
 * [Best Practice Analyzer](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer)
 * [Advanced Filtering](https://github.com/otykier/TabularEditor/wiki/Advanced-Filtering-of-the-Explorer-Tree)
+* [Master Model Pattern](https://github.com/otykier/TabularEditor/wiki/Master-model-pattern)
 
 ## For Developers
 * TabularEditor.Scripting
