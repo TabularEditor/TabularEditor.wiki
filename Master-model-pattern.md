@@ -140,7 +140,7 @@ When adding new *user* perspectives to the model, remember to add the same annot
 There may also be situations where the same measure should have slightly different expressions or format strings across the different model versions. Again, we can use annotation to provide the metadata per developer perspective, and then apply the metadata when we script out the final model.
 
 The easiest way to get all object properties serialized into text, would probably be the [ExportProperties](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#export-object-properties-to-a-file) script function. However, that’s a little overkill for our use case, so let’s just specify directly which properties we want to store as annotations. Create the following script:
-```
+```csharp
 foreach(var m in Selected.Measures) { 
     m.SetAnnotation(Selected.Perspective.Name + "_Expression", m.Expression);
     m.SetAnnotation(Selected.Perspective.Name + "_FormatString", m.FormatString);
@@ -152,7 +152,7 @@ And save it as a custom action named "Save Metadata as Annotations":
 ![image](https://user-images.githubusercontent.com/8976200/44033695-7a754482-9f0b-11e8-937b-0bc0987ce7cb.png)
 
 Similarly, save the following script as a custom action called "Load Metadata from Annotations":
-```
+```csharp
 foreach(Measure m in Selected.Measures) { 
     var expr = m.GetAnnotation(Selected.Perspective.Name + "_Expression"); if(expr == null) continue;
     m.Expression = expr;
@@ -224,15 +224,23 @@ foreach(Measure m in Model.AllMeasures) {
 
 Finally, we can load our Model.bim file, execute the script, and deploy the modified model in one go, using the following [command line syntax](https://github.com/otykier/TabularEditor/wiki/Command-line-Options):
 
-```cmd
-start /wait /d "c:\Program Files (x86)\Tabular Editor" TabularEditor.exe Model.bim -S ResellerModel.cs -D localhost AdventureWorksReseller -O
+```sh
+start /wait /d "c:\Program Files (x86)\Tabular Editor" TabularEditor.exe Model.bim -S ResellerModel.cs -D localhost AdventureWorksReseller -O -R
 ```
 To deploy the Internet or Management versions, we would need to do the same, providing the corresponding scripts:
-```cmd
-start /wait /d "c:\Program Files (x86)\Tabular Editor" TabularEditor.exe Model.bim -S InternetModel.cs -D localhost AdventureWorksInternet -O
-start /wait /d "c:\Program Files (x86)\Tabular Editor" TabularEditor.exe Model.bim -S ManagementModel.cs -D localhost AdventureWorksManagement -O
+```sh
+start /wait /d "c:\Program Files (x86)\Tabular Editor" TabularEditor.exe Model.bim -S InternetModel.cs -D localhost AdventureWorksInternet -O -R
+start /wait /d "c:\Program Files (x86)\Tabular Editor" TabularEditor.exe Model.bim -S ManagementModel.cs -D localhost AdventureWorksManagement -O -R
 ```
-This assumes that you are executing the command line within the directory of your Model.bim file (or Database.json file if using the "Save to Folder"-functionality). The -S switch instructs Tabular Editor to apply the supplied script to the model, and the -D switch performs the deployment. The -O switch allows overwriting an existing database with the same name.
+
+This assumes that you are executing the command line within the directory of your Model.bim file (or Database.json file if using the "Save to Folder"-functionality). The -S switch instructs Tabular Editor to apply the supplied script to the model, and the -D switch performs the deployment. The -O switch allows overwriting an existing database with the same name, and the -R switch indicates that we also want to overwrite roles of the target database.
+
+### Master model processing
+If you have a dedicated processing server and large amounts of data overlap between the individual models, it may make sense for you to process the data into the master model first, before splitting it up. This way, you can avoid processing the same data several times, into individual models. The recipe for this is outlined below:
+
+1. (Optional - in case there were metadata changes) Deploy your master model to your processing server
+2. Perform the processing you need on your master model
+3. Synchronise the master model into every individual model and use the command above to strip down the individual models after synchronisation, followed by a ProcessRecalc if necessary.
 
 ### Conclusion
 The technique described here can be very helpful when maintaining many similar models with a lots of shared functionality, such as Calendar tables and other common dimensions. The scripts used can be neatly reused as Custom Actions within Tabular Editor, while the actual deployment can be automated in various ways.
