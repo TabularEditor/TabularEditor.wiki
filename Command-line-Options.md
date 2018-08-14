@@ -45,6 +45,12 @@ database            Database ID of the model to load
   -W / -WARN          Outputs information about unprocessed objects as warnings.
 ```
 
+## Connecting to Azure Analysis Services
+You can use any valid SSAS connection string in place of a server name in the command. The following command loads a model from Azure Analysis Services and saves it locally as a Model.bim file:
+
+```
+start /wait TabularEditor.exe "Provider=MSOLAP;Data Source=asazure://northeurope.asazure.windows.net/MyAASServer;User ID=xxxx;Password=xxxx;Persist Security Info=True;Impersonation Level=Impersonate" MyModelDB -B "C:\Projects\FromAzure\Model.bim"
+```
 ## Automating script changes
 If you have created a script inside Tabular Editor, and you want to apply this script to a Model.bim file prior to deployment, you can use the command-line option "-S" (Script):
 
