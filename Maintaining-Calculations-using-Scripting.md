@@ -10,6 +10,8 @@ The fact table has a number of numeric columns which are simply aggregated up as
 
 For the purposes of this article, we'll call these **base** measures. In real life, the formula of the base measures could be more complex, but that does not matter in general, as we will see in a moment. The central idea, is that we will use our TSV file 
 
-
+*** TODO ***
+ 
 , as long as the calculations we are trying to build can still be constructed from one or more base measures, evaluated within any valid filter context.
 
+*** TODO ***
