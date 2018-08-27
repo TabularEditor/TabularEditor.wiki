@@ -45,6 +45,7 @@ As of version 2.7.3, Tabular Editor now supports the following keyboard shortcut
 | Toggle Alphabetical Ordering | Ctrl+F2 |
 | Toggle all object types | Ctrl+F3 |
 | Filter | Ctrl+F |
+| Toggle filter | Ctrl+Shift+F |
 | Edit Expression | Enter |
 | Navigate back | Alt+Left arrow |
 | Navigate forward | Alt+Right arrow |
