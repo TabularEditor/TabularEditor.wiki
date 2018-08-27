@@ -19,7 +19,9 @@ As of version 2.7.3, Tabular Editor now supports the following keyboard shortcut
 | --- | --- |
 | Find | Ctrl+F |
 | Find and replace | Ctrl+H |
-| Go to definition | F2 |
+| Go to definition | F12 |
+| Navigate back | Alt+Left arrow |
+| Navigate forward | Alt+Right arrow |
 | Format DAX | Ctrl+Shift+D |
 | Comment lines | Ctrl+Shift+C |
 | Uncomment lines | Ctrl+Shift+U |
