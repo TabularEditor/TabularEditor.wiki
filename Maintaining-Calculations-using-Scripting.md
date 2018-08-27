@@ -1,4 +1,6 @@
-This article demonstrates how you can use the Advanced Scripting feature in Tabular Editor, to maintain calculations within several measures in a consistent way. In the examples given, we will use a TSV file (tabulator separated values) to centrally define all the calculations we need. The advantages of using a TSV file is that it can be easily edited within Excel, while at the same time being easy to parse and load from within a script in Tabular Editor.
+This article demonstrates how you can use the Advanced Scripting feature in Tabular Editor, to maintain DAX logic across several objects in a consistent way. In the [Useful Script Snippets article](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets), we already saw [how we can use Custom Actions to quickly generate many measures](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#generate-time-intelligence-measures) with similar logic, which can be useful when creating Time Intelligence calculations, for example.
+
+In this article, we're going to expand on this idea by creating a scripting "framework", which will allow us to centrally define all the calculations we need within a TSV file (Tabulator Separated Values). The advantages of using a TSV file is that it can be easily edited within Excel, while at the same time being easy to parse and load from within a script in Tabular Editor.
 
 For this article, we will focus on the Internet Sales fact and related dimensions of good 'ol Adventure Works:
 
@@ -8,7 +10,7 @@ The fact table has a number of numeric columns which are simply aggregated up as
 
 ![image](https://user-images.githubusercontent.com/8976200/44196409-270be200-a13c-11e8-9994-0a8f2fa19e1a.png)
 
-For the purposes of this article, we'll call these **base** measures. In real life, the formula of the base measures could be more complex, but that does not matter in general, as we will see in a moment. The central idea, is that we will use our TSV file 
+For the purposes of this article, we'll call these the **base measures**. In real life, the formula of the base measures could be more complex, but that does not matter in general, as we will see in a moment. The central idea, is that we will use our TSV file to define a set of formulas involving the base measures as well as filter contexts that will be applied outside the calculations.
 
 *** TODO ***
  
