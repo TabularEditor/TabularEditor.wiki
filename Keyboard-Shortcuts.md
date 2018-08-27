@@ -41,6 +41,9 @@ As of version 2.7.3, Tabular Editor now supports the following keyboard shortcut
 | Toggle hierarchies | Ctrl+3 |
 | Toggle display folders | Ctrl+4 |
 | Toggle hidden objects | Ctrl+5 |
+| Toggle Metadata Columns | Ctrl+F1 |
+| Toggle Alphabetical Ordering | Ctrl+F2 |
+| Toggle all object types | Ctrl+F3 |
 | Filter | Ctrl+F |
 | Edit Expression | Enter |
 | Navigate back | Alt+Left arrow |
