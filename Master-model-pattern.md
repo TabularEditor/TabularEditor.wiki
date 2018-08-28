@@ -169,6 +169,21 @@ Use your new custom actions to apply model version specific changes to the devel
 
 In the screenshot above, we have 3 annotations for each of the developer perspectives. In reality, though, we would only need to create these annotations for those developer perspectives where the properties should differ from their native values.
 
+### Altering partition queries
+We can use a similar technique to apply changes to partition queries between the different versions. For example, we may want different SQL `WHERE` criterias on some partition queries depending on the version. Let's start by creating a set of new annotations on our *table* objects, to specify the base SQL query we want our partitions to use for each version. Here, for example, we want to restrict which records are included in the Product table on two of our three versions:
+
+![image](https://user-images.githubusercontent.com/8976200/44736562-69221580-aaa4-11e8-82ee-88388015d30d.png)
+
+For tables that have multiple queries, we specify the WHERE criteria using "placeholders", that will be replaced later on:
+
+![image](https://user-images.githubusercontent.com/8976200/44737015-b3f05d00-aaa5-11e8-9bad-cadd5b4dae35.png)
+
+Define the placeholder values within each partition:
+
+![image](https://user-images.githubusercontent.com/8976200/44737199-2a8d5a80-aaa6-11e8-8813-8189b593da98.png)
+
+In dynamic partitioning scenarios, don't forget to include these annotations in the script you're using when creating the new partitions.
+
 ### Deploying different versions
 Finally, we are ready to deploy our model as 3 different versions. Unfortunately, the Deployment Wizard UI in Tabular Editor cannot split up the model for us based on the perspectives and annotations we created, so we'd have to create an additional script, that strips down our model to a specific version. This script can then be executed as part of a command-line deployment, so that the whole deployment process can be packaged in a command file, a PowerShell executable or maybe even integrated in your build/automated deployment process?
 
@@ -215,6 +230,24 @@ foreach(Measure m in Model.AllMeasures) {
     m.Expression = expr;
     m.FormatString = m.GetAnnotation(version + "_FormatString");
     m.Description = m.GetAnnotation(version + "_Description");    
+}
+
+// Set partition queries according to annotations:
+foreach(Table t in Model.Tables) {
+    var queryWithPlaceholders = t.GetAnnotation(version + "_PartitionQuery"); if(queryWithPlaceholders == null) continue;
+    
+    // Loop through all partitions in this table:
+    foreach(Partition p in t.Partitions) {
+        
+        var finalQuery = queryWithPlaceholders;
+
+        // Replace all placeholder values:
+        foreach(var placeholder in p.Annotations.Keys) {
+            finalQuery = finalQuery.Replace("%" + placeholder + "%", p.GetAnnotation(placeholder));
+        }
+
+        p.Query = finalQuery;
+    }
 }
 
 // TODO: Modify other objects based on annotations, if applicable...
