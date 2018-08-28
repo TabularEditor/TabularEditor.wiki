@@ -271,11 +271,12 @@ start /wait /d "c:\Program Files (x86)\Tabular Editor" TabularEditor.exe Model.b
 This assumes that you are executing the command line within the directory of your Model.bim file (or Database.json file if using the "Save to Folder"-functionality). The -S switch instructs Tabular Editor to apply the supplied script to the model, and the -D switch performs the deployment. The -O switch allows overwriting an existing database with the same name, and the -R switch indicates that we also want to overwrite roles of the target database.
 
 ### Master model processing
-If you have a dedicated processing server and large amounts of data overlap between the individual models, it may make sense for you to process the data into the master model first, before splitting it up. This way, you can avoid processing the same data several times, into individual models. **This assumes, however, that you are not processing any tables where the partition query has been changes between versions, as shown in [this section](https://github.com/otykier/TabularEditor/wiki/Master-model-pattern#altering-partition-queries).** The recipe for this is outlined below:
+If you have a dedicated processing server and large amounts of data overlap between the individual models, it may make sense for you to process the data into the master model first, before splitting it up. This way, you can avoid processing the same data several times, into individual models. **This assumes, however, that you are not processing any tables where the partition query has been changed between versions, as shown in [this section](https://github.com/otykier/TabularEditor/wiki/Master-model-pattern#altering-partition-queries).** The recipe for this is outlined below:
 
 1. (Optional - in case there were metadata changes) Deploy your master model to your processing server
-2. Perform the processing you need on your master model
+2. Perform the processing you need on your master model (do not process tables that have version-specific partition queries).
 3. Synchronise the master model into every individual model and use the command above to strip down the individual models after synchronisation, followed by a ProcessRecalc if necessary.
+4. (Optional) Process any tables on the individual models, that have version-specific partition queries.
 
 ### Conclusion
 The technique described here can be very helpful when maintaining many similar models with a lots of shared functionality, such as Calendar tables and other common dimensions. The scripts used can be neatly reused as Custom Actions within Tabular Editor, while the actual deployment can be automated in various ways.
