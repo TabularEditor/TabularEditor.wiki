@@ -174,7 +174,7 @@ We can use a similar technique to apply changes to partition queries between the
 
 ![image](https://user-images.githubusercontent.com/8976200/44736562-69221580-aaa4-11e8-82ee-88388015d30d.png)
 
-For tables that have multiple queries, we specify the WHERE criteria using "placeholders", that will be replaced later on:
+For tables that have multiple partitions, we specify the WHERE criteria using "placeholders", that will be replaced later on:
 
 ![image](https://user-images.githubusercontent.com/8976200/44737015-b3f05d00-aaa5-11e8-9bad-cadd5b4dae35.png)
 
@@ -182,12 +182,12 @@ Define the placeholder values within each partition (note, you must be using [Ta
 
 ![image](https://user-images.githubusercontent.com/8976200/44737199-2a8d5a80-aaa6-11e8-8813-8189b593da98.png)
 
-In dynamic partitioning scenarios, don't forget to include these annotations in the script you're using when creating the new partitions.
+In dynamic partitioning scenarios, don't forget to include these annotations in the script you're using when creating the new partitions. In the next section, we'll see how to apply these placeholder values during deployment.
 
 ### Deploying different versions
 Finally, we are ready to deploy our model as 3 different versions. Unfortunately, the Deployment Wizard UI in Tabular Editor cannot split up the model for us based on the perspectives and annotations we created, so we'd have to create an additional script, that strips down our model to a specific version. This script can then be executed as part of a command-line deployment, so that the whole deployment process can be packaged in a command file, a PowerShell executable or maybe even integrated in your build/automated deployment process?
 
-The script we need looks like the following. The idea is that we create one script per dveloper perspective. Save the script as a text file and name it something like `ResellerModel.cs`:
+The script we need looks like the following. The idea is that we create one script per developer perspective. Save the script as a text file and name it something like `ResellerModel.cs`:
 
 ```csharp
 var version = "$ResellerModel"; // TODO: Replace this with the name of your developer perspective
@@ -253,7 +253,9 @@ foreach(Table t in Model.Tables) {
 // TODO: Modify other objects based on annotations, if applicable...
 ```
 
-**Explanation:** First, we remove all tables, columns, measures and hierarchies, that are not part of the perspective defined in line 1 of the script. Then, we remove any additional objects where we may have applied the "DevPerspectives" annotation as described previously, along with all the developer perspectives themselves. Finally, we apply any changes to measure expressions, format strings or descriptions based on the annotations, if any. Note that we could also just add additional model changes directly to this script, if we wanted to, but the whole point of this exercise was how we can maintain several models directly from within Tabular Editor.
+**Explanation:** First, we remove all tables, columns, measures and hierarchies, that are not part of the perspective defined in line 1 of the script. Then, we remove any additional objects where we may have applied the "DevPerspectives" annotation as described previously, along with all the developer perspectives themselves. Afterwards, we apply any changes to measure expressions, format strings or descriptions based on the annotations, if any. Finally, we apply partition queries as defined in annotations (if any), while also replacing placeholder values with the annotated values (if any).
+
+Note that we could also just add additional specific model changes directly to this script, if we wanted to, but the whole point of this exercise was how we can maintain several models directly from within Tabular Editor. The script above is the same, regardless of which version we want to deploy (except, of course, for line 1).
 
 Finally, we can load our Model.bim file, execute the script, and deploy the modified model in one go, using the following [command line syntax](https://github.com/otykier/TabularEditor/wiki/Command-line-Options):
 
@@ -269,7 +271,7 @@ start /wait /d "c:\Program Files (x86)\Tabular Editor" TabularEditor.exe Model.b
 This assumes that you are executing the command line within the directory of your Model.bim file (or Database.json file if using the "Save to Folder"-functionality). The -S switch instructs Tabular Editor to apply the supplied script to the model, and the -D switch performs the deployment. The -O switch allows overwriting an existing database with the same name, and the -R switch indicates that we also want to overwrite roles of the target database.
 
 ### Master model processing
-If you have a dedicated processing server and large amounts of data overlap between the individual models, it may make sense for you to process the data into the master model first, before splitting it up. This way, you can avoid processing the same data several times, into individual models. The recipe for this is outlined below:
+If you have a dedicated processing server and large amounts of data overlap between the individual models, it may make sense for you to process the data into the master model first, before splitting it up. This way, you can avoid processing the same data several times, into individual models. **This assumes, however, that you are not processing any tables where the partition query has been changes between versions, as shown in [this section](https://github.com/otykier/TabularEditor/wiki/Master-model-pattern#altering-partition-queries).** The recipe for this is outlined below:
 
 1. (Optional - in case there were metadata changes) Deploy your master model to your processing server
 2. Perform the processing you need on your master model
