@@ -1,6 +1,19 @@
-Here's a collection of small script snippets to get you started using the [Advanced Scripting functionality](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting) of Tabular Editor. Many of these scripts are useful to save as [Custom Actions](https://github.com/otykier/TabularEditor/wiki/Custom-Actions), so that you can easily reuse them from the context menu.
+Here's a collection of small script snippets to get you started using the [Advanced Scripting functionality](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting) of Tabular Editor. Many of these scripts are useful to save as [Custom Actions](https://github.com/otykier/TabularEditor/wiki/Custom-Actions), so that you can easily reuse them from the context menu.'
 
-#### Create measure from columns
+### Table of contents
+
+* [Create measures from columns](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#create-measures-from-columns)
+* [Generate Time Intelligence measures](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#generate-time-intelligence-measures)
+* [Handling perspectives](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#handling-perspectives)
+* [Export object properties to a file](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#export-object-properties-to-a-file)
+* [Generating documentation](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#generating-documentation)
+* [Creating data columns from partition source metadata](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#creating-data-columns-from-partition-source-metadata)
+* [Format DAX expressions](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#format-dax-expressions)
+* [Generate list of source columns for a table](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#generate-list-of-source-columns-for-a-table)
+
+***
+
+#### Create measures from columns
 ```csharp
 // Creates a SUM measure for every currently selected column and hide the column.
 foreach(var c in Selected.Columns)
@@ -152,6 +165,8 @@ SaveFile("documentation.tsv", tsv);
 ***
 
 #### Creating Data Columns from Partition Source metadata
+**Note:** If you're using version 2.7.2 or newer, make sure to try the new "Import Table..." feature.
+
 If a table uses a Query partition based on an OLE DB provider data source, we can automatically refresh the column metadata of that table by executing the following snippet:
 ```csharp
 Model.Tables["Reseller Sales"].RefreshDataColumns();
