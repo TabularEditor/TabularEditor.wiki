@@ -15,6 +15,8 @@ foreach(var c in Selected.Columns)
 ```
 This snippet uses the `<Table>.AddMeasure(<name>, <expression>, <displayFolder>)` function to create a new measure on the table. We use the `DaxObjectFullName` property to get the fully qualified name of the column for use in the DAX expression: `'TableName'[ColumnName]`.
 
+***
+
 #### Generate Time Intelligence measures
 First, create custom actions for individual Time Intelligence aggregations. For example:
 ```csharp
@@ -38,6 +40,8 @@ CustomAction(@"Time Intelligence\Create LY measure");
 This illustrates how you can execute one (or more) Custom Actions from within another action (beware of circular references - that will cause Tabular Editor to crash). Save this as a new Custom Action "Time Intelligence\All of the above", and you will have an easy way to generate all your Time Intelligence measures with a single click:
 
 ![image](https://user-images.githubusercontent.com/8976200/36632257-5565c8ca-197c-11e8-8498-82667b6e1049.png)
+
+***
 
 #### Handling perspectives ####
 Measures, columns, hierarchies and tables all expose the `InPerspective` property, which holds a True/False value for every perspective in the model, that indicates if the given object is a member of that perspective or not. So for example:
@@ -88,6 +92,8 @@ foreach(var m in Selected.Measures) {
 }
 ```
 
+***
+
 #### Export object properties to a file
 For some workflows, it may be useful to edit multiple object properties in bulk using Excel. Use the following snippet to export a standard set of properties to a .TSV file, which can then be subsequently imported (see below).
 ```csharp
@@ -123,6 +129,8 @@ var tsv = ReadFile("Exported Properties 1.tsv");
 ImportProperties(tsv);
 ```
 
+***
+
 #### Generating documentation
 The `ExportProperties` method shown above, can also be used if you want to document all or parts of your model. The following snippet will extract a set of properties from all visible measures or columns in a Tabular Model, and save it as a TSV file:
 
@@ -141,6 +149,8 @@ var tsv = ExportProperties(objects,"Name,ObjectType,Parent,Description,FormatStr
 SaveFile("documentation.tsv", tsv);
 ```
 
+***
+
 #### Creating Data Columns from Partition Source metadata
 If a table uses a Query partition based on an OLE DB provider data source, we can automatically refresh the column metadata of that table by executing the following snippet:
 ```csharp
@@ -158,21 +168,25 @@ source.ConnectionString = oldConnectionString;
 ```
 This assumes that the partitions of the 'Reseller Sales' table is using a Provider Data Source with the name "DWH".
 
-#### Format DAX expressions
-```csharp
-// Formats expression of all selected measures.
-foreach(var m in Selected.Measures) {
-    var textToFormat = "x :=" + m.Expression;
-            
-    try {
-        var result = TabularEditor.Dax.DaxFormatterProxy.FormatDax(textToFormat).FormattedDax;
+***
 
-        if (!string.IsNullOrWhiteSpace(result)) {
-            m.Expression = result.Substring(6);
-        }
-    } catch {
-        // ignore errors
-    } 
-}
+#### Format DAX expressions
+Please don't abuse this. www.daxformatter.com is a free service after all, so avoid looping through all your measures in cases where there are several hundreds.
+
+```csharp
+// Works in Tabular Editor version 2.7.3 or newer:
+Selected.Measures.ForEach(m => m.Expression = FormatDax(m.Expression));
 ```
-This snippet uses the TabularEditor's proxy that connects to the external webservice and returns nicely formatted DAX expression. Do nothing in case of error.
+
+***
+
+#### Generate list of source columns for a table
+The following script outputs a nicely formatted list of source columns for the currently selected table. This may be useful if you want to replace partition queries that use `SELECT *` with explicit columns.
+
+```csharp
+string.Join(",\r\n", 
+    Selected.Table.DataColumns
+        .OrderBy(c => c.SourceColumn)
+        .Select(c => "[" + c.SourceColumn + "]")
+    ).Output();
+```
