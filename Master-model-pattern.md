@@ -278,5 +278,27 @@ If you have a dedicated processing server and large amounts of data overlap betw
 3. Synchronise the master model into every individual model and use the command above to strip down the individual models after synchronisation, followed by a ProcessRecalc if necessary.
 4. (Optional) Process any tables on the individual models, that have version-specific partition queries.
 
+### Tips and tricks
+When you're starting to use custom annotations a lot, there may be situations where you want to list all objects with a specific annotation. This is where the Dynamic LINQ expressions of the Filter-box comes in handy.
+
+First off, let's say we wanted to find all objects where we added an annotation with the name "$InternetModel_Expression". Type the following into the filter textbox and hit ENTER:
+
+```
+:GetAnnotation("$InternetModel_Expression")<>null
+```
+
+Or, if you want to find all objects, that have an annotation ending with the word "_Expression", use:
+```
+:GetAnnotations().Any(EndsWith("_Expression"))
+```
+
+Note that these functions are case-sensitive, so if your annotation was written in lowercase, the above filter would not catch it.
+
+You could also search for objects where the annotation had a specific value:
+
+```
+:GetAnnotation($InternetModel_Description).Contains("TODO")
+```
+
 ### Conclusion
 The technique described here can be very helpful when maintaining many similar models with a lots of shared functionality, such as Calendar tables and other common dimensions. The scripts used can be neatly reused as Custom Actions within Tabular Editor, while the actual deployment can be automated in various ways.
