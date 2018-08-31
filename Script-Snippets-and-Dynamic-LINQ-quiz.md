@@ -47,6 +47,6 @@ t.UsedInRelationships.Where(r => r.FromTable == t).Select(r => r.ToTable).Output
 </details>
 
 <details><summary><i>Dynamic LINQ solution</i></summary>
-<pre><code>:UsedInRelationships.Any(ToTable=current and FromTable.Name = "Reseller Total Sales")</code></pre>
+<pre><code>:UsedInRelationships.Any(ToTable=current and FromTable.Name = "Reseller Sales")</code></pre>
 <b>Explanation:</b> Let's read this expression from left to right, keeping in mind that this is evaluated for every object in the model. <code>UsedInRelationships</code> is a list of relationships in which the current object participates. At this point, we've ruled out anything that's not a table or a column object, as these are the only ones that have the <code>UsedInRelationships</code> property. To filter anything that's not a dimension table, we only want to consider relationships pointing <i>to</i> the current object, <i>from</i> the table in question. <code>.Any( ... )</code> evaluates to true if at least one of the relationships satisfies the condition: <code>ToTable=current and FromTable.Name = "Reseller Total Sales"</code>. The special keyword <code>current</code> refers to the current object being evaluated. As we're equating this with the <code>ToTable</code> property of the relationship, we're ruling out columns from the search result, as this property can only be of type Table. <code>FromTable.Name = ...</code> is self-explanatory.
 </details>
