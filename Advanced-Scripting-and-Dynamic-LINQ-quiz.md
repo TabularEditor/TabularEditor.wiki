@@ -47,7 +47,7 @@ If you're new to these features, the solutions presented here (both the C# and D
 
 <details><summary><i>Dynamic LINQ solution</i></summary>
 <pre><code>:ObjectType="Measure" and DependsOn.Measures.Any(Name="Reseller Total Sales")</code></pre>
-<b>Explanation:</b> It's not possible to create a Dynamic LINQ filter expression based on the current selection, so instead we consider a specific measure in this example, [Reseller Total Sales]. The example here, will return all those objects who have a direct dependency on an measure named "Reseller Total Sales". The reason we're using "DependsOn" instead of "ReferencedBy" here, is that search filter expressions are evaluated against every single object in the model. That's the opposite of what we're doing in the C# script, where we already have a handle to a specific measure and want to obtain the list of measures referencing that measure.
+<b>Explanation:</b> It's not possible to create a Dynamic LINQ filter expression based on the current selection, so instead we consider a specific measure in this example, [Reseller Total Sales]. The example here, will return all those objects who have a direct dependency on a measure named "Reseller Total Sales". The reason we're using "DependsOn" instead of "ReferencedBy" here, is that search filter expressions are evaluated against every single object in the model. That's the opposite of what we're doing in the C# script, where we already have a handle to a specific measure and want to obtain the list of measures referencing that measure.
 </details>
 
 ***
@@ -57,7 +57,7 @@ If you're new to these features, the solutions presented here (both the C# and D
 
 <details><summary><i>C# script solution</i></summary>
 <pre><code>Selected.Measure.ReferencedBy.Deep().OfType&lt;Measure&gt;().Count().Output();</code></pre>
-Here, we add the <code>Deep()</code> method to recursively traverse the dependency tree, to get a collection of all objects that reference the original object. We have to manually filter this collection to objects of type "Measure". The only thing left then, is to <code>Count()</code> the number of items in this result and <code>Output()</code> it to the screen.<br/><br/>By the way, if we wanted to display a list of these measures instead of just the count, we could write:
+Here, we add the <code>Deep()</code> method to recursively traverse the dependency tree, to get a collection of all objects that reference the original measure either directly, or indirectly through other objects. We have to manually filter this collection to objects of type "Measure", to avoid seeing Calculated Columns, RLS Expressions, etc. The only thing left then, is to <code>Count()</code> the number of items in this result and <code>Output()</code> it to the screen.<br/><br/>By the way, if we wanted to display a list of these measures instead of just the count, we could write:
 <pre><code>Selected.Measure.ReferencedBy.Deep().OfType<Measure>().Output();</code></pre>
 </details>
 
