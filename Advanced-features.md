@@ -5,7 +5,7 @@ In addition to the features mentioned in the [Features at a glance](https://gith
 * [View table partition definitions](https://github.com/otykier/TabularEditor/wiki/Advanced-features#view-table-partitions)
 * [DAX expression editor with syntax highlighting (for measures and calculated columns)](https://github.com/otykier/TabularEditor/wiki/Advanced-features#dax-expression-editor)
 * [Script editor for batch operations](https://github.com/otykier/TabularEditor/wiki/Advanced-features#script-editor)
-* [Custom actions to boost productivity](https://github.com/otykier/TabularEditor/wiki/Advanced-features#custom-actions)
+* [Custom actions to boost productivity](https://github.com/otykier/TabularEditor/wiki/Custom-Actions)
 * [Scripting/referencing objects as DAX/TMSL/TOM(C#)](https://github.com/otykier/TabularEditor/wiki/Advanced-features#scriptingreferencing-objects)
 * [Deployment Wizard supporting partial deployment](https://github.com/otykier/TabularEditor/wiki/Advanced-features#deployment-wizard)
 * [Command-line options and deployment](https://github.com/otykier/TabularEditor/wiki/Command-line-Options)
@@ -40,10 +40,6 @@ TODO
 TODO
 ## Script Editor
 TODO (For now, please view [this article](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting))
-## Custom Actions
-TODO (For now, please view [this section](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting#creating-custom-actions)
-
-_Please note that this functionality is unrelated to the custom actions ability available for Multidimensional._
 ## Scripting/referencing objects
 You can use drag-and-drop functionality, to script out objects in the following ways:
 
