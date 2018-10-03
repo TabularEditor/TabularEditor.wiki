@@ -4,7 +4,7 @@ In addition to the features mentioned in the [Features at a glance](https://gith
 * [Roles and Row-Level Security](https://github.com/otykier/TabularEditor/wiki/Advanced-features#roles-and-row-level-security)
 * [View table partition definitions](https://github.com/otykier/TabularEditor/wiki/Advanced-features#view-table-partitions)
 * [DAX expression editor with syntax highlighting (for measures and calculated columns)](https://github.com/otykier/TabularEditor/wiki/Advanced-features#dax-expression-editor)
-* [Script editor for batch operations](https://github.com/otykier/TabularEditor/wiki/Advanced-features#script-editor)
+* [Advanced Scripting](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting)
 * [Custom actions to boost productivity](https://github.com/otykier/TabularEditor/wiki/Custom-Actions)
 * [Scripting/referencing objects as DAX/TMSL/TOM(C#)](https://github.com/otykier/TabularEditor/wiki/Advanced-features#scriptingreferencing-objects)
 * [Deployment Wizard supporting partial deployment](https://github.com/otykier/TabularEditor/wiki/Advanced-features#deployment-wizard)
