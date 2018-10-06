@@ -1,22 +1,51 @@
-As of release [2.7.1](https://github.com/otykier/TabularEditor/releases/tag/2.7.1), Tabular Editor provides a neat new feature to help you navigate large and complex models.
+This article describes how to use the "Filter" textbox within Tabular Editor - an incredibly useful feature when navigating complex models.
 
-The filter textbox now supports the [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions) syntax, which as the same syntax used to create [Best Practice Rules](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer).
+### Filtering Mode
+As of [2.7.4](https://github.com/otykier/TabularEditor/releases/tag/2.7.4), Tabular Editor now lets you decide how the filter should apply to objects in the hierarchy, and how search results are displayed. This is controlled using the three right-most toolbar buttons next to the Filter button:
 
-To enable Dynamic LINQ mode in the filter box, simply put a `:` colon in front of your search string. For example, to view all objects whose name end with "Key" (case-sensitive), write...
+![image](https://user-images.githubusercontent.com/8976200/46567931-08a4b480-c93d-11e8-96fd-e197e87a0587.png)
+
+* ![image](https://user-images.githubusercontent.com/8976200/46567944-44d81500-c93d-11e8-91e2-d9822078dba7.png) **Hierarchical by parent**: The search will apply to _parent_ objects, that is Tables and Display Folders (if enabled). All child items will be displayed.
+* ![image](https://user-images.githubusercontent.com/8976200/46567940-2ffb8180-c93d-11e8-9fba-84fbb79b6bb3.png) **Hierarchical by children**: The search will apply to _child_ objects, that is Measures, Columns, Hierarchies, etc. Parent objects will only be displayed if they have at least one child object matching the search criteria.
+* ![image](https://user-images.githubusercontent.com/8976200/46567941-37bb2600-c93d-11e8-9c02-86502f41bce8.png) **Flat**: The search will apply to all objects, and results will be displayed in a flat list. Objects that contain child items will still display these in a hierarchical manner.
+
+**Simple search**
+Type anything into the Filter textbox and hit [Enter] to do a simple case-insensitive search within object names. For example, typing "sales" in the Filter textbox, using the "By Parent" filtering mode, will produce the following results:
+
+![image](https://user-images.githubusercontent.com/8976200/46568002-5f5ebe00-c93e-11e8-997b-7f89dfd92076.png)
+
+Expanding any of the tables will reveal all measures, columns, hierarchies and partitions of the table. If we change the filtering mode to "By Child", the results will look like this:
+
+![image](https://user-images.githubusercontent.com/8976200/46568016-9f25a580-c93e-11e8-9bc2-c0a16a890256.png)
+
+Notice how the "Employee" table now appears in the list, since it has a couple of child items (columns in this case), that contain the word "sales".
+
+**Wildcard search**
+When typing in a string in the Filter textbox, you can use the wildcard `?` to denote any single character, and `*` to any sequence of characters. So typing `*sales*` would produce exactly the same results as shown above, however typing `sales*` will only show objects whose name _starts_ with the word "sales" (again, this is case-insensitive).
+
+Searching for `sales*` by parent:
+![image](https://user-images.githubusercontent.com/8976200/46568043-19eec080-c93f-11e8-8d81-2a6214bfa572.png)
+
+Searching for `sales*` by child:
+![image](https://user-images.githubusercontent.com/8976200/46568117-f9733600-c93f-11e8-96ab-f87769b8097c.png)
+
+Flat search for `sales*` (toggle info columns [Ctrl]+[F1] to show detailed information about each object):
+![image](https://user-images.githubusercontent.com/8976200/46568118-042dcb00-c940-11e8-82d1-516207450559.png)
+
+**Dynamic LINQ search**
+You can also use [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions) to search for objects, which is the same thing you do when creating [Best Practice Analyzer rules](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer). To enable Dynamic LINQ mode in the filter box, simply put a `:` colon in front of your search string. For example, to view all objects whose name end with "Key" (case-sensitive), write:
 
 ```
 :Name.EndsWith("Key")
 ```
 
-...and hit [Enter]. The Explorer Tree will then immediately switch to a list view displaying the results:
+...and hit [Enter]. In "Flat" filtering mode, the result looks like this:
 
-![image](https://user-images.githubusercontent.com/8976200/38958069-70714644-435c-11e8-945b-7f7cfac4b8ed.png)
+![image](https://user-images.githubusercontent.com/8976200/46568130-33dcd300-c940-11e8-903c-193e1acde0ad.png)
 
-You can make the search string as complex as you like:
+You can make search strings as complex as you like:
 
 ```
 :ObjectType="Measure" and (IsHidden or Table.IsHidden) and ReferencedBy.Count=0
 ````
 (This will display all hidden measures in the model that are not referenced by anything else).
-
-When using the new navigate feature in 2.7.1 (Alt+Left/Right arrow), you will be able to navigate back and forth through your search history.
