@@ -24,13 +24,18 @@ Notice how the "Employee" table now appears in the list, since it has a couple o
 When typing in a string in the Filter textbox, you can use the wildcard `?` to denote any single character, and `*` to any sequence of characters. So typing `*sales*` would produce exactly the same results as shown above, however typing `sales*` will only show objects whose name _starts_ with the word "sales" (again, this is case-insensitive).
 
 Searching for `sales*` by parent:
+
 ![image](https://user-images.githubusercontent.com/8976200/46568043-19eec080-c93f-11e8-8d81-2a6214bfa572.png)
 
 Searching for `sales*` by child:
+
 ![image](https://user-images.githubusercontent.com/8976200/46568117-f9733600-c93f-11e8-96ab-f87769b8097c.png)
 
 Flat search for `sales*` (toggle info columns [Ctrl]+[F1] to show detailed information about each object):
+
 ![image](https://user-images.githubusercontent.com/8976200/46568118-042dcb00-c940-11e8-82d1-516207450559.png)
+
+Wildcards can be placed anywhere in the string, and you can include as many as you need. If that's not complex enough, read on...
 
 ### Dynamic LINQ search
 You can also use [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions) to search for objects, which is the same thing you do when creating [Best Practice Analyzer rules](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer). To enable Dynamic LINQ mode in the filter box, simply put a `:` colon in front of your search string. For example, to view all objects whose name end with "Key" (case-sensitive), write:
@@ -43,9 +48,16 @@ You can also use [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wi
 
 ![image](https://user-images.githubusercontent.com/8976200/46568130-33dcd300-c940-11e8-903c-193e1acde0ad.png)
 
-You can make search strings as complex as you like:
+You can make search strings as complex as you like, using Dynamic LINQ to evaluate any property (as well as sub-properties) of an object. For example, the following will display all hidden measures in the model that are not referenced by anything else:
 
 ```
 :ObjectType="Measure" and (IsHidden or Table.IsHidden) and ReferencedBy.Count=0
 ````
-(This will display all hidden measures in the model that are not referenced by anything else).
+
+You can also use Regular Expressions. The following will find all columns whose name contains the word "Number" OR "Amount":
+
+```
+:ObjectType="Column" and RegEx.IsMatch(Name,"(Number)|(Amount)")
+```
+
+Note, that the display options (the toolbar buttons directly above the tree), may affect the results when using "By Parent" and "By Child" filtering mode. For example, the above LINQ filter only returns columns, but if your display options are currently set to not show columns, nothing will be displayed.
