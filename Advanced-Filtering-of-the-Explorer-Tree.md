@@ -38,7 +38,7 @@ Flat search for `sales*` (toggle info columns [Ctrl]+[F1] to show detailed infor
 Wildcards can be placed anywhere in the string, and you can include as many as you need. If that's not complex enough, read on...
 
 ### Dynamic LINQ search
-You can also use [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions) to search for objects, which is the same thing you do when creating [Best Practice Analyzer rules](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer). To enable Dynamic LINQ mode in the filter box, simply put a `:` colon in front of your search string. For example, to view all objects whose name end with "Key" (case-sensitive) write:
+You can also use [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions) to search for objects, which is the same thing you do when creating [Best Practice Analyzer rules](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer). To enable Dynamic LINQ mode in the filter box, simply put a `:` (colon) in front of your search string. For example, to view all objects whose name end with "Key" (case-sensitive) write:
 
 ```
 :Name.EndsWith("Key")
