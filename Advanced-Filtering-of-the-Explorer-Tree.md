@@ -21,7 +21,7 @@ Expanding any of the tables will reveal all measures, columns, hierarchies and p
 Notice how the "Employee" table now appears in the list, since it has a couple of child items (columns in this case), that contain the word "sales".
 
 ### Wildcard search
-When typing in a string in the Filter textbox, you can use the wildcard `?` to denote any single character, and `*` to any sequence of characters. So typing `*sales*` would produce exactly the same results as shown above, however typing `sales*` will only show objects whose name _starts_ with the word "sales" (again, this is case-insensitive).
+When typing in a string in the Filter textbox, you can use the wildcard `?` to denote any single character, and `*` to denote any sequence of characters (zero or more). So typing `*sales*` would produce exactly the same results as shown above, however typing `sales*` will only show objects whose name _starts_ with the word "sales" (again, this is case-insensitive).
 
 Searching for `sales*` by parent:
 
