@@ -77,5 +77,5 @@ You can also use Regular Expressions. The following will find all columns whose 
 ```
 :ObjectType="Column" and RegEx.IsMatch(Name,"(Number)|(Amount)")
 ```
-)
+
 Note, that the display options (the toolbar buttons directly above the tree), may affect the results when using "By Parent" and "By Child" filtering mode. For example, the above LINQ filter only returns columns, but if your display options are currently set to not show columns, nothing will be displayed.
