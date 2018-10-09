@@ -38,7 +38,7 @@ Flat search for `sales*` (toggle info columns [Ctrl]+[F1] to show detailed infor
 Wildcards can be placed anywhere in the string, and you can include as many as you need. If that's not complex enough, read on...
 
 ### Dynamic LINQ search
-You can also use [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions) to search for objects, which is the same thing you do when creating [Best Practice Analyzer rules](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer). To enable Dynamic LINQ mode in the filter box, simply put a `:` colon in front of your search string. For example, to view all objects whose name end with "Key" (case-sensitive), write:
+You can also use [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wiki/Dynamic-Expressions) to search for objects, which is the same thing you do when creating [Best Practice Analyzer rules](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer). To enable Dynamic LINQ mode in the filter box, simply put a `:` colon in front of your search string. For example, to view all objects whose name end with "Key" (case-sensitive) write:
 
 ```
 :Name.EndsWith("Key")
@@ -48,7 +48,25 @@ You can also use [Dynamic LINQ](https://github.com/kahanu/System.Linq.Dynamic/wi
 
 ![image](https://user-images.githubusercontent.com/8976200/46568130-33dcd300-c940-11e8-903c-193e1acde0ad.png)
 
-You can make search strings as complex as you like, using Dynamic LINQ to evaluate any property (as well as sub-properties) of an object. For example, the following will display all hidden measures in the model that are not referenced by anything else:
+For case-insensitive search in Dynamic LINQ, you can either convert the input string using something like:
+
+```
+:Name.ToUpper().EndsWith("KEY")
+```
+
+or you can supply the [StringComparison](https://docs.microsoft.com/en-us/dotnet/api/system.string.endswith?view=netframework-4.7.2#System_String_EndsWith_System_String_System_StringComparison_) argument, like:
+
+```
+:Name.EndsWith("Key", StringComparison.InvariantCultureIgnoreCase)
+```
+
+You are not restricted to searching within the names of objects. Dynamic LINQ search strings can be as complex as you like, to evaluate any property (as well as sub-properties) of an object. So if you want to find all objects having an expression that contains the word "TODO", you would use the following search filter:
+
+```
+:Expression.ToUpper().Contains("TODO")
+```
+
+As another example, the following will display all hidden measures in the model that are not referenced by anything else:
 
 ```
 :ObjectType="Measure" and (IsHidden or Table.IsHidden) and ReferencedBy.Count=0
@@ -59,5 +77,5 @@ You can also use Regular Expressions. The following will find all columns whose 
 ```
 :ObjectType="Column" and RegEx.IsMatch(Name,"(Number)|(Amount)")
 ```
-
+)
 Note, that the display options (the toolbar buttons directly above the tree), may affect the results when using "By Parent" and "By Child" filtering mode. For example, the above LINQ filter only returns columns, but if your display options are currently set to not show columns, nothing will be displayed.
