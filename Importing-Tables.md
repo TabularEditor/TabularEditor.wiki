@@ -38,3 +38,6 @@ After clicking "Import", a new table with the chosen columns will be created. Pr
 ![image](https://user-images.githubusercontent.com/8976200/41612206-79f69e0a-73f2-11e8-92cc-8c7ea2e07cc7.png)
 
 That's it! No more going back and forth between Tabular Editor and SSDT.
+
+### Power Query data sources
+
