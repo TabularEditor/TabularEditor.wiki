@@ -73,9 +73,9 @@ Hitting the "Import table metadata from clipboard" within Tabular Editor, while 
 
 ![image](https://user-images.githubusercontent.com/8976200/47350105-5f3c1d80-d6b5-11e8-96e7-cec8cd2e3bf8.png)
 
-In general, when importing metadata this way, simply make sure that your clipboard contains tabulator separated data, with at least a "Name" column and a "Type" column. Any values specified in the "Type" column will be converted to Tabular Model data types according to the following specification:
+In general, when importing metadata this way (not necessarily from the Power Query UI), you just need to make sure that your clipboard contains tabulator separated data, with at least a "Name" column and a "Type" column. Any values specified in the "Type" column will be converted to Analysis Services Tabular Model data types according to the following specification:
 
-| Value of the "Type" column | Imported column type |
+| Value in clipboard (case insensitive) | Imported column type |
 | --- | --- |
 | any.type | Text |
 | text.type | Text |
