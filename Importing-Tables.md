@@ -110,13 +110,13 @@ In general, when importing metadata this way, simply make sure that your clipboa
 | int32 | Integer |
 | int64 | Integer |
 | long | Integer |
-| datetimezone.type | Date/Time |
-| datetime.type | Date/Time |
-| date.type | Date/Time |
-| time.type | Date/Time |
-| datetime | Date/Time |
-| date | Date/Time |
-| time | Date/Time |
+| datetimezone.type |Date/Time |
+| datetime.type |Date/Time |
+| date.type |Date/Time |
+| time.type |Date/Time |
+| datetime |Date/Time |
+| date |Date/Time |
+| time |Date/Time |
 | logical.type | Boolean |
 | boolean | Boolean |
 | bool | Boolean |
