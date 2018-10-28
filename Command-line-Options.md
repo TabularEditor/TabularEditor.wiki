@@ -13,7 +13,7 @@ Tabular Editor 2.7.xxxx.xxxxx
 -----------------------------
 Usage:
 
-TABULAREDITOR ( file | server database ) [-S script] [-B output] [-A [rulefile]] [-V]
+TABULAREDITOR ( file | server database ) [-S script] [-B output | -F folder] [-A [rulefile]] [-V]
     [-D server database [-L user pass] [-O [-C [plch1 value1 [plch2 value2 [...]]]] [-P]] [-R [-M]] [-W]]
 
 file                Full path of the Model.bim file or database.json model folder to load.
@@ -23,6 +23,9 @@ database            Database ID of the model to load
   script              Full path of a file containing a C# script to execute.
 -B / -BUILD         Saves the model (after optional script execution) as a Model.bim file.
   output              Full path of the Model.bim file to save to.
+-F / -FOLDER        Saves the model (after optional script execution) as a Folder structure.
+  output              Full path of the folder or Database.json file to save to. Uses the
+                      serialization options provided in the Model annotations.
 -V / -VSTS          Output Visual Studio Team Services logging commands.
 -A / -ANALYZE       Runs Best Practice Analyzer and outputs the result to the console.
   rulefile            Optional path of file containing BPA rules to be analyzed. If not
