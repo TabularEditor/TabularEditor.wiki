@@ -21,7 +21,7 @@ server              Server\instance name or connection string from which to load
 database            Database ID of the model to load
 -S / -SCRIPT        Execute the specified script on the model after loading.
   script              Full path of a file containing a C# script to execute.
--B / -BUILD         Saves the model (after optional script execution) as a Model.bim file.
+-B / -BIM / -BUILD  Saves the model (after optional script execution) as a Model.bim file.
   output              Full path of the Model.bim file to save to.
 -F / -FOLDER        Saves the model (after optional script execution) as a Folder structure.
   output              Full path of the folder or Database.json file to save to. Uses the
@@ -45,8 +45,37 @@ database            Database ID of the model to load
     -P / -PARTITIONS    Deploy (overwrite) existing table partitions in the model.
   -R / -ROLES         Deploy roles.
     -M / -MEMBERS       Deploy role members.
-  -W / -WARN          Outputs information about unprocessed objects as warnings.
+  -W / -WARN          Outputs information about unprocessed objects after deployment as warnings.
+  -E / -ERR           Return a non-zero exit code if any objects have errors after deployment.
 ```
+
+### Command Line output and Exit Codes
+The command line provides various details, depending on the switches used and any events encountered during execution. Exit Codes were introduced in [version 2.7.4](https://github.com/otykier/TabularEditor/releases/tag/2.7.4).
+
+|Level|Command|Message|Clarification|
+|---|---|---|---|
+|Error|(Any)|Invalid argument syntax|Invalid arguments were provided to the Tabular Editor CLI|
+|Error|(Any)|File not found: ...||
+|Error|(Any)|Error loading file: ...|The file is corrupt or does not contain valid TOM metadata in a JSON format|
+|Error|(Any)|Error loading model: ...|Not able to connect to the provided Analysis Services instance, database not found, database metadata corrupt or database not of a supported compatibility level|
+|Error|-SCRIPT|Specified script file not found||
+|Error|-SCRIPT|Script compilation errors:|Script contained invalid C# syntax. Details will be outputted on the following lines.
+|Error|-SCRIPT|Script execution error: ...|Unhandled exception when executing the script.|
+|Information|-SCRIPT|Script line #: ...|Use of the `Log(string)` or `Output(string)` methods within the script.|
+|Warning|-SCRIPT|Script warning: ...|Use of the `Warning(string)` method within the script.|
+|Error|-SCRIPT|Script error: ...|Use of the `Error(string)` method within the script.|
+|Error|-FOLDER, -BIM|-FOLDER and -BIM arguments are mutually exclusive.|Tabular Editor can not save the currently loaded model to a folder structure and a .bim file in a single execution.|
+|Error|-ANALYZE|Rulefile not found: ...||
+|Error|-ANALYZE|Invalid rulefile: ...|The specified BPA rulefile is corrupt or does not contain valid JSON.|
+|Information|-ANALYZE|... violates rule ...|Best Practice Analyzer results for rules of severity level 1 or lower.|
+|Warning|-ANALYZE|... violates rule ...|Best Practice Analyzer results for rules of severity level 2.|
+|Error|-ANALYZE|... violates rule ...|Best Practice Analyzer results for rules of severity level 3 or higher.|
+|Error|-DEPLOY|Deployment failed! ...|Failure reason returned directly from Analysis Service instance (for example: Database not found, Database override not allowed, etc.)|
+|Information|-DEPLOY|Unprocessed object: ...|Objects that are in state "NoData" or "CalculationNeeded" after succesful deployment. Use the -W switch to treat these as Level=Warning.|
+|Warning|-DEPLOY|Object not in "Ready" state: ...|Objects that are in state "DependencyError", "EvaluationError" or "SemanticError" after succesful deployment. If using the -W switch, also includes objects in state "NoData" or "CalculationNeeded".|
+|Warning|-DEPLOY|Error on X:...|Objects containing invalid DAX after succesful deployment (measures, calculated columns, calculated tables, roles). Use the -E switch to treat these as Level=Error.|
+
+If any of the "Error" level outputs are encountered, Tabular Editor will return Exit Code = 1. Otherwise 0.
 
 ## Connecting to Azure Analysis Services
 You can use any valid SSAS connection string in place of a server name in the command. The following command loads a model from Azure Analysis Services and saves it locally as a Model.bim file:
@@ -82,7 +111,7 @@ start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D localhost\tabul
 The command above, will deploy the Model.bim file as a new SSAS database "MyModel" on the "localhost\tabular" SSAS instance. During deployment, any ocurrence of the placeholder `%server%` in the connection string of any data source in the model, will be replaced with the value `localhost`. Similarly, `%database%` will be replaced with `DWH`. This is useful for scenarios, where you want to deploy the same model to multiple environments that should process data from different (identical) sources.
 
 ## Integration with Visual Studio Team Services
-If you want to use the Tabular Editor command-line options inside a build script executed by VSTS, you should use the "-V" switch on any TabularEditor.exe command executed by your script. This switch will cause Tabular Editor to output logging commands in a [format readable by VSTS](https://github.com/Microsoft/vsts-tasks/blob/master/docs/authoring/commands.md). This allows VSTS to react properly to errors, etc.
+If you want to use the Tabular Editor command-line options inside a build script executed by VSTS, you should use the "-V" switch on any TabularEditor.exe command executed by your script. This switch will cause Tabular Editor to output logging commands in a [format readable by VSTS](https://github.com/Microsoft/vsts-tasks/blob/master/docs/authoring/commands.md). These allow VSTS to react properly to errors, etc.
 
 When performing deployment through the command-line, information about unprocessed objects will be outputtet to the prompt. In automated deployment scenarios, you may want your build agent to react to situations where objects become unprocessed, for example when adding new columns, changing the DAX expression of a calculated table, etc. In this case, you can use the "-W" switch in addition to the "-V" switch mentioned above, to output this information as warnings. Doing so, will cause the deployment to return the "SucceededWithIssues" status to VSTS, after deployment is completed. The figure below shows what such a build looks like in VSTS:
 
