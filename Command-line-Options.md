@@ -14,7 +14,7 @@ Tabular Editor 2.7.xxxx.xxxxx
 Usage:
 
 TABULAREDITOR ( file | server database ) [-S script] [-B output | -F folder] [-A [rulefile]] [-V]
-    [-D server database [-L user pass] [-O [-C [plch1 value1 [plch2 value2 [...]]]] [-P]] [-R [-M]] [-W]]
+    [-D server database [-L user pass] [-O [-C [p1 v1 [p2 v2 [...]]]] [-P]] [-R [-M]] [-W] [-E]]
 
 file                Full path of the Model.bim file or database.json model folder to load.
 server              Server\instance name or connection string from which to load the model
@@ -40,8 +40,8 @@ database            Database ID of the model to load
     -C / -CONNECTIONS   Deploy (overwrite) existing data sources in the model. After the -C
                         switch, you can (optionally) specify any number of placeholder-value
                         pairs. Doing so, will replace any occurrence of the specified
-                        placeholders (plch1, plch2, ...) in the connection strings of every
-                        data source in the model, with the specified values (value1, value2, ...).
+                        placeholders (p1, p2, ...) in the connection strings of every
+                        data source in the model, with the specified values (v1, v2, ...).
     -P / -PARTITIONS    Deploy (overwrite) existing table partitions in the model.
   -R / -ROLES         Deploy roles.
     -M / -MEMBERS       Deploy role members.
@@ -113,11 +113,13 @@ The command above, will deploy the Model.bim file as a new SSAS database "MyMode
 ## Integration with Visual Studio Team Services
 If you want to use the Tabular Editor command-line options inside a build script executed by VSTS, you should use the "-V" switch on any TabularEditor.exe command executed by your script. This switch will cause Tabular Editor to output logging commands in a [format readable by VSTS](https://github.com/Microsoft/vsts-tasks/blob/master/docs/authoring/commands.md). These allow VSTS to react properly to errors, etc.
 
-When performing deployment through the command-line, information about unprocessed objects will be outputtet to the prompt. In automated deployment scenarios, you may want your build agent to react to situations where objects become unprocessed, for example when adding new columns, changing the DAX expression of a calculated table, etc. In this case, you can use the "-W" switch in addition to the "-V" switch mentioned above, to output this information as warnings. Doing so, will cause the deployment to return the "SucceededWithIssues" status to VSTS, after deployment is completed. The figure below shows what such a build looks like in VSTS:
+When performing deployment through the command-line, information about unprocessed objects will be outputtet to the prompt. In automated deployment scenarios, you may want your build agent to react to situations where objects become unprocessed, for example when adding new columns, changing the DAX expression of a calculated table, etc. In this case, you can use the "-W" switch in addition to the "-V" switch mentioned above, to output this information as warnings. Doing so, will cause the deployment to return the "SucceededWithIssues" status to VSTS, after deployment is completed. You may also use the "-E" switch if you want the deployment to return status "Failed" in case the server reports any DAX errors back after succesful deployment.
 
 ```
 start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D ssasserver databasename -O -C -P -V -W
 ```
+
+The figure below shows what such a build looks like in VSTS:
 
 ![image](https://user-images.githubusercontent.com/8976200/27128146-bc044356-50fd-11e7-9a67-b893fc48ea50.png)
 
