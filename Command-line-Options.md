@@ -61,7 +61,7 @@ The command line provides various details, depending on the switches used and an
 |Error|-SCRIPT|Specified script file not found||
 |Error|-SCRIPT|Script compilation errors:|Script contained invalid C# syntax. Details will be outputted on the following lines.
 |Error|-SCRIPT|Script execution error: ...|Unhandled exception when executing the script.|
-|Information|-SCRIPT|Script line #: ...|Use of the `Log(string)` or `Output(string)` methods within the script.|
+|Information|-SCRIPT|Script line #: ...|Use of the `Info(string)` or `Output(string)` methods within the script.|
 |Warning|-SCRIPT|Script warning: ...|Use of the `Warning(string)` method within the script.|
 |Error|-SCRIPT|Script error: ...|Use of the `Error(string)` method within the script.|
 |Error|-FOLDER, -BIM|-FOLDER and -BIM arguments are mutually exclusive.|Tabular Editor can not save the currently loaded model to a folder structure and a .bim file in a single execution.|
