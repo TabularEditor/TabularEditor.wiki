@@ -75,6 +75,37 @@ To compare against enumeration properties, simply pass the enumerated value as a
 (Name.EndsWith("Key") or Name.EndsWith("ID")) and SummarizeBy <> "None"
 ```
 
+### Finding unused objects
+When building Tabular Models it is important to avoid high-cardinality columns at all costs. Typical culprits are system timestamps, technical keys, etc. that have been imported to the model by mistake. In general, we should make sure that the model only contains columns that are actually needed. Wouldn't it be nice if the Best Practice Analyzer could tell us which columns are likely not needed at all?
+
+The following rule will report columns that:
+
+- ...are hidden (or whose parent table is hidden)
+- ...are not referenced by any DAX expressions (considers all DAX expressions in the model - even drillthrough and RLS filter expressions)
+- ...do not participate in any relationships
+- ...are not used as the "Sort By"-column of any other column
+- ...are not used as levels of a hierarchy.
+
+The Dynamic LINQ expression for this BPA rule is:
+
+```
+(IsHidden or Table.IsHidden)
+and ReferencedBy.Count = 0 
+and (not UsedInRelationships.Any())
+and (not UsedInSortBy.Any())
+and (not UsedInHierarchies.Any())
+``` 
+
+The same technique can be used to find unused measures. It's a little simpler, since measures can't participate in relationships, etc. So instead, let's spice things up a bit, by also considering whether any downstream objects that reference a given measure, are visible or not. That is, if measure [A] is referenced by measure [B], and both measure [A] and [B] are hidden, and no other DAX expressions refer to these two measures, we should let the developer know that it is safe to remove both of them:
+
+```
+(IsHidden or Table.IsHidden)
+and not ReferencedBy.AllMeasures.Any(not IsHidden)
+and not ReferencedBy.AllColumns.Any(not IsHidden)
+and not ReferencedBy.AllTables.Any(not IsHidden)
+and not ReferencedBy.Roles.Any()
+```
+
 ### Fixing objects
 In some cases, it is possible to automatically fix the issues on objects satisfying the criteria of a rule. For example when it's just a matter of setting a simple property on the object. Take a closer look at the JSON behind the following rule:
 
