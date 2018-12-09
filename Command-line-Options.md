@@ -21,6 +21,10 @@ server              Server\instance name or connection string from which to load
 database            Database ID of the model to load
 -S / -SCRIPT        Execute the specified script on the model after loading.
   script              Full path of a file containing a C# script to execute.
+-SC / -SCHEMACHECK  Attempts to connect to all Provider Data Sources in order to detect
+                      table schema changes. Outputs...
+                        ...warnings for mismatched data types and unmapped source columns
+                        ...errors for unmapped model columns.
 -B / -BIM / -BUILD  Saves the model (after optional script execution) as a Model.bim file.
   output              Full path of the Model.bim file to save to.
 -F / -FOLDER        Saves the model (after optional script execution) as a Folder structure.
@@ -134,3 +138,7 @@ If you're also using the "-V" switch, the severity level of each rule will deter
 * Severity = 1 will cause an ERROR
 * Severity = 2 will cause a WARNING
 * Severity >= 3 will be informational only
+
+## Performing a data source schema check
+
+As of [version 2.8](https://github.com/otykier/TabularEditor/releases/tag/2.8), you can use the -SC (-SCHEMACHECK) switch to validate table source queries. This is equivalent to invoking the [Refresh Table Metadata UI](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#refreshing-table-metadata) except that no changes will be made to the model, but schema differences will be reported to the console. Changed Data Types and columns that were added to the source will be reported as warnings. Missing source columns will be reported as errors. If both the -SC (-SCHEMACHECK) and -S (-SCRIPT) switch are specified, the schema check will run AFTER the script has successfully executed, allowing you to modify Data Source properties before the schema check is performed, for example in order to specify a credential password.
