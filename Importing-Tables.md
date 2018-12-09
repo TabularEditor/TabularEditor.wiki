@@ -1,44 +1,51 @@
-As of [version 2.7.2](https://github.com/otykier/TabularEditor/releases), table metadata can now automatically be imported from any OLE DB data source. You can find the new UI under "Model" > "Import Table..."
+As of [version 2.8](https://github.com/otykier/TabularEditor/releases/tag/2.8), table metadata can now automatically be imported from relational data sources using SQL, OLE DB or ODBC providers. You can find the new UI under "Model" > "Import Tables..."
 
-![image](https://user-images.githubusercontent.com/8976200/41611703-f8eb8cfe-73f0-11e8-9eec-092b123bead8.png)
+![image](https://user-images.githubusercontent.com/8976200/49701342-89a55400-fbeb-11e8-84c9-4ee7e13b452d.png)
 
-While this is currently a one-off operation, future versions of Tabular Editor will improve this feature to also let you update table metadata from the source, and there will also be a feature that lets you do this across all tables in the model (similar to the "Refresh Data View" functionality in multidimensional models).
+### A note on Legacy vs. Structured Data Sources
+As there is currently no way for Tabular Editor to infer the metadata returned from M (Power Query) expressions, this UI only supports Legacy (aka. Provider) Data Sources. If you must use Structured Data Sources, you can still use a temporary Legacy connection to import the table schema initially (assuming your data source can be accessed through SQL, OLE DB or ODBC), and then manually switch the partitions on the imported tables, to use the Structured Data Sources. If you are importing data from "exotic" data sources, such as web services, Azure Data Lake Storage, etc. schema metadata can not be imported automatically, but there's still an option of providing the metadata information [through the clipboard](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#power-query-data-sources).
 
-### Legacy Data Sources
-To import table metadata using Tabular Editor, make sure you have a (Legacy) Data Source in your model that uses any OLEDB provider or the SQLNCLI10 or SQLNCLI11 provider. This data source is only used for obtaining the schema metadata. After you create the table, you can change the data source of the table partitions if you need to use a different data source during processing. 
+### Importing Tables
 
-To create a new data source, right click on "Data Sources" and choose "New Data Source (Legacy)":
+If you already have a Legacy Data Source in your model, you can right click it, and choose "Import Tables...". Tabular Editor will attempt to connect using the data provider and credentials specified in the Data Source. If succesful, you should get a list of all the databases, tables and views accessible through the Data Source:
 
-![image](https://user-images.githubusercontent.com/8976200/41611797-3db0e032-73f1-11e8-846a-952dd03ef0ba.png)
+![image](https://user-images.githubusercontent.com/8976200/49701892-35ea3900-fbf2-11e8-951a-8858179426c6.png)
 
-Give your data source a name, such as "MetadataImportSource" and fill out the Connection String property. Examples:
+Clicking a table or view on the left-hand side will display a preview of the data on the right. You can deselect columns that you do not want to include, although [the data import best practice](https://www.sqlbi.com/articles/data-import-best-practices-in-power-bi/) suggests to always use views, and include only columns in those views that are needed in the Tabular Model. The UI will show you the resulting SQL query. By default, Tabular Editor will import a table/view using `SELECT * FROM ...`, but if you toggle any column in the preview, the resulting query will include an explicit list of columns. To switch back to `SELECT * FROM ...`, toggle the "Select all columns" checkbox in the upper right corner.
 
-**SQL Server connection string with integrated security**
-```
-Provider=SQLNCLI11;Data Source=<<server name>>;Integrated Security=SSPI;Persist Security Info=false;Initial Catalog=<<database name>>
-```
-
-**SQL Server connection string with user/password**
-```
-Provider=SQLNCLI11;Data Source=<<server name>>;User ID=<<user id>>;Password=<password>;Initial Catalog=<database name>
-```
-
-**Azure SQL Database with user/password**
-```
-Provider=SQLNCLI11;Data Source=tcp:<<servername>>.database.windows.net,1433;Initial Catalog=<<database name>>;User ID=<<user id>>;Password=<<password>>
-```
-
-When you're ready to import a table, choose "Import Table..." from the "Model" menu, and select the data source you want to use for reading metadata from the drop down. Then, provide the SQL query that will populate your table with data and click "Import table metadata from query". **Note**, this query will be executed with the SCHEMA_ONLY option, meaning no data will actually be queried. Instead, metadata is returned to Tabular Editor, which will then display the schema on the right side of the dialog:
-
-![image](https://user-images.githubusercontent.com/8976200/41612143-4da540f4-73f2-11e8-84b6-2c61c847c6cb.png)
-
-Before you hit "Import", you can remove columns that you don't want imported, change data types or rename imported columns, [although it is usually best to do that in the source](https://www.sqlbi.com/articles/data-import-best-practices-in-power-bi/).
-
-After clicking "Import", a new table with the chosen columns will be created. Provide a name for the table, and notice that the table includes one partition which uses the same query that you specified in the Import Table dialog:
-
-![image](https://user-images.githubusercontent.com/8976200/41612206-79f69e0a-73f2-11e8-92cc-8c7ea2e07cc7.png)
+You can select multiple tables/views to import at once. When you click "Import", all selected tables/views will be imported as new tables with all columns populated from the metadata. A single partition will be created on each table, holding the resulting SQL query from the UI.
 
 That's it! No more going back and forth between Tabular Editor and SSDT.
+
+### Importing without a pre-existing Data Source
+
+If your model does not yet contain any data sources, you can import tables by going to the "Model" menu and clicking "Import Tables...". The resulting UI looks like this:
+
+![image](https://user-images.githubusercontent.com/8976200/49702141-74cdbe00-fbf5-11e8-8a88-5bc2a0a6c80d.png)
+
+Leaving the selection at "Create a new Data Source and add it to the model" will display the Connection Dialog UI when clicking "Next". This dialog lets you specify the connection details:
+
+![image](https://user-images.githubusercontent.com/8976200/49702167-a5adf300-fbf5-11e8-8d06-d6670ad456d4.png)
+
+When clicking "OK", a (Legacy) Data Source using the specified connection will be created in your model, and you will be taken to the import page shown above.
+
+The next option on the list, "Use a temporary connection", will not cause a new Data Source to be added to the model. This means that you are responsible for assigning a Data Source to the partitions of the newly imported table, before deploying the model.
+
+The last option, "Manually import metadata from another application", is used when you want to import a new table based on a list of column metadata. This is useful for Structured (Power Query) Data Sources, [see below](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#power-query-data-sources).
+
+### Changing the source of a table
+
+Another way to bring up the import page, is to right-click on an existing table (that uses a Legacy Data Source), and choose "Select Columns...". If that table was previously imported using the UI, the import page should show up with the source table/view and imported columns pre-selected. You may add/remove columns or even choose an entirely different table to be imported in place of the table you selected in your model. Keep in mind that any columns in your table, that were deselected or no longer exists in your source table/view will be removed from your model. You can always undo operations such as this using CTRL+Z.
+
+### Refreshing Table Metadata
+
+As of version 2.8, Tabular Editor has a new UI feature that lets you easily check for schema drift. That is, detecting columns that had their data type changed, or were added or removed to source tables and views. This check may be invoked at the Model level (again, this only applies to Legacy Data Sources), at the Data Source level, at the Table level or at the Partition level. This is done by right-clicking the object and choosing "Refresh Table Metadata..."
+
+![image](https://user-images.githubusercontent.com/8976200/49702346-7e582580-fbf7-11e8-9a62-04c6963179e5.png)
+
+Changes are detected based on the "Source Column" and "Data Type" properties of all data columns on the respective tables. If any changes are detected, Tabular Editor will display the above UI, detailing the changes. You may deselect changes that you do not want to apply to your model, although keep in mind that some changes may cause processing errors (for example, source columns that do not exist in the source table/view/query).
+
+This mechanism (as well as the Import Table UI) uses the FormatOnly-flag, when querying the metadata from the source. This means that you can have table partitions that use Stored Procedures. The FormatOnly-flag ensures that the Stored Proc is never executed directly. Instead, static analysis is performed by the server, in order to return only metadata describing the result set that would be returned from the Stored Proc upon execution. Depending on your RDBMS, there may be some limitations of the FormatOnly-flag when used with Stored Procedures. For more information on this topic when using SQL Server as a data source, please see [this article](https://docs.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-describe-first-result-set-transact-sql?view=sql-server-2017#remarks).
 
 ### Power Query data sources
 
