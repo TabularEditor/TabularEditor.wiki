@@ -3,7 +3,16 @@ As of [version 2.8](https://github.com/otykier/TabularEditor/releases/tag/2.8), 
 ![image](https://user-images.githubusercontent.com/8976200/49701342-89a55400-fbeb-11e8-84c9-4ee7e13b452d.png)
 
 ### A note on Legacy vs. Structured Data Sources
-As there is currently no way for Tabular Editor to infer the metadata returned from M (Power Query) expressions, this UI only supports Legacy (aka. Provider) Data Sources. If you must use Structured Data Sources, you can still use a temporary Legacy connection to import the table schema initially (assuming your data source can be accessed through SQL, OLE DB or ODBC), and then manually switch the partitions on the imported tables, to use the Structured Data Sources. If you are importing data from "exotic" data sources, such as web services, Azure Data Lake Storage, etc. schema metadata can not be imported automatically, but there's still an option of providing the metadata information [through the clipboard](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#power-query-data-sources).
+As there is currently no way for Tabular Editor to infer the metadata returned from M (Power Query) expressions, this UI only supports Legacy (aka. Provider) Data Sources. If you must use Structured Data Sources, you can still use a temporary Legacy connection to import the table schema initially (assuming your data source can be accessed through SQL, OLE DB or ODBC), and then manually switch the partitions on the imported tables, to use the Structured Data Sources. If you are importing data from "exotic" data sources, such as web services, Azure Data Lake Storage, etc. schema metadata can not be imported automatically, but there will be an option for providing the metadata information [through the clipboard](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#power-query-data-sources).
+
+In general, though, it is recommended to always use a Legacy connection for the following types of sources:
+
+* SQL Server databases
+* Azure SQL Databases
+* Azure SQL Data Warehouse
+* Azure Databricks (through ODBC)
+* Any relational OLEDB data source
+* Any relational ODBC source
 
 ### Importing Tables
 
@@ -32,6 +41,15 @@ When clicking "OK", a (Legacy) Data Source using the specified connection will b
 The next option on the list, "Use a temporary connection", will not cause a new Data Source to be added to the model. This means that you are responsible for assigning a Data Source to the partitions of the newly imported table, before deploying the model.
 
 The last option, "Manually import metadata from another application", is used when you want to import a new table based on a list of column metadata. This is useful for Structured (Power Query) Data Sources, [see below](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#power-query-data-sources).
+
+### SQL capabilities
+For non-SQL Server data sources (or more precisely, data sources that do not use the Native SQL Client driver), please pay attention to the two dropdown-boxes near the bottom of the screen:
+
+![image](https://user-images.githubusercontent.com/8976200/51613859-b952b600-1f24-11e9-8fd7-7c5269aaab26.png)
+
+The "Reduce rows using"-dropdown lets you specify which row reduction clause to use, when querying the source for preview data, since the Table Import Wizard will only retrieve 200 rows of data from the source table or view. You can choose between the most common row reduction clauses, such as "TOP", "LIMIT", "FETCH FIRST", etc.
+
+The "Identifier quotes"-dropdown lets you specify how object names (column, tables) should be quoted in the generated SQL statements. This applies to both the data preview, as well as the SQL statement used in the table partition query, when the table is imported to the tabular model. By default, square brackets are used, but this can be changed to other common types of identifier quotes.
 
 ### Changing the source of a table
 
