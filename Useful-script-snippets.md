@@ -205,3 +205,33 @@ string.Join(",\r\n",
         .Select(c => "[" + c.SourceColumn + "]")
     ).Output();
 ```
+
+### Auto-creating relationships
+If you’re consistently using a certain set of naming conventions within your team, you’ll quickly find that scripts can be even more powerful.
+
+The following script, when executed on one or more fact tables, will automatically create relationships to all relevant dimension tables, based on column names. The script will search for fact table columns having the name pattern `xxxyyyKey` where the xxx is an optional qualifier for role-playing use, and the yyy is the dimension table name. On the dimension table, a column named `yyyKey` must exist and have the same data type as the column on the fact table. For example, a column named “ProductKey” will be related to the “ProductKey” column on the Product table.
+
+If a relationship already exists between the fact and dimension table, the script will create the new relationship as inactive.
+
+```csharp
+foreach(var fact in Selected.Tables)
+{
+    foreach(var factColumn in fact.Columns)
+    {
+        var dim = Model.Tables.FirstOrDefault(t => factColumn.Name.EndsWith(t.Name + "Key"));
+        if(dim == null) continue;
+        var dimColumn = dim.Columns.FirstOrDefault(c => factColumn.Name.EndsWith(c.Name));
+        if(dimColumn == null) continue;
+
+         if(Model.Relationships.Any(r => r.FromColumn == factColumn && r.ToColumn == dimColumn)) continue;
+
+        var makeInactive = Model.Relationships.Any(r => r.FromTable
+== fact);
+
+        var rel = Model.AddRelationship();
+        rel.FromColumn = factColumn;
+        rel.ToColumn = dimColumn;
+        if(makeInactive) rel.IsActive = false;
+    }
+}
+```
