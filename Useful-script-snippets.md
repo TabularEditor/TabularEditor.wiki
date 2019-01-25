@@ -210,29 +210,41 @@ string.Join(",\r\n",
 ### Auto-creating relationships
 If you’re consistently using a certain set of naming conventions within your team, you’ll quickly find that scripts can be even more powerful.
 
-The following script, when executed on one or more fact tables, will automatically create relationships to all relevant dimension tables, based on column names. The script will search for fact table columns having the name pattern `xxxyyyKey` where the xxx is an optional qualifier for role-playing use, and the yyy is the dimension table name. On the dimension table, a column named `yyyKey` must exist and have the same data type as the column on the fact table. For example, a column named “ProductKey” will be related to the “ProductKey” column on the Product table.
+The following script, when executed on one or more fact tables, will automatically create relationships to all relevant dimension tables, based on column names. The script will search for fact table columns having the name pattern `xxxyyyKey` where the xxx is an optional qualifier for role-playing use, and the yyy is the dimension table name. On the dimension table, a column named `yyyKey` must exist and have the same data type as the column on the fact table. For example, a column named “ProductKey” will be related to the “ProductKey” column on the Product table. You can specify a different column name suffix to use in place of "Key".
 
 If a relationship already exists between the fact and dimension table, the script will create the new relationship as inactive.
 
 ```csharp
+var keySuffix = "Key";
+
+// Loop through all currently selected tables (assumed to be fact tables):
 foreach(var fact in Selected.Tables)
 {
-    foreach(var factColumn in fact.Columns)
+    // Loop through all SK columns on the current table:
+    foreach(var factColumn in fact.Columns.Where(c => c.Name.EndsWith(keySuffix)))
     {
-        var dim = Model.Tables.FirstOrDefault(t => factColumn.Name.EndsWith(t.Name + "Key"));
-        if(dim == null) continue;
-        var dimColumn = dim.Columns.FirstOrDefault(c => factColumn.Name.EndsWith(c.Name));
-        if(dimColumn == null) continue;
+        // Find the dimension table corresponding to the current SK column:
+        var dim = Model.Tables.FirstOrDefault(t => factColumn.Name.EndsWith(t.Name + keySuffix));
+        if(dim != null)
+        {
+            // Find the key column on the dimension table:
+            var dimColumn = dim.Columns.FirstOrDefault(c => factColumn.Name.EndsWith(c.Name));
+            if(dimColumn != null)
+            {
+                // Check whether a relationship already exists between the two columns:
+                if(!Model.Relationships.Any(r => r.FromColumn == factColumn && r.ToColumn == dimColumn))
+                {
+                    // If relationships already exists between the two tables, new relationships will be created as inactive:
+                    var makeInactive = Model.Relationships.Any(r => r.FromTable == fact && r.ToTable == dim);
 
-         if(Model.Relationships.Any(r => r.FromColumn == factColumn && r.ToColumn == dimColumn)) continue;
-
-        var makeInactive = Model.Relationships.Any(r => r.FromTable
-== fact);
-
-        var rel = Model.AddRelationship();
-        rel.FromColumn = factColumn;
-        rel.ToColumn = dimColumn;
-        if(makeInactive) rel.IsActive = false;
+                    // Add the new relationship:
+                    var rel = Model.AddRelationship();
+                    rel.FromColumn = factColumn;
+                    rel.ToColumn = dimColumn;
+                    if(makeInactive) rel.IsActive = false;
+                }
+            }
+        }
     }
 }
 ```
