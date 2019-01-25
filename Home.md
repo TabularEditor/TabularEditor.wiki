@@ -10,7 +10,7 @@ Tabular Editor uses the [Tabular Object Model](https://msdn.microsoft.com/en-us/
 
 ## Documentation
 
-[Webinar: Boosting SSAS Productivity using Tabular Editor](https://www.youtube.com/watch?v=UENChJ_IfRw)
+[Webinar: Boosting SSAS Productivity using Tabular Editor](https://www.youtube.com/watch?v=UENChJ_IfRw&feature=youtu.be&t=453)
 
 ### Introduction
 * [Getting Started](https://github.com/otykier/TabularEditor/wiki/Getting-Started)
