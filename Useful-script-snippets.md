@@ -10,6 +10,7 @@ Here's a collection of small script snippets to get you started using the [Advan
 * [Creating data columns from partition source metadata](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#creating-data-columns-from-partition-source-metadata)
 * [Format DAX expressions](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#format-dax-expressions)
 * [Generate list of source columns for a table](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#generate-list-of-source-columns-for-a-table)
+* [Auto-creating relationships](
 
 ***
 
