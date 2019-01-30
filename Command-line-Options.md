@@ -30,7 +30,7 @@ database            Database ID of the model to load
 -F / -FOLDER        Saves the model (after optional script execution) as a Folder structure.
   output              Full path of the folder or Database.json file to save to. Uses the
                       serialization options provided in the Model annotations.
--V / -VSTS          Output Visual Studio Team Services logging commands.
+-V / -VSTS          Output Azure DevOps logging commands.
 -A / -ANALYZE       Runs Best Practice Analyzer and outputs the result to the console.
   rulefile            Optional path of file containing BPA rules to be analyzed. If not
                       specified, model is analyzed against global rules on the machine.
@@ -86,26 +86,26 @@ start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D localhost\tabul
 
 The command above, will deploy the Model.bim file as a new SSAS database "MyModel" on the "localhost\tabular" SSAS instance. During deployment, any ocurrence of the placeholder `%server%` in the connection string of any data source in the model, will be replaced with the value `localhost`. Similarly, `%database%` will be replaced with `DWH`. This is useful for scenarios, where you want to deploy the same model to multiple environments that should process data from different (identical) sources.
 
-## Integration with Visual Studio Team Services
-If you want to use the Tabular Editor command-line options inside a build script executed by VSTS, you should use the "-V" switch on any TabularEditor.exe command executed by your script. This switch will cause Tabular Editor to output logging commands in a [format readable by VSTS](https://github.com/Microsoft/vsts-tasks/blob/master/docs/authoring/commands.md). These allow VSTS to react properly to errors, etc.
+## Integration with Azure DevOps
+If you want to use the Tabular Editor command-line options inside a build script executed by Azure DevOps, you should use the "-V" switch on any TabularEditor.exe command executed by your script. This switch will cause Tabular Editor to output logging commands in a [format readable by Azure DevOps](https://github.com/Microsoft/vsts-tasks/blob/master/docs/authoring/commands.md). These allow Azure DevOps to react properly to errors, etc.
 
-When performing deployment through the command-line, information about unprocessed objects will be outputtet to the prompt. In automated deployment scenarios, you may want your build agent to react to situations where objects become unprocessed, for example when adding new columns, changing the DAX expression of a calculated table, etc. In this case, you can use the "-W" switch in addition to the "-V" switch mentioned above, to output this information as warnings. Doing so, will cause the deployment to return the "SucceededWithIssues" status to VSTS, after deployment is completed. You may also use the "-E" switch if you want the deployment to return status "Failed" in case the server reports any DAX errors back after succesful deployment.
+When performing deployment through the command-line, information about unprocessed objects will be outputtet to the prompt. In automated deployment scenarios, you may want your build agent to react to situations where objects become unprocessed, for example when adding new columns, changing the DAX expression of a calculated table, etc. In this case, you can use the "-W" switch in addition to the "-V" switch mentioned above, to output this information as warnings. Doing so, will cause the deployment to return the "SucceededWithIssues" status to Azure DevOps, after deployment is completed. You may also use the "-E" switch if you want the deployment to return status "Failed" in case the server reports any DAX errors back after succesful deployment.
 
 ```
 start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D ssasserver databasename -O -C -P -V -W
 ```
 
-The figure below shows what such a build looks like in VSTS:
+The figure below shows what such a build looks like in Azure DevOps:
 
 ![image](https://user-images.githubusercontent.com/8976200/27128146-bc044356-50fd-11e7-9a67-b893fc48ea50.png)
 
-If the deployment fails for any reason, Tabular Editor returns the "Failed" status to VSTS, regardless of whether or not you are using the "-W" switch.
+If the deployment fails for any reason, Tabular Editor returns the "Failed" status to Azure DevOps, regardless of whether or not you are using the "-W" switch.
 
 ## Running the Best Practice Analyzer
 
 You can use the "-A" switch to have Tabular Editor scan your model for all objects that are in violation of any Best Practice Rules defined on the local machine (in the %AppData%\..\Local\TabularEditor\BPARules.json file), or as annotations within the model itself. Alternatively, you can specify a path of a .json file containing Best Practice Rules after the "-A" switch, to scan the model using the rules defined in the file. Objects that are in violation will be outputted to the console.
 
-If you're also using the "-V" switch, the severity level of each rule will determine how the rule violation is reported to VSTS:
+If you're also using the "-V" switch, the severity level of each rule will determine how the rule violation is reported to the build pipeline:
 
 * Severity = 1 will cause an ERROR
 * Severity = 2 will cause a WARNING
