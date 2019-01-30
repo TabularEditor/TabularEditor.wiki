@@ -53,34 +53,6 @@ database            Database ID of the model to load
   -E / -ERR           Return a non-zero exit code if any objects have errors after deployment.
 ```
 
-### Command Line output and Exit Codes
-The command line provides various details, depending on the switches used and any events encountered during execution. Exit Codes were introduced in [version 2.7.4](https://github.com/otykier/TabularEditor/releases/tag/2.7.4).
-
-|Level|Command|Message|Clarification|
-|---|---|---|---|
-|Error|(Any)|Invalid argument syntax|Invalid arguments were provided to the Tabular Editor CLI|
-|Error|(Any)|File not found: ...||
-|Error|(Any)|Error loading file: ...|The file is corrupt or does not contain valid TOM metadata in a JSON format|
-|Error|(Any)|Error loading model: ...|Not able to connect to the provided Analysis Services instance, database not found, database metadata corrupt or database not of a supported compatibility level|
-|Error|-SCRIPT|Specified script file not found||
-|Error|-SCRIPT|Script compilation errors:|Script contained invalid C# syntax. Details will be outputted on the following lines.
-|Error|-SCRIPT|Script execution error: ...|Unhandled exception when executing the script.|
-|Information|-SCRIPT|Script line #: ...|Use of the `Info(string)` or `Output(string)` methods within the script.|
-|Warning|-SCRIPT|Script warning: ...|Use of the `Warning(string)` method within the script.|
-|Error|-SCRIPT|Script error: ...|Use of the `Error(string)` method within the script.|
-|Error|-FOLDER, -BIM|-FOLDER and -BIM arguments are mutually exclusive.|Tabular Editor can not save the currently loaded model to a folder structure and a .bim file in a single execution.|
-|Error|-ANALYZE|Rulefile not found: ...||
-|Error|-ANALYZE|Invalid rulefile: ...|The specified BPA rulefile is corrupt or does not contain valid JSON.|
-|Information|-ANALYZE|... violates rule ...|Best Practice Analyzer results for rules of severity level 1 or lower.|
-|Warning|-ANALYZE|... violates rule ...|Best Practice Analyzer results for rules of severity level 2.|
-|Error|-ANALYZE|... violates rule ...|Best Practice Analyzer results for rules of severity level 3 or higher.|
-|Error|-DEPLOY|Deployment failed! ...|Failure reason returned directly from Analysis Service instance (for example: Database not found, Database override not allowed, etc.)|
-|Information|-DEPLOY|Unprocessed object: ...|Objects that are in state "NoData" or "CalculationNeeded" after succesful deployment. Use the -W switch to treat these as Level=Warning.|
-|Warning|-DEPLOY|Object not in "Ready" state: ...|Objects that are in state "DependencyError", "EvaluationError" or "SemanticError" after succesful deployment. If using the -W switch, also includes objects in state "NoData" or "CalculationNeeded".|
-|Warning|-DEPLOY|Error on X:...|Objects containing invalid DAX after succesful deployment (measures, calculated columns, calculated tables, roles). Use the -E switch to treat these as Level=Error.|
-
-If any of the "Error" level outputs are encountered, Tabular Editor will return Exit Code = 1. Otherwise 0.
-
 ## Connecting to Azure Analysis Services
 You can use any valid SSAS connection string in place of a server name in the command. The following command loads a model from Azure Analysis Services and saves it locally as a Model.bim file:
 
@@ -142,3 +114,32 @@ If you're also using the "-V" switch, the severity level of each rule will deter
 ## Performing a data source schema check
 
 As of [version 2.8](https://github.com/otykier/TabularEditor/releases/tag/2.8), you can use the -SC (-SCHEMACHECK) switch to validate table source queries. This is equivalent to invoking the [Refresh Table Metadata UI](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#refreshing-table-metadata) except that no changes will be made to the model, but schema differences will be reported to the console. Changed Data Types and columns that were added to the source will be reported as warnings. Missing source columns will be reported as errors. If both the -SC (-SCHEMACHECK) and -S (-SCRIPT) switch are specified, the schema check will run AFTER the script has successfully executed, allowing you to modify Data Source properties before the schema check is performed, for example in order to specify a credential password.
+
+
+### Command Line output and Exit Codes
+The command line provides various details, depending on the switches used and any events encountered during execution. Exit Codes were introduced in [version 2.7.4](https://github.com/otykier/TabularEditor/releases/tag/2.7.4).
+
+|Level|Command|Message|Clarification|
+|---|---|---|---|
+|Error|(Any)|Invalid argument syntax|Invalid arguments were provided to the Tabular Editor CLI|
+|Error|(Any)|File not found: ...||
+|Error|(Any)|Error loading file: ...|The file is corrupt or does not contain valid TOM metadata in a JSON format|
+|Error|(Any)|Error loading model: ...|Not able to connect to the provided Analysis Services instance, database not found, database metadata corrupt or database not of a supported compatibility level|
+|Error|-SCRIPT|Specified script file not found||
+|Error|-SCRIPT|Script compilation errors:|Script contained invalid C# syntax. Details will be outputted on the following lines.
+|Error|-SCRIPT|Script execution error: ...|Unhandled exception when executing the script.|
+|Information|-SCRIPT|Script line #: ...|Use of the `Info(string)` or `Output(string)` methods within the script.|
+|Warning|-SCRIPT|Script warning: ...|Use of the `Warning(string)` method within the script.|
+|Error|-SCRIPT|Script error: ...|Use of the `Error(string)` method within the script.|
+|Error|-FOLDER, -BIM|-FOLDER and -BIM arguments are mutually exclusive.|Tabular Editor can not save the currently loaded model to a folder structure and a .bim file in a single execution.|
+|Error|-ANALYZE|Rulefile not found: ...||
+|Error|-ANALYZE|Invalid rulefile: ...|The specified BPA rulefile is corrupt or does not contain valid JSON.|
+|Information|-ANALYZE|... violates rule ...|Best Practice Analyzer results for rules of severity level 1 or lower.|
+|Warning|-ANALYZE|... violates rule ...|Best Practice Analyzer results for rules of severity level 2.|
+|Error|-ANALYZE|... violates rule ...|Best Practice Analyzer results for rules of severity level 3 or higher.|
+|Error|-DEPLOY|Deployment failed! ...|Failure reason returned directly from Analysis Service instance (for example: Database not found, Database override not allowed, etc.)|
+|Information|-DEPLOY|Unprocessed object: ...|Objects that are in state "NoData" or "CalculationNeeded" after succesful deployment. Use the -W switch to treat these as Level=Warning.|
+|Warning|-DEPLOY|Object not in "Ready" state: ...|Objects that are in state "DependencyError", "EvaluationError" or "SemanticError" after succesful deployment. If using the -W switch, also includes objects in state "NoData" or "CalculationNeeded".|
+|Warning|-DEPLOY|Error on X:...|Objects containing invalid DAX after succesful deployment (measures, calculated columns, calculated tables, roles). Use the -E switch to treat these as Level=Error.|
+
+If any of the "Error" level outputs are encountered, Tabular Editor will return Exit Code = 1. Otherwise 0.
