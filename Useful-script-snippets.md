@@ -56,6 +56,26 @@ This illustrates how you can execute one (or more) Custom Actions from within an
 
 ![image](https://user-images.githubusercontent.com/8976200/36632257-5565c8ca-197c-11e8-8498-82667b6e1049.png)
 
+#### Including additional properties
+
+If you want to set additional properties on the newly created measure, the above script can be modified like so:
+
+```csharp
+// Creates a TOTALYTD measure for every selected measure.
+foreach(var m in Selected.Measures) {
+    var newMeasure = m.Table.AddMeasure(
+        m.Name + " YTD",                                       // Name
+        "TOTALYTD(" + m.DaxObjectName + ", 'Date'[Date])",     // DAX expression
+        m.DisplayFolder                                        // Display Folder
+    );
+    newMeasure.FormatString = m.FormatString;               // Copy format string from original measure
+    foreach(var c in Model.Cultures) {
+        newMeasure.TranslatedNames[c] = m.TranslatedNames[c] + " YTD"; // Copy translated names for every culture
+        newMeasure.TranslatedDisplayFolders[c] = m.TranslatedDisplayFolders[c]; // Copy translated display folders
+    }
+}
+```
+
 ***
 
 #### Handling perspectives ####
@@ -208,6 +228,8 @@ string.Join(",\r\n",
     ).Output();
 ```
 
+***
+
 ### Auto-creating relationships
 If you’re consistently using a certain set of naming conventions within your team, you’ll quickly find that scripts can be even more powerful.
 
@@ -249,6 +271,8 @@ foreach(var fact in Selected.Tables)
     }
 }
 ```
+
+***
 
 ### Create DumpFilters measure
 Inspired by [this article](https://www.sqlbi.com/articles/displaying-filter-context-in-power-bi-tooltips/), here's a script that will create a [DumpFilters] measure on the currently selected table:
