@@ -267,7 +267,7 @@ var dumpFilterDax = @"IF (
 )";
 
 bool first = true;
-foreach(var column in Selected.Table.Columns)
+foreach(var column in Model.AllColumns)
 {
     if(!first) dax += " & ";
     dax += string.Format(dumpFilterDax, column.DaxObjectFullName);
