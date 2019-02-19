@@ -248,3 +248,30 @@ foreach(var fact in Selected.Tables)
     }
 }
 ```
+
+### Create DumpFilters measure
+Inspired by [this article](https://www.sqlbi.com/articles/displaying-filter-context-in-power-bi-tooltips/), here's a script that will create a [DumpFilters] measure on the currently selected table:
+
+```csharp
+var dax = "VAR MaxFilters = 3 RETURN ";
+var dumpFilterDax = @"IF (
+    ISFILTERED ( {0} ), 
+    VAR ___f = FILTERS ( {0} )
+    VAR ___r = COUNTROWS ( ___f )
+    VAR ___t = TOPN ( MaxFilters, ___f, {0} )
+    VAR ___d = CONCATENATEX ( ___t, {0}, "", "" )
+    VAR ___x = ""{0} = "" & ___d 
+        & IF(___r > MaxFilters, "", ... ["" & ___r & "" items selected]"") & "" ""
+    RETURN ___x & UNICHAR(13) & UNICHAR(10)
+)";
+
+bool first = true;
+foreach(var column in Selected.Table.Columns)
+{
+    if(!first) dax += " & ";
+    dax += string.Format(dumpFilterDax, column.DaxObjectFullName);
+    if(first) first = false;
+}
+
+Selected.Table.AddMeasure("DumpFilters", dax);
+```
