@@ -266,6 +266,7 @@ var dumpFilterDax = @"IF (
     RETURN ___x & UNICHAR(13) & UNICHAR(10)
 )";
 
+// Loop through all models of the column to construct the complete DAX expression:
 bool first = true;
 foreach(var column in Model.AllColumns)
 {
@@ -274,5 +275,6 @@ foreach(var column in Model.AllColumns)
     if(first) first = false;
 }
 
+// Add the measure to the currently selected table:
 Selected.Table.AddMeasure("DumpFilters", dax);
 ```
