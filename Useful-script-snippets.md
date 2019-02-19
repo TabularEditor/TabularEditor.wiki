@@ -266,7 +266,7 @@ var dumpFilterDax = @"IF (
     RETURN ___x & UNICHAR(13) & UNICHAR(10)
 )";
 
-// Loop through all models of the column to construct the complete DAX expression:
+// Loop through all columns of the model to construct the complete DAX expression:
 bool first = true;
 foreach(var column in Model.AllColumns)
 {
