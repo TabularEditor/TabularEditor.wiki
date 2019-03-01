@@ -18,7 +18,7 @@
 * [Advanced Scripting](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting)
 * [Custom Actions](https://github.com/otykier/TabularEditor/wiki/Custom-Actions)
 * [Command Line](https://github.com/otykier/TabularEditor/wiki/Command-line-Options)
-* [Best Practice Analyzer](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer)
+* [Best Practice Analyzer](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer-Improvements)
 * [Advanced Filtering](https://github.com/otykier/TabularEditor/wiki/Advanced-Filtering-of-the-Explorer-Tree)
 * [Master Model Pattern](https://github.com/otykier/TabularEditor/wiki/Master-model-pattern)
 
