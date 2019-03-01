@@ -63,7 +63,7 @@ start /wait TabularEditor.exe "Provider=MSOLAP;Data Source=asazure://northeurope
 If you prefer to connect using a Service Principal (Application ID and Key) instead of Azure Active Directory authentication, you can use the following connection string:
 
 ```
-Provider=MSOLAP;Data Source=asazure://northeurope.asazure.windows.net/MyAASServer;User ID=app:<APPLICATION ID>@<TENANT ID>;Password=<PASSWORD>;Persist Security Info=True;Impersonation Level=Impersonate
+Provider=MSOLAP;Data Source=asazure://northeurope.asazure.windows.net/MyAASServer;User ID=app:<APPLICATION ID>@<TENANT ID>;Password=<APPLICATION KEY>;Persist Security Info=True;Impersonation Level=Impersonate
 ```
 
 ## Automating script changes
