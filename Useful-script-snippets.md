@@ -264,6 +264,7 @@ foreach(var fact in Selected.Tables)
                     var rel = Model.AddRelationship();
                     rel.FromColumn = factColumn;
                     rel.ToColumn = dimColumn;
+                    factColumn.IsHidden = true;
                     if(makeInactive) rel.IsActive = false;
                 }
             }
