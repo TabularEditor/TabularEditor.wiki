@@ -12,7 +12,7 @@ Here's a collection of small script snippets to get you started using the [Advan
 * [Generate list of source columns for a table](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#generate-list-of-source-columns-for-a-table)
 * [Auto-creating relationships](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#auto-creating-relationships)
 * [Create DumpFilters measure](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#create-dumpfilters-measure)
-* [CamelCase to ProperCase](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippetscamelcase-to-proper-case)
+* [CamelCase to ProperCase](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#camelcase-to-proper-case)
 
 ***
 
