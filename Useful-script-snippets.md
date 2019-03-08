@@ -12,6 +12,7 @@ Here's a collection of small script snippets to get you started using the [Advan
 * [Generate list of source columns for a table](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#generate-list-of-source-columns-for-a-table)
 * [Auto-creating relationships](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#auto-creating-relationships)
 * [Create DumpFilters measure](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#create-dumpfilters-measure)
+* [CamelCase to ProperCase](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets/_edit#camelcase-to-proper-case)
 
 ***
 
@@ -302,4 +303,48 @@ foreach(var column in Model.AllColumns)
 
 // Add the measure to the currently selected table:
 Selected.Table.AddMeasure("DumpFilters", dax);
+```
+
+***
+
+### CamelCase to Proper Case
+
+A common naming scheme for columns and tables on a relation database, is CamelCase. That is, names do not contain any spaces and individual words start with a capital letter. In a Tabular model, tables and columns that are not hidden, will be visible to business users, and so it would often be preferable to use a "prettier" naming scheme. The following script will convert CamelCased names to ProperCase. Sequences of uppercase letters are kept as-is (acronyms). For example, the script will convert the following:
+
+* `CustomerWorkZipcode` to `Customer Work Zipcode`
+* `CustomerAccountID` to `Customer Account ID`
+* `NSASecurityID` to `NSA Security ID`
+
+I highly recommend saving this script as a Custom Action that applies to all object types (except Relationships, KPIs, Table Permissions and Translations, as these do not have an editable "Name" property):
+
+```csharp
+foreach(var obj in Selected.OfType<ITabularNamedObject>()) {
+    var oldName = obj.Name;
+    var newName = new System.Text.StringBuilder();
+    for(int i = 0; i < oldName.Length; i++) {
+        // First letter should always be capitalized:
+        if(i == 0) newName.Append(Char.ToUpper(oldName[i]));
+
+        // A sequence of two uppercase letters followed by a lowercase letter should have a space inserted
+        // after the first letter:
+        else if(i + 2 < oldName.Length && char.IsLower(oldName[i + 2]) && char.IsUpper(oldName[i + 1]) && char.IsUpper(oldName[i]))
+        {
+            newName.Append(oldName[i]);
+            newName.Append(" ");
+        }
+
+        // All other sequences of a lowercase letter followed by an uppercase letter, should have a space
+        // inserted after the first letter:
+        else if(i + 1 < oldName.Length && char.IsLower(oldName[i]) && char.IsUpper(oldName[i+1]))
+        {
+            newName.Append(oldName[i]);
+            newName.Append(" ");
+        }
+        else
+        {
+            newName.Append(oldName[i]);
+        }
+    }
+    obj.Name = newName.ToString();
+}
 ```
