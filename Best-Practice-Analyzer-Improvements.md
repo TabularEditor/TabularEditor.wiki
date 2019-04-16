@@ -52,6 +52,7 @@ Click the "Add..." button to add a new rule collection to the model. This provid
 ### Modifying rules within a collection
 The lower part of the screen will let you add, edit, clone and delete rules within the currently selected collection, provided you have write access to the location where the collection is stored. Also, the "Move to..." button allows you to move or copy the selected rule to another collection, making it easy to manage multiple collections of rules. The UI for editing a rule definition is unchanged from previous versions of Tabular Editor, so please refer to the [old Best Practice Analyzer article](https://github.com/otykier/TabularEditor/wiki/Best-Practice-Analyzer#rule-expression-samples) for more information on how to use that.
 
+### Rule Description Placeholders
 One small improvement compared to previous versions, is that you can now use the following placeholder values within the Best Practice Rule's description. This provides more customisable descriptions that will appear as tooltips in the Best Practice UI:
 
 * `%object%` returns a fully qualified DAX reference (if applicable) to the current object
