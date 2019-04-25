@@ -184,6 +184,58 @@ var tsv = ExportProperties(objects,"Name,ObjectType,Parent,Description,FormatStr
 // ...or save the TSV to a file:
 SaveFile("documentation.tsv", tsv);
 ```
+***
+
+#### Generating measures from a file
+
+Let's say you have a TSV (tab-separated values) file that contains Names, Descriptions and DAX Expressions of measures you'd like to deploy to an existing Tabular Model. You can use the following script to read in the file, split it out into rows and columns, and generate the measures. The script also assigns a special annotation to each measure, so that it can delete measures that were previously created using the same script.
+
+```csharp
+var targetTable = Model.Tables["Program"];  // Name of the table that should hold the measures
+var measureMetadata = ReadFile(@"c:\Test\MyMeasures.tsv");   // c:\Test\MyMeasures.tsv is a tab-separated file with a header row and 3 columns: Name, Description, Expression
+
+// Delete all measures from the target table that have an "AUTOGEN" annotation with the value "1":
+foreach(var m in targetTable.Measures.Where(m => m.GetAnnotation("AUTOGEN") == "1").ToList())
+{
+    m.Delete();
+}
+
+// Split the file into rows by CR and LF characters:
+var tsvRows = measureMetadata.Split(new[] {'\r','\n'},StringSplitOptions.RemoveEmptyEntries);
+
+// Loop through all rows but skip the first one:
+foreach(var row in tsvRows.Skip(1))
+{
+    var tsvColumns = row.Split('\t');     // Assume file uses tabs as column separator
+    var name = tsvColumns[0];             // 1st column contains measure name
+    var description = tsvColumns[1];      // 2nd column contains measure description
+    var expression = tsvColumns[2];       // 3rd column contains measure expression
+
+    // This assumes that the model does not already contain a measure with the same name (if it does, the new measure will get a numeric suffix):
+    var measure = targetTable.AddMeasure(name);
+    measure.Description = description;
+    measure.Expression = expression;
+    measure.SetAnnotation("AUTOGEN", "1");  // Set a special annotation on the measure, so we can find it and delete it the next time the script is executed.
+}
+```
+
+If you need to automate this process, save the above script into a file and use the [Tabular Editor CLI](https://github.com/otykier/TabularEditor/wiki/Command-line-Options) as follows:
+
+```
+start /wait TabularEditor.exe "<path to bim file>" -S "<path to script file>" -B "<path to modified bim file>"
+```
+
+for example:
+
+```
+start /wait TabularEditor.exe "c:\Projects\AdventureWorks\Model.bim" -S "c:\Projects\AutogenMeasures.cs" -B "c:\Projects\AdventureWorks\Build\Model.bim"
+```
+
+...or, if you prefer to run the script against an already deployed database:
+
+```
+start /wait TabularEditor.exe "localhost" "AdventureWorks" -S "c:\Projects\AutogenMeasures.cs" -D "localhost" "AdventureWorks" -O
+```
 
 ***
 
