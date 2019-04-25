@@ -7,6 +7,7 @@ Here's a collection of small script snippets to get you started using the [Advan
 * [Handling perspectives](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#handling-perspectives)
 * [Export object properties to a file](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#export-object-properties-to-a-file)
 * [Generating documentation](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#generating-documentation)
+* [Generating measures from a file](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#generating-measures-from-a-file)
 * [Creating data columns from partition source metadata](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#creating-data-columns-from-partition-source-metadata)
 * [Format DAX expressions](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#format-dax-expressions)
 * [Generate list of source columns for a table](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#generate-list-of-source-columns-for-a-table)
