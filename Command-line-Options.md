@@ -9,12 +9,13 @@ start /wait TabularEditor.exe /?
 ```
 Output:
 ```
-Tabular Editor 2.7.xxxx.xxxxx
+Tabular Editor 2.8.xxxx.xxxxx
 -----------------------------
 Usage:
 
 TABULAREDITOR ( file | server database ) [-S script] [-B output | -F folder] [-A [rulefile]] [-V]
-    [-D server database [-L user pass] [-O [-C [p1 v1 [p2 v2 [...]]]] [-P]] [-R [-M]] [-W] [-E]]
+    [-D server database [-L user pass] [-O [-C [p1 v1 [p2 v2 [...]]]] [-P]] [-R [-M]] [-W]
+        [-X xmla_script] [-E]]
 
 file                Full path of the Model.bim file or database.json model folder to load.
 server              Server\instance name or connection string from which to load the model
@@ -50,6 +51,8 @@ database            Database ID of the model to load
   -R / -ROLES         Deploy roles.
     -M / -MEMBERS       Deploy role members.
   -W / -WARN          Outputs information about unprocessed objects after deployment as warnings.
+  -X / -XMLA          No deployment. Generate XMLA/TMSL script for later deployment instead.
+    xmla_script         File name of the new XMLA/TMSL script output.
   -E / -ERR           Return a non-zero exit code if any objects have errors after deployment.
 ```
 
