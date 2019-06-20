@@ -29,8 +29,9 @@ database            Database ID of the model to load
 -B / -BIM / -BUILD  Saves the model (after optional script execution) as a Model.bim file.
   output              Full path of the Model.bim file to save to.
 -F / -FOLDER        Saves the model (after optional script execution) as a Folder structure.
-  output              Full path of the folder or Database.json file to save to. Uses the
-                      serialization options provided in the Model annotations.
+  output              Full path of the folder to save to (not database.json file). It will 
+                      create the folder if it does not exist. Uses the serialization options
+                      provided in the Model annotations.
 -V / -VSTS          Output Azure DevOps logging commands.
 -A / -ANALYZE       Runs Best Practice Analyzer and outputs the result to the console.
   rulefile            Optional path of file containing BPA rules to be analyzed. If not
