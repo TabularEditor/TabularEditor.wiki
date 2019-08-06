@@ -14,7 +14,7 @@ Here's a collection of small script snippets to get you started using the [Advan
 * [Auto-creating relationships](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#auto-creating-relationships)
 * [Create DumpFilters measure](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#create-dumpfilters-measure)
 * [CamelCase to ProperCase](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#camelcase-to-proper-case)
-* [Export dependencies between tables and measures]()
+* [Export dependencies between tables and measures](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#exporting-dependencies-between-tables-and-measures)
 
 ***
 
@@ -432,6 +432,6 @@ foreach(var m in Model.AllMeasures) {
         tsv += string.Format("\r\n{0}\t{1}", m.Name, t.Name);
 }
     
-// tsv.Output();   // Uncomment this to display the results on screen.
-SaveFile("c:\\MyProjects\\SSAS\\MeasureTableDependencies.tsv", tsv);
+tsv.Output();   
+// SaveFile("c:\\MyProjects\\SSAS\\MeasureTableDependencies.tsv", tsv); // Uncomment this line to save output to a file
 ```
