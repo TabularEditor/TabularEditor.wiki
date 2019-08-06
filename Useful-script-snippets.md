@@ -14,6 +14,7 @@ Here's a collection of small script snippets to get you started using the [Advan
 * [Auto-creating relationships](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#auto-creating-relationships)
 * [Create DumpFilters measure](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#create-dumpfilters-measure)
 * [CamelCase to ProperCase](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#camelcase-to-proper-case)
+* [Export dependencies between tables and measures]()
 
 ***
 
@@ -402,4 +403,35 @@ foreach(var obj in Selected.OfType<ITabularNamedObject>()) {
     }
     obj.Name = newName.ToString();
 }
+```
+
+***
+
+### Exporting dependencies between tables and measures
+
+Let's say you have a large, complex model, and you want to know which measures are potentially affected by changes to the underlying data.
+
+The following script loops through all the measures of your model, and for each measure, it outputs a list of tables that measure depends on - both directly and indirectly. The list is outputted as a Tab-separated file.
+
+```csharp
+string tsv = "Measure\tDependsOnTable"; // TSV file header row
+
+// Loop through all measures:
+foreach(var m in Model.AllMeasures) {
+
+    // Get a list of ALL objects referenced by this measure (both directly and indirectly through other measures):
+    var allReferences = m.DependsOn.Deep();
+
+    // Filter the previous list of references to table references only. For column references, let's get th
+    // table that each column belongs to. Finally, keep only distinct tables:
+    var allTableReferences = allReferences.OfType<Table>()
+        .Concat(allReferences.OfType<Column>().Select(c => c.Table)).Distinct();
+
+    // Output TSV rows - one for each table reference:
+    foreach(var t in allTableReferences)
+        tsv += string.Format("\r\n{0}\t{1}", m.Name, t.Name);
+}
+    
+// tsv.Output();   // Uncomment this to display the results on screen.
+SaveFile("c:\\MyProjects\\SSAS\\MeasureTableDependencies.tsv", tsv);
 ```
