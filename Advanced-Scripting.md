@@ -150,3 +150,51 @@ The dialog will appear in one of four different ways, depending on the kind of o
 ![image](https://user-images.githubusercontent.com/8976200/29942190-498cbb5c-8e95-11e7-8455-32750767cf13.png)
 
 You can tick the "Don't show more outputs" checkbox at the lower left-hand corner, to prevent the script from halting on any further `.Output()` invocations.
+
+## .NET references
+
+[Tabular Editor version 2.8.6](https://github.com/otykier/TabularEditor/tree/2.8.6) makes it a lot easier to write complex scripts. Thanks to the new pre-processor, you can now use the `using` keyword to shorten class names, etc. just like in regular C# source code. In addition, you can include external assemblies by using the syntax `#r "<assembly name or DLL path>"` similar to .csx scripts used in Azure Functions.
+
+For example, the following script will now work as expected:
+
+```csharp
+// Assembly references must be at the very top of the file:
+#r "System.IO.Compression"
+
+// Using keywords must come before any other statements:
+using System.IO.Compression;
+using System.IO;
+
+var xyz = 123;
+
+// Using statements still work the way they're supposed to:
+using(var data = new MemoryStream())
+using(var zip = new ZipArchive(data, ZipArchiveMode.Create)) 
+{
+   // ...
+}
+```
+
+By default, Tabular Editor applies the following `using` keyword (even though they are not specified in the script), to make common tasks easier:
+
+```csharp
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+using TabularEditor.TOMWrapper;
+using TabularEditor.TOMWrapper.Utils;
+using TabularEditor.UI;
+```
+
+In addition, the following .NET Framework assemblies are loaded by default:
+
+- System.Dll
+- System.Core.Dll
+- System.Data.Dll
+- System.Windows.Forms.Dll
+- Microsoft.Csharp.Dll
+- Newtonsoft.Json.Dll
+- TomWrapper.Dll
+- TabularEditor.Exe
+- Microsoft.AnalysisServices.Tabular.Dll
