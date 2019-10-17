@@ -123,6 +123,13 @@ When performing deployment through the command-line, information about unprocess
 TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D ssasserver databasename -O -C -P -V -E -W
 ```
 
+Or with multiple commands:
+
+```
+start /B /wait TabularEditor.exe "C:\Projects\Finance\Model.bim" -D ssasserver Finance -O -C -P -V -E -W
+start /B /wait TabularEditor.exe "C:\Projects\Sales\Model.bim" -D ssasserver Sales -O -C -P -V -E -W
+```
+
 The figure below shows what such a build looks like in Azure DevOps:
 
 ![image](https://user-images.githubusercontent.com/8976200/27128146-bc044356-50fd-11e7-9a67-b893fc48ea50.png)
