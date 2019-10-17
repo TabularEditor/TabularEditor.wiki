@@ -115,11 +115,13 @@ This technique is useful for scenarios, where you want to deploy the same model 
 ## Integration with Azure DevOps
 If you want to use the Tabular Editor command-line options inside a build script executed by Azure DevOps, you should use the "-V" switch on any TabularEditor.exe command executed by your script. This switch will cause Tabular Editor to output logging commands in a [format readable by Azure DevOps](https://github.com/Microsoft/vsts-tasks/blob/master/docs/authoring/commands.md). These allow Azure DevOps to react properly to errors, etc.
 
-When performing deployment through the command-line, information about unprocessed objects will be outputtet to the prompt. In automated deployment scenarios, you may want your build agent to react to situations where objects become unprocessed, for example when adding new columns, changing the DAX expression of a calculated table, etc. In this case, you can use the "-W" switch in addition to the "-V" switch mentioned above, to output this information as warnings. Doing so, will cause the deployment to return the "SucceededWithIssues" status to Azure DevOps, after deployment is completed. You may also use the "-E" switch if you want the deployment to return status "Failed" in case the server reports any DAX errors back after succesful deployment.
+When performing deployment through the command-line, information about unprocessed objects will be outputted to the prompt. In automated deployment scenarios, you may want your build agent to react to situations where objects become unprocessed, for example when adding new columns, changing the DAX expression of a calculated table, etc. In this case, you can use the "-W" switch in addition to the "-V" switch mentioned above, to output this information as warnings. Doing so, will cause the deployment to return the "SucceededWithIssues" status to Azure DevOps, after deployment is completed. You may also use the "-E" switch if you want the deployment to return status "Failed" in case the server reports any DAX errors back after successful deployment.
 
 ```
-start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D ssasserver databasename -O -C -P -V -W
+TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D ssasserver databasename -O -C -P -V -E -W
 ```
+
+**Note:** Within a Command Line Task in an Azure DevOps pipeline, we don't need to use `start /wait`. The Command Line Task will not complete, until all threads spawned by the task are completed, so unless you have additional commands following the call to TabularEditor.exe, there's no need for `start /wait`. If, however, you must execute additional commands, you should use `start /B /wait`. The `/B` switch makes sure that output from TabularEditor.exe is correctly piped back to the console.
 
 The figure below shows what such a build looks like in Azure DevOps:
 
