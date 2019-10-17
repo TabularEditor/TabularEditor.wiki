@@ -4,7 +4,7 @@ Tabular Editor can be executed from the command-line to perform various tasks, w
 
 To view the command-line options available in Tabular Editor, run the following command:
 
-```
+```shell
 start /wait TabularEditor.exe /?
 ```
 Output:
@@ -60,7 +60,7 @@ database            Database ID of the model to load
 ## Connecting to Azure Analysis Services
 You can use any valid SSAS connection string in place of a server name in the command. The following command loads a model from Azure Analysis Services and saves it locally as a Model.bim file:
 
-```
+```shell
 start /wait TabularEditor.exe "Provider=MSOLAP;Data Source=asazure://northeurope.asazure.windows.net/MyAASServer;User ID=xxxx;Password=xxxx;Persist Security Info=True;Impersonation Level=Impersonate" MyModelDB -B "C:\Projects\FromAzure\Model.bim"
 ```
 
@@ -73,7 +73,7 @@ Provider=MSOLAP;Data Source=asazure://northeurope.asazure.windows.net/MyAASServe
 ## Automating script changes
 If you have created a script inside Tabular Editor, and you want to apply this script to a Model.bim file prior to deployment, you can use the command-line option "-S" (Script):
 
-```
+```shell
 start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -S "C:\Projects\MyModel\MyScript.cs" -D localhost\tabular MyModel
 ```
 
@@ -104,7 +104,7 @@ foreach(var ds in Model.DataSources.OfType<ProviderDataSource>())
 
 We can instruct Tabular Editor to execute the script, and then perform placeholder swapping using the following command:
 
-```
+```shell
 start /wait TabularEditor.exe "Model.bim" -S "ClearConnectionStrings.cs" -D localhost\tabular MyModel -C "SQLDW" "Provider=SQLOLEDB.1;Data Source=sqldwprod;Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=DW"
 ```
 
@@ -119,13 +119,13 @@ When performing deployment through the command-line, information about unprocess
 
 `start /wait` is not necessary when executing TabularEditor.exe within a Command Line Task in an Azure DevOps pipeline. This is because the Command Line Task will not complete, until all threads spawned by the task have terminated. In other words, you need only use `start /wait` if you have additional commands following the call to TabularEditor.exe, and in this case, make sure to use `start /B /wait`. The `/B` switch is required in order for the output from TabularEditor.exe to be correctly piped back to the pipeline log.
 
-```
+```shell
 TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D ssasserver databasename -O -C -P -V -E -W
 ```
 
 Or with multiple commands:
 
-```
+```shell
 start /B /wait TabularEditor.exe "C:\Projects\Finance\Model.bim" -D ssasserver Finance -O -C -P -V -E -W
 start /B /wait TabularEditor.exe "C:\Projects\Sales\Model.bim" -D ssasserver Sales -O -C -P -V -E -W
 ```
