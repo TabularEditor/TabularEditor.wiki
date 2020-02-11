@@ -9,33 +9,35 @@ start /wait TabularEditor.exe /?
 ```
 Output:
 ```
-Tabular Editor 2.8.xxxx.xxxxx
------------------------------
+Tabular Editor 2.9.X (build 2.9.X.X)
+--------------------------------
+
 Usage:
 
-TABULAREDITOR ( file | server database ) [-S script] [-B output | -F folder] [-A [rulefile]] [-V]
-    [-D server database [-L user pass] [-O [-C [p1 v1 [p2 v2 [...]]]] [-P]] [-R [-M]] [-W]
-        [-X xmla_script] [-E]]
+TABULAREDITOR ( file | server database ) [-S script] [-SC] [(-B | -F) output [id]] [-A [rulefile]] [-V]
+    [-D server database [-L user pass] [-O [-C [plch1 value1 [plch2 value2 [...]]]] [-P] [-R [-M]]]
+        [-W] [-E] [-X xmla_script]]
 
 file                Full path of the Model.bim file or database.json model folder to load.
 server              Server\instance name or connection string from which to load the model
 database            Database ID of the model to load
 -S / -SCRIPT        Execute the specified script on the model after loading.
   script              Full path of a file containing a C# script to execute.
--SC / -SCHEMACHECK  Attempts to connect to all Provider Data Sources in order to detect
-                      table schema changes. Outputs...
-                        ...warnings for mismatched data types and unmapped source columns
-                        ...errors for unmapped model columns.
+-SC / -SCHEMACHECK  Attempts to connect to all Provider Data Sources in order to detect table schema
+                    changes. Outputs...
+                      ...warnings for mismatched data types and unmapped source columns
+                      ...errors for unmapped model columns.
 -B / -BIM / -BUILD  Saves the model (after optional script execution) as a Model.bim file.
   output              Full path of the Model.bim file to save to.
+  id                  Optional id/name to assign to the Database object when saving.
 -F / -FOLDER        Saves the model (after optional script execution) as a Folder structure.
-  output              Full path of the folder to save to (not database.json file). It will 
-                      create the folder if it does not exist. Uses the serialization options
-                      provided in the Model annotations.
--V / -VSTS          Output Azure DevOps logging commands.
+  output              Full path of the folder to save to. Folder is created if it does not exist.
+  id                  Optional id/name to assign to the Database object when saving.
+-V / -VSTS          Output Visual Studio Team Services logging commands.
 -A / -ANALYZE       Runs Best Practice Analyzer and outputs the result to the console.
-  rulefile            Optional path of file containing BPA rules to be analyzed. If not
-                      specified, model is analyzed against global rules on the machine.
+  rulefile            Optional path of file containing additional BPA rules to be analyzed. If
+                      specified, model is not analyzed against local user/local machine rules,
+                      but rules defined within the model are still applied.
 -D / -DEPLOY        Command-line deployment
   server              Name of server to deploy to or connection string to Analysis Services.
   database            ID of the database to deploy (create/overwrite).
@@ -43,18 +45,19 @@ database            Database ID of the model to load
     user                Username (must be a user with admin rights on the server)
     pass                Password
   -O / -OVERWRITE     Allow deploy (overwrite) of an existing database.
-    -C / -CONNECTIONS   Deploy (overwrite) existing data sources in the model. After the -C
-                        switch, you can (optionally) specify any number of placeholder-value
-                        pairs. Doing so, will replace any occurrence of the specified
-                        placeholders (p1, p2, ...) in the connection strings of every
-                        data source in the model, with the specified values (v1, v2, ...).
+    -C / -CONNECTIONS   Deploy (overwrite) existing data sources in the model. After the -C switch, you
+                        can (optionally) specify any number of placeholder-value pairs. Doing so, will
+                        replace any occurrence of the specified placeholders (plch1, plch2, ...) in the
+                        connection strings of every data source in the model, with the specified values
+                        (value1, value2, ...).
     -P / -PARTITIONS    Deploy (overwrite) existing table partitions in the model.
-  -R / -ROLES         Deploy roles.
-    -M / -MEMBERS       Deploy role members.
-  -W / -WARN          Outputs information about unprocessed objects after deployment as warnings.
+    -R / -ROLES         Deploy roles.
+      -M / -MEMBERS       Deploy role members.
+  -W / -WARN          Outputs information about unprocessed objects as warnings.
+  -E / -ERR           Returns a non-zero exit code if Analysis Services returns any error messages
+                      after deployment.
   -X / -XMLA          No deployment. Generate XMLA/TMSL script for later deployment instead.
     xmla_script         File name of the new XMLA/TMSL script output.
-  -E / -ERR           Return a non-zero exit code if any objects have errors after deployment.
 ```
 
 ## Connecting to Azure Analysis Services
@@ -136,7 +139,7 @@ The figure below shows what such a build looks like in Azure DevOps:
 
 If the deployment fails for any reason, Tabular Editor returns the "Failed" status to Azure DevOps, regardless of whether or not you are using the "-W" switch.
 
-For more information on Azure DevOps and Tabular Editor, [take a look at this blog series](https://tabulareditor.github.io/2019/02/20/DevOps1.html) (especially [chapter 3](https://tabulareditor.github.io/2019/10/08/DevOps3.html) and onwards).
+For more information on Azure DevOps and Tabular Editor, [take a look at this blog series](https://tabulareditor.github.io/2019/02/20/DevOps1.html) (especially [chapter 3](https://tabulareditor.github.io/2019/10/08/DevOps3.html) and onward).
 
 ## Running the Best Practice Analyzer
 
