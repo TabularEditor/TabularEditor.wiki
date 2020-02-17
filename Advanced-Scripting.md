@@ -18,14 +18,14 @@ If you want to change a property of one object in particular, obviously the easi
 Say you want to change the Format String of your [Sales Amount] measure in the 'FactInternetSales' table. If you locate the measure in the explorer tree, you can simply drag it onto the script editor. Tabular Editor will then generate the following code, which represents this particular measure in the Tabular Object Model:
 
 ```csharp
-Model.Tables["FactInternetSales"].Measure["Sales Amount"]
+Model.Tables["FactInternetSales"].Measures["Sales Amount"]
 ```
 
 Adding an extra dot (.) after the right-most bracket, should make the autocomplete menu pop up, showing you which properties and methods exist on this particular measure. Simply choose “FormatString” in the menu, or write the first few letters and hit Tab. Then, enter an equal sign followed by “0.0%”. Let us also change the Display Folder of this measure. Your final code should look like this:
 
 ```csharp
-Model.Tables["FactInternetSales"].Measure["Sales Amount"].FormatString = "0.0%";
-Model.Tables["FactInternetSales"].Measure["Sales Amount"].DisplayFolder = "New Folder";
+Model.Tables["FactInternetSales"].Measures["Sales Amount"].FormatString = "0.0%";
+Model.Tables["FactInternetSales"].Measures["Sales Amount"].DisplayFolder = "New Folder";
 ```
 
 **Note:** Remember to put the semicolon (;) at the end of each line. This is a requirement of C#. If you forget it, you will get a syntax error message when trying to execute the script.
