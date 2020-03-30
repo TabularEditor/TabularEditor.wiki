@@ -76,7 +76,7 @@ foreach(var m in Selected.Measures) {
     // Previous year:
     m.Table.AddMeasure(
         m.Name + " PY",                                       // Name
-        "CALCULATE(" + m.DaxObjectName + ", PREVIOUSYEAR(" + dateColumn + "))",     // DAX expression
+        "CALCULATE(" + m.DaxObjectName + ", SAMEPERIODLASTYEAR(" + dateColumn + "))",     // DAX expression
         m.DisplayFolder                                        // Display Folder
     );    
     
