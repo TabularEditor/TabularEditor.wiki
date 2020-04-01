@@ -29,9 +29,13 @@ foreach(var c in Selected.Columns)
         c.DisplayFolder                        // Display Folder
     );
     
-    newMeasure.FormatString = "0.00";  // Set the format string...
+    // Set the format string on the new measure:
+    newMeasure.FormatString = "0.00";  ...
+
+    // Provide some documentation:
     newMeasure.Description = "This measure is the sum of column " + c.DaxObjectFullName;
 
+    // Hide the base column:
     c.IsHidden = true;
 }
 ```
