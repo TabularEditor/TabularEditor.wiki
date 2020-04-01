@@ -23,11 +23,15 @@ Here's a collection of small script snippets to get you started using the [Advan
 // Creates a SUM measure for every currently selected column and hide the column.
 foreach(var c in Selected.Columns)
 {
-    c.Table.AddMeasure(
+    var newMeasure = c.Table.AddMeasure(
         "Sum of " + c.Name,                    // Name
         "SUM(" + c.DaxObjectFullName + ")",    // DAX expression
         c.DisplayFolder                        // Display Folder
     );
+    
+    newMeasure.FormatString = "0.00";  // Set the format string...
+    newMeasure.Description = "This measure is the sum of column " + c.DaxObjectFullName;
+
     c.IsHidden = true;
 }
 ```
