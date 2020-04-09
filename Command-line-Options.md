@@ -147,9 +147,9 @@ You can use the "-A" switch to have Tabular Editor scan your model for all objec
 
 If you're also using the "-V" switch, the severity level of each rule will determine how the rule violation is reported to the build pipeline:
 
-* Severity = 1 will cause an ERROR
+* Severity = 1 will be informational only
 * Severity = 2 will cause a WARNING
-* Severity >= 3 will be informational only
+* Severity >= 3 will cause an ERROR
 
 ## Performing a data source schema check
 
