@@ -15,6 +15,7 @@ Here's a collection of small script snippets to get you started using the [Advan
 * [Create DumpFilters measure](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#create-dumpfilters-measure)
 * [CamelCase to ProperCase](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#camelcase-to-proper-case)
 * [Export dependencies between tables and measures](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#exporting-dependencies-between-tables-and-measures)
+* [Small but useful scripts](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#Small-but-useful-scripts )
 
 ***
 
@@ -494,3 +495,30 @@ foreach(var m in Model.AllMeasures) {
 tsv.Output();   
 // SaveFile("c:\\MyProjects\\SSAS\\MeasureTableDependencies.tsv", tsv); // Uncomment this line to save output to a file
 ```
+***
+
+### Small but useful scripts 
+//These scripts were provided by Matt Allington
+//Format All Measures
+foreach (var m in Model.AllMeasures)
+    {
+        m.Expression = FormatDax(m.Expression);
+        /* Cycle over all measures in model and format 
+        them all using DAX Formatter */
+    }
+
+//Move all columns to display folder
+foreach (var c in Model.AllColumns)
+    {
+        c.DisplayFolder = "_Columns";
+        //move all columns into a display folder.  
+        //read why at https://exceleratorbi.com.au/column-sub-folders-better-than-measure-sub-folders/
+    }
+
+// Hide all columns on many side of a join
+foreach (var r in Model.Relationships)
+    { // hide all columns on the many side of a join
+      var c = r.FromColumn.Name;
+      var t = r.FromTable.Name;
+      Model.Tables[t].Columns[c].IsHidden = true;
+    }
