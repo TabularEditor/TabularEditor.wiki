@@ -498,6 +498,7 @@ tsv.Output();
 ***
 
 ### Small but useful scripts 
+```csharp
 //These scripts were provided by Matt Allington
 //Format All Measures
 foreach (var m in Model.AllMeasures)
@@ -522,3 +523,4 @@ foreach (var r in Model.Relationships)
       var t = r.FromTable.Name;
       Model.Tables[t].Columns[c].IsHidden = true;
     }
+```
