@@ -6,18 +6,17 @@ Webinar Topics
 * Reviewing your data model with the Best Practice Analyzer
 * Deploying your model with Azure DevOps  
   
-
 # Introduction to Tabular Editor
-{% include youtubePlayer.html id="c-jZMzsvKnM" %}
+[![Intro to Tabular Editor](http://img.youtube.com/vi/c-jZMzsvKnM/0.jpg)](http://www.youtube.com/watch?v=c-jZMzsvKnM "Intro To Tabular Editor")
   
 # Using Scripting
-{% include youtubePlayer.html id="EHs5r3XCkO8" %}
+[![Intro to Tabular Editor](http://img.youtube.com/vi/EHs5r3XCkO8/0.jpg)](http://www.youtube.com/watch?v=EHs5r3XCkO8 "Intro To Tabular Editor")
   
 # Best Practice Analyzer
-{% include youtubePlayer.html id="5WnN0NG2nBk" %}
+[![Intro to Tabular Editor](http://img.youtube.com/vi/5WnN0NG2nBk/0.jpg)](http://www.youtube.com/watch?v=5WnN0NG2nBk "Intro To Tabular Editor")
   
 # Deploying with DevOps
-{% include youtubePlayer.html id="fzZgXe3MjhI" %}
+[![Intro to Tabular Editor](http://img.youtube.com/vi/fzZgXe3MjhI/0.jpg)](http://www.youtube.com/watch?v=fzZgXe3MjhI "Intro To Tabular Editor")
 
 Special thanks to PowerBI.Tips for setting up these free webinars.  
 Visit PowerBI.tips on YouTube - https://www.youtube.com/powerbitips  
