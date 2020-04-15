@@ -4,6 +4,7 @@
 * [Home](https://github.com/otykier/TabularEditor/wiki)
 * [Getting Started](https://github.com/otykier/TabularEditor/wiki/Getting-Started)
 * [Importing Tables](https://github.com/otykier/TabularEditor/wiki/Importing-Tables)
+* [Video Tutorials](https://github.com/otykier/TabularEditor/wiki/Training-Webinar-for-Tabular-Editor)
 * [FAQ](https://github.com/otykier/TabularEditor/wiki/FAQ)
 * [SQL Server 2017](https://github.com/otykier/TabularEditor/wiki/SQL-Server-2017-support)
 * [Roadmap](https://github.com/otykier/TabularEditor/wiki/Roadmap)
