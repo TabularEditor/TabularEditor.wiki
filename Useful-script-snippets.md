@@ -524,4 +524,15 @@ foreach (var r in Model.Relationships)
       var t = r.FromTable.Name;
       Model.Tables[t].Columns[c].IsHidden = true;
     }
+
+// Replace Text Strings that appear in many measures
+var FromString = "CALCULATE(SUM(Sales[ExtendedAmount])";
+var ToString = "CALCULATE([Total Sales]";
+
+foreach (var m in Model.AllMeasures)
+    {
+        m.Expression = m.Expression.Replace(FromString,ToString);
+        /* Cycle over all measures in model and replaces the 
+           FromString with the ToString */
+    }
 ```
