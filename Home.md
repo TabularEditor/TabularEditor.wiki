@@ -9,6 +9,10 @@ Tabular Editor is a tool that lets you easily manipulate and manage measures, ca
 Tabular Editor uses the [Tabular Object Model](https://docs.microsoft.com/en-us/bi-reference/tom/introduction-to-the-tabular-object-model-tom-in-analysis-services-amo) to load and save metadata to and from Model.bim files or existing databases. If you download the standalone (.zip) version of Tabular Editor, make sure you have the latest AMO libraries available. They can be downloaded from the [Azure Analysis Services Client Libraries](https://docs.microsoft.com/en-us/azure/analysis-services/analysis-services-data-providers) page (Click "AMO" version 18.4.0.5 or newer). If you choose to download the Tabular Editor .MSI installer, these libraries will be included.
 
 ## Documentation
+[Webinar: Part1 - Intro to Tabular Editor](https://youtu.be/c-jZMzsvKnM)
+[Webinar: Part2 - Scripting](https://youtu.be/EHs5r3XCkO8)
+[Webinar: Part3 - Scripting](https://youtu.be/5WnN0NG2nBk)
+[Webinar: Part4 - Scripting](https://youtu.be/fzZgXe3MjhI)
 
 [Webinar: Boosting SSAS Productivity using Tabular Editor](https://www.youtube.com/watch?v=UENChJ_IfRw&feature=youtu.be&t=453)
 
