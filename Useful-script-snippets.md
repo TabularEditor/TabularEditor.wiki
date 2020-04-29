@@ -1,5 +1,7 @@
 Here's a collection of small script snippets to get you started using the [Advanced Scripting functionality](https://github.com/otykier/TabularEditor/wiki/Advanced-Scripting) of Tabular Editor. Many of these scripts are useful to save as [Custom Actions](https://github.com/otykier/TabularEditor/wiki/Custom-Actions), so that you can easily reuse them from the context menu.'
 
+If you want to explore other scripts or want to contribute your own, please go to the [Tabular Editor Scripts repository](https://github.com/TabularEditor/Scripts).
+
 ### Table of contents
 
 * [Create measures from columns](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#create-measures-from-columns)
