@@ -229,6 +229,47 @@ var tsv = ReadFile("Exported Properties 1.tsv");
 ImportProperties(tsv);
 ```
 
+##### Exporting indexed properties
+
+As of Tabular Editor 2.11.0, the `ExportProperties` and `ImportProperties` methods support indexed properties. Indexed properties are properties that take a key in addition to the property name. One example is `myMeasure.TranslatedNames`. This property represents the collection of all strings applied as name translations for `myMeasure`. In C#, you can access the translated caption of a specific culture using the indexing operator: `myMeasure.TranslatedNames["da-DK"]`.
+
+Long story short, you can now export all translations, perspective information, annotations, extended properties, row-level- and object-level security information on objects in your Tabular model.
+
+For example, the following script will produce a TSV file of all model measures and information about which perspectives each is visible in:
+
+```csharp
+var tsv = ExportProperties(Model.AllMeasures, "Name,InPerspective");
+SaveFile(@"c:\Project\MeasurePerspectives.tsv", tsv);
+```
+
+The TSV file looks like this, when opened in Excel:
+
+![image](https://user-images.githubusercontent.com/8976200/85208532-956dec80-b331-11ea-8568-32dbd4cc5516.png)
+
+And just as shown above, you can make changes in Excel, hit save, and then load the updated values back into Tabular Editor using `ImportProperties`.
+
+If you want to list only a specific or a few specific perspectives, you can specify those in the 2nd argument in the call to `ExportProperties`:
+
+```csharp
+var tsv = ExportProperties(Model.AllMeasures, "Name,InPerspective[Inventory]");
+SaveFile(@"c:\Project\MeasurePerspectiveInventory.tsv", tsv);
+```
+
+Similarly, for translations, annotations, etc. For example, if you wanted to see all danish translations applied to tables, columns, hierarchies, levells and measures:
+
+```csharp
+// Construct a list of objects:
+var objects = new List<TabularNamedObject>();
+objects.AddRange(Model.Tables);
+objects.AddRange(Model.AllColumns);
+objects.AddRange(Model.AllHierarchies);
+objects.AddRange(Model.AllLevels);
+objects.AddRange(Model.AllMeasures);
+
+var tsv = ExportProperties(objects, "Name,TranslatedNames[da-DK],TranslatedDescriptions[da-DK],TranslatedDisplayFolders[da-DK]");
+SaveFile(@"c:\Project\ObjectTranslations.tsv", tsv);
+```
+
 ***
 
 #### Generating documentation
