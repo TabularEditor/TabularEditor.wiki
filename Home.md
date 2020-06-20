@@ -3,10 +3,10 @@ Tabular Editor is a tool that lets you easily manipulate and manage measures, ca
 
 ![](https://raw.githubusercontent.com/otykier/TabularEditor/master/Documentation/Main%20UI%202_1.png)
 
-* [Download Tabular Editor v. 2.9.8 for SQL Server 2016, 2017, 2019, Azure Analysis Services and Power BI XMLA](https://github.com/otykier/TabularEditor/releases/latest)
+* [Download Tabular Editor v. 2.11.0 for SQL Server 2016, 2017, 2019, Azure Analysis Services and Power BI XMLA](https://github.com/otykier/TabularEditor/releases/latest)
 
-### Prerequisites
-Tabular Editor uses the [Tabular Object Model](https://docs.microsoft.com/en-us/bi-reference/tom/introduction-to-the-tabular-object-model-tom-in-analysis-services-amo) to load and save metadata to and from Model.bim files or existing databases. If you download the standalone (.zip) version of Tabular Editor, make sure you have the latest AMO libraries available. They can be downloaded from the [Azure Analysis Services Client Libraries](https://docs.microsoft.com/en-us/azure/analysis-services/analysis-services-data-providers) page (Click "AMO" version 18.4.0.5 or newer). If you choose to download the Tabular Editor .MSI installer, these libraries will be included.
+## Prerequisites
+Tabular Editor runs on Windows 7, Windows 8, Windows 10, Windows Server 2016 and Windows Server 2019.
 
 ## Documentation
 ### Webinars
