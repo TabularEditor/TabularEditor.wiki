@@ -3,7 +3,7 @@ Tabular Editor is a tool that lets you easily manipulate and manage measures, ca
 
 ![](https://raw.githubusercontent.com/otykier/TabularEditor/master/Documentation/Main%20UI%202_1.png)
 
-* [Download Tabular Editor v. 2.11.1 for SQL Server 2016, 2017, 2019, Azure Analysis Services and Power BI XMLA](https://github.com/otykier/TabularEditor/releases/latest)
+* [Download Tabular Editor v. 2.11.2 for SQL Server 2016, 2017, 2019, Azure Analysis Services and Power BI XMLA](https://github.com/otykier/TabularEditor/releases/latest)
 
 ## Prerequisites
 Tabular Editor runs on Windows 7, Windows 8, Windows 10, Windows Server 2016 and Windows Server 2019.
