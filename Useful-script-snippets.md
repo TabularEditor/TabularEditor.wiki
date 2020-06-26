@@ -540,6 +540,35 @@ tsv.Output();
 ```
 ***
 
+### Setting up Aggregations (Power BI Dataset only)
+As of [Tabular Editor 2.11.3](https://github.com/otykier/TabularEditor/releases/tag/2.11.3), you can now set the `AlternateOf` property on a column, enabling you to define aggregation tables on your model. This feature is enabled for Power BI Datasets (Compatibility Level 1460 or higher) through the Power BI Service XMLA endpoint.
+
+Instead of manually mapping this property on every single column on the aggregation table, you can use the following script.
+
+```csharp
+// Select two tables in the tree. The aggregation table is assumed to be the one with fewest columns.
+// This script will set up the AlternateOf property on all columns on the aggregation table. Agg table
+// columns must have the same name as the base table columns.
+var aggTable = Selected.Tables.OrderBy(t => t.Columns.Count).First();
+var baseTable = Selected.Tables.OrderByDescending(t => t.Columns.Count).First();
+
+foreach(var col in aggTable.Columns)
+{
+    // The script will set the summarization type to "Group By", unless the column uses data type decimal/double:
+    var summarization = SummarizationType.GroupBy;
+    if(col.DataType == DataType.Double || col.DataType == DataType.Decimal)
+        summarization = SummarizationType.Sum;
+    
+    col.AddAlternateOf(baseTable.Columns[col.Name], summarization);
+}
+```
+
+After running the script, you should see that the `AlternateOf` property has been assigned on all columns on your agg table (see screenshot below). Keep in mind, that the base table partition must use DirectQuery for aggregations to work.
+
+![image](https://user-images.githubusercontent.com/8976200/85851134-6ed70800-b7ae-11ea-82eb-37fcaa2ca9c4.png)
+
+***
+
 ### Small but useful scripts 
 ```csharp
 //These scripts were provided by Matt Allington
