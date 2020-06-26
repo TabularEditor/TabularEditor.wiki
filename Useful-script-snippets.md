@@ -544,12 +544,18 @@ tsv.Output();
 ### Setting up Aggregations (Power BI Dataset only)
 As of [Tabular Editor 2.11.3](https://github.com/otykier/TabularEditor/releases/tag/2.11.3), you can now set the `AlternateOf` property on a column, enabling you to define aggregation tables on your model. This feature is enabled for Power BI Datasets (Compatibility Level 1460 or higher) through the Power BI Service XMLA endpoint.
 
-Instead of manually mapping this property on every single column on the aggregation table, you can use the following script.
+Select a range of columns and run the following script to initiate the `AlternateOf` property on them:
 
 ```csharp
-// Select two tables in the tree. The aggregation table is assumed to be the one with fewest columns.
-// This script will set up the AlternateOf property on all columns on the aggregation table. Agg table
-// columns must have the same name as the base table columns.
+foreach(var col in Selected.Columns) col.AddAlternateOf();
+```
+
+Work your way through the columns one by one, to map them to the base column and set the summarization accordingly (Sum/Min/Max/GroupBy). Alternatively, if you want to automate this process, and your aggregation table columns have identical names as the base table columns, you can use the following script, which will map the columns for you:
+
+```csharp
+// Select two tables in the tree (ctrl+click). The aggregation table is assumed to be the one with fewest columns.
+// This script will set up the AlternateOf property on all columns on the aggregation table. Agg table columns must
+// have the same name as the base table columns for this script to work.
 var aggTable = Selected.Tables.OrderBy(t => t.Columns.Count).First();
 var baseTable = Selected.Tables.OrderByDescending(t => t.Columns.Count).First();
 
