@@ -17,6 +17,7 @@ If you want to explore other scripts or want to contribute your own, please go t
 * [Create DumpFilters measure](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#create-dumpfilters-measure)
 * [CamelCase to ProperCase](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#camelcase-to-proper-case)
 * [Export dependencies between tables and measures](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#exporting-dependencies-between-tables-and-measures)
+* [Setting up aggregations](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#setting-up-aggregations-power-bi-dataset-only)
 * [Small but useful scripts](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#Small-but-useful-scripts )
 
 ***
