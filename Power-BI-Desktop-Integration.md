@@ -1,0 +1,1 @@
+As of July 2020, Power BI Desktop officially supports Tabular Editor for certain modelling operations when working with Imported or DirectQuery data.
