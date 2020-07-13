@@ -1,4 +1,4 @@
-As of July 2020, Power BI Desktop officially supports Tabular Editor for certain modelling operations when working with Imported or DirectQuery data.
+As of July 2020, [Power BI Desktop adds support for External Tools](https://docs.microsoft.com/da-dk/power-bi/create-reports/desktop-external-tools). This allows Tabular Editor to perform certain modelling operations when working with Imported or DirectQuery data in Desktop.
 
 ![image](https://user-images.githubusercontent.com/8976200/87296924-dcea3180-c507-11ea-9cf9-2f647d26a2a9.png)
 
