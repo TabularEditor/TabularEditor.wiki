@@ -3,6 +3,7 @@
 ## Introduction
 * [Home](https://github.com/otykier/TabularEditor/wiki)
 * [Getting Started](https://github.com/otykier/TabularEditor/wiki/Getting-Started)
+* [Power BI Desktop Integration](https://github.com/otykier/TabularEditor/wiki/Power-BI-Desktop-Integration)
 * [Importing Tables](https://github.com/otykier/TabularEditor/wiki/Importing-Tables)
 * [Video Tutorials](https://github.com/otykier/TabularEditor/wiki/Training-Webinar-for-Tabular-Editor)
 * [FAQ](https://github.com/otykier/TabularEditor/wiki/FAQ)
