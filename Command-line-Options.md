@@ -9,20 +9,19 @@ start /wait TabularEditor.exe /?
 ```
 Output:
 ```
-Tabular Editor 2.9.X (build 2.9.X.X)
+Tabular Editor 2.12.0 (build 2.12.7541.25787)
 --------------------------------
-
 Usage:
 
 TABULAREDITOR ( file | server database ) [-S script] [-SC] [(-B | -F) output [id]] [-A [rulefile]] [-V]
-    [-D server database [-L user pass] [-O [-C [plch1 value1 [plch2 value2 [...]]]] [-P] [-R [-M]]]
-        [-W] [-E] [-X xmla_script]]
+    [-D [server database [-L user pass] [-O [-C [plch1 value1 [plch2 value2 [...]]]] [-P] [-R [-M]]]
+        [-X xmla_script]] [-W] [-E]] [-N resultsfile]
 
 file                Full path of the Model.bim file or database.json model folder to load.
 server              Server\instance name or connection string from which to load the model
 database            Database ID of the model to load
 -S / -SCRIPT        Execute the specified script on the model after loading.
-  script              Full path of a file containing a C# script to execute.
+  script              Full path of a file containing a C# script to execute or an inline script.
 -SC / -SCHEMACHECK  Attempts to connect to all Provider Data Sources in order to detect table schema
                     changes. Outputs...
                       ...warnings for mismatched data types and unmapped source columns
@@ -39,6 +38,8 @@ database            Database ID of the model to load
                       specified, model is not analyzed against local user/local machine rules,
                       but rules defined within the model are still applied.
 -D / -DEPLOY        Command-line deployment
+                      If no additional parameters are specified, this switch will save model metadata
+                      back to the source (file or database).
   server              Name of server to deploy to or connection string to Analysis Services.
   database            ID of the database to deploy (create/overwrite).
   -L / -LOGIN         Disables integrated security when connecting to the server. Specify:
@@ -53,11 +54,13 @@ database            Database ID of the model to load
     -P / -PARTITIONS    Deploy (overwrite) existing table partitions in the model.
     -R / -ROLES         Deploy roles.
       -M / -MEMBERS       Deploy role members.
-  -W / -WARN          Outputs information about unprocessed objects as warnings.
-  -E / -ERR           Returns a non-zero exit code if Analysis Services returns any error messages
-                      after deployment.
-  -X / -XMLA          No deployment. Generate XMLA/TMSL script for later deployment instead.
-    xmla_script         File name of the new XMLA/TMSL script output.
+  -X / -XMLA        No deployment. Generate XMLA/TMSL script for later deployment instead.
+    xmla_script       File name of the new XMLA/TMSL script output.
+  -W / -WARN        Outputs information about unprocessed objects as warnings.
+  -E / -ERR         Returns a non-zero exit code if Analysis Services returns any error messages after
+                      the metadata was deployed / updated.
+-T / -TRX         Produces a VSTEST (trx) file with details on the execution.
+  resultsfile       File name of the VSTEST XML file.
 ```
 
 ## Connecting to Azure Analysis Services
