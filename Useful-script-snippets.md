@@ -606,3 +606,11 @@ var tmsl = "{ \"refresh\": { \"type\": \"%type%\", \"objects\": [ { \"database\"
 
 ExecuteCommand(tmsl);
 ```
+
+You can also use the `Output` helper method to visualize the result of a DAX expression returned from `EvaluateDax` directly:
+
+```csharp
+EvaluateDax("1 + 2").Output(); // An integer
+EvaluateDax("\"Hello from AS\"").Output(); // A string
+EvaluateDax("{ (1, 2, 3) }").Output(); // A table
+```
