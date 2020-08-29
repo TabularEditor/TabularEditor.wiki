@@ -14,6 +14,8 @@ In general, though, it is recommended to always use a Legacy connection for the 
 * Any relational OLEDB data source
 * Any relational ODBC source
 
+For authentication using Azure Active Directory with MFA, please see here.
+
 ### Importing Tables
 
 If you already have a Legacy Data Source in your model, you can right click it, and choose "Import Tables...". Tabular Editor will attempt to connect using the data provider and credentials specified in the Data Source. If succesful, you should get a list of all the databases, tables and views accessible through the Data Source:
@@ -84,6 +86,24 @@ As of Tabular Editor 2.9.8, you can exclude objects from schema checks / metadat
 - `TabularEditor_IgnoreMissingSourceColumn`: Tabular Editor will ignore an apparently missing source column for this specific column.
 
 The flags impact schema checking through both the UI and the CLI.
+
+### Azure Active Directory with MFA
+
+If you want to import tables from an Azure SQL Database or Azure Synapse SQL pool, you will likely need Azure Active Directory multi-factor authentication. Unfortunately, this is not supported by the SQL Native Client provider used in .NET Framework. Instead, use the MSOLEDBSQL provider (which also has the benefit that it is generally faster than the native client, when Analysis Services reads data from the table). Here are step by step instructions to set this up:
+
+1. Create a new legacy data source and add it to your model. Model > New Data Source (Legacy)
+2. Specify `System.Data.OleDb` as the Provider property and use a connection string that looks as follows, substituting the correct server, database and user names:
+
+#### For Synapse SQL pools:
+```
+Provider=MSOLEDBSQL;Data Source=<synapse workspace name>-ondemand.sql.azuresynapse.net;User ID=daniel@adventureworks.com;Initial Catalog=<database name>;Authentication=ActiveDirectoryInteractive
+```
+#### For Azure SQL databases:
+```
+Provider=MSOLEDBSQL;Data Source=<sql server name>.database.windows.net;User ID=daniel@adventureworks.com;Initial Catalog=<database name>;Authentication=ActiveDirectoryInteractive
+```
+
+3. To import tables from this source, right-click on the data source and choose "Import Tables...", the Import Table Wizard UI should appear showing a list of tables/views from the source. Note, that for Synapse SQL pools, you may have to specify "TOP (without NOLOCK)" as a row clause, in order for the data preview to work.
 
 ### Manually importing schema/metadata
 
