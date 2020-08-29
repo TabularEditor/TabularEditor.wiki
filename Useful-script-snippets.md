@@ -642,4 +642,4 @@ EvaluateDax(dax).Output();
 
 ![image](https://user-images.githubusercontent.com/8976200/91638389-9b5a0b00-ea0f-11ea-819f-d3eee3ddfa71.png)
 
-Not bad for a flashy JSON editor, huh?
+If you come up with some valuable scripts on your own, please consider sharing them in the [community scripts repository](https://github.com/TabularEditor/Scripts). Thanks!
