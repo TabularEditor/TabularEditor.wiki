@@ -614,3 +614,32 @@ EvaluateDax("1 + 2").Output(); // An integer
 EvaluateDax("\"Hello from AS\"").Output(); // A string
 EvaluateDax("{ (1, 2, 3) }").Output(); // A table
 ```
+
+![image](https://user-images.githubusercontent.com/8976200/91638299-bbd59580-ea0e-11ea-882b-55bff73c30fb.png)
+
+...or, if you want to return the value of the currently selected measure:
+
+```csharp
+EvaluateDax(Selected.Measure.DaxObjectFullName).Output();
+```
+
+![image](https://user-images.githubusercontent.com/8976200/91638367-6f3e8a00-ea0f-11ea-90cd-7d2e4cff6e31.png)
+
+And here's a more advanced example that allows you to select and evaluate multiple measures at once:
+
+```csharp
+var dax = "ROW(" + string.Join(",", Selected.Measures.Select(m => "\"" + m.Name + "\", " + m.DaxObjectFullName).ToArray()) + ")";
+EvaluateDax(dax).Output();
+```
+![image](https://user-images.githubusercontent.com/8976200/91638356-546c1580-ea0f-11ea-8302-3e40829e00dd.png)
+
+If you're really advanced, you could use SUMMARIZECOLUMNS or some other DAX function to visualize the selected measure sliced by some column:
+
+```csharp
+var dax = "SUMMARIZECOLUMNS('Product'[Color], " + string.Join(",", Selected.Measures.Select(m => "\"" + m.Name + "\", " + m.DaxObjectFullName).ToArray()) + ")";
+EvaluateDax(dax).Output();
+```
+
+![image](https://user-images.githubusercontent.com/8976200/91638389-9b5a0b00-ea0f-11ea-819f-d3eee3ddfa71.png)
+
+Not bad for a flashy JSON editor, huh?
