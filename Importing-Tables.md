@@ -89,7 +89,7 @@ The flags impact schema checking through both the UI and the CLI.
 
 ### Azure Active Directory with MFA
 
-If you want to import tables from an Azure SQL Database or Azure Synapse SQL pool, you will likely need Azure Active Directory multi-factor authentication. Unfortunately, this is not supported by the SQL Native Client provider used in .NET Framework. Instead, use the MSOLEDBSQL provider (which also has the benefit that it is generally faster than the native client, when Analysis Services reads data from the table). Here are step by step instructions to set this up:
+If you want to import tables from an Azure SQL Database or Azure Synapse SQL pool, you will likely need Azure Active Directory multi-factor authentication. Unfortunately, this is not supported by the SQL Native Client provider used in .NET Framework. Instead, use the MSOLEDBSQL provider (which also has the benefit that it is generally faster than the native client, when Analysis Services reads data from the table). Make sure you have the [latest version](https://www.microsoft.com/en-us/download/details.aspx?id=56730&WT.mc_id=rss_alldownloads_all) of this driver installed, to make this work on your local machine. Here are step by step instructions to set this up:
 
 1. Create a new legacy data source and add it to your model. Model > New Data Source (Legacy)
 2. Specify `System.Data.OleDb` as the Provider property and use a connection string that looks as follows, substituting the correct server, database and user names:
