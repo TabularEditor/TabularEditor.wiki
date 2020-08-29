@@ -578,7 +578,31 @@ After running the script, you should see that the `AlternateOf` property has bee
 
 ### Querying Analysis Services
 
-As of version [2.12.1](), Tabular Editor now provides a number of helper methods for executing DAX queries and evaluating DAX expressions against your model. These methods work only when model metadata have been loaded directly from an instance of Analysis Services, such as when using the "File > Open > From DB..." option, or when using the Power BI external tools integration of Tabular Editor.
+As of version [2.12.1](https://github.com/otykier/TabularEditor/releases/tag/2.12.1), Tabular Editor now provides a number of helper methods for executing DAX queries and evaluating DAX expressions against your model. These methods work only when model metadata have been loaded directly from an instance of Analysis Services, such as when using the "File > Open > From DB..." option, or when using the Power BI external tools integration of Tabular Editor.
 
 The following methods are available:
 
+| Method | Description |
+| ------ | ----------- |
+| `void ExecuteCommand(string tmsl)` | This methods lets passes the specified TMSL script to the connected instance of Analysis Services. This is useful when you want to refresh data in a table on the AS instance. Note that if you use TMSL to script metadata changes to your model, your local model metadata will become out-of-sync with the metadata on the AS instance, and you may receive a version conflict warning the next time you try to save the model metadata. |
+| `IDataReader ExecuteReader(string dax)` | Executes the specified DAX *query* against the connected AS database and returns the resulting [AmoDataReader](https://docs.microsoft.com/en-us/dotnet/api/microsoft.analysisservices.amodatareader?view=analysisservices-dotnet) object. Note that you can not have multiple open data readers at once. Tabular Editor will automatically close them in case you forget to explicitly close or dispose the reader. |
+| `DataTable ExecuteDax(string dax)` | Executes the specified DAX *query* against the connected AS database and returns a [DataTable](https://docs.microsoft.com/en-us/dotnet/api/system.data.datatable?view=netframework-4.6) containing the data returned from the query. This assumes that only a single `EVALUATE` statement is used in the DAX query. Returning very large data tables is not recommended as they may cause out-of-memory or other stability errors. |
+| `object EvaluateDax(string dax)` | Executes the specified DAX *expression* against the connected AS database and returns an object representing the result. If the DAX expression is scalar, an object of the relevant type is returned (string, long, decimal, double, DateTime). If the DAX expression is table-valued, a DataTable is returned. |
+
+The methods are scoped to the `Model.Database` object, but they can also be executed directly without any prefix.
+
+Darren Gosbell presents an interesting use-case of generating data-driven measures using the `ExecuteDax` method [here](https://darren.gosbell.com/2020/08/the-best-way-to-generate-data-driven-measures-in-power-bi-using-tabular-editor/).
+
+Another option is to create a reusable script for refreshing a table. For example, to perform a recalculation, use this:
+
+```csharp
+var type = "calculate";
+var database = Model.Database.Name;
+var table = Selected.Table.Name;
+var tmsl = "{ \"refresh\": { \"type\": \"%type%\", \"objects\": [ { \"database\": \"%db%\", \"table\": \"%table%\" } ] } }"
+    .Replace("%type%", type)
+    .Replace("%db%", database)
+    .Replace("%table%", table);
+
+ExecuteCommand(tmsl);
+```
