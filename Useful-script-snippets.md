@@ -18,7 +18,7 @@ If you want to explore other scripts or want to contribute your own, please go t
 * [CamelCase to ProperCase](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#camelcase-to-proper-case)
 * [Export dependencies between tables and measures](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#exporting-dependencies-between-tables-and-measures)
 * [Setting up aggregations](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#setting-up-aggregations-power-bi-dataset-only)
-* [Small but useful scripts](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#Small-but-useful-scripts )
+* [Querying Analysis Services](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#querying-analysis-services)
 
 ***
 
@@ -576,46 +576,9 @@ After running the script, you should see that the `AlternateOf` property has bee
 
 ***
 
-### Small but useful scripts 
-```csharp
-//These scripts were provided by Matt Allington
+### Querying Analysis Services
 
-//Format All Measures
-foreach (var m in Model.AllMeasures)
-    {
-        m.Expression = FormatDax(m.Expression);
-        /* Cycle over all measures in model and format 
-        them all using DAX Formatter */
-    }
+As of version [2.12.1](), Tabular Editor now provides a number of helper methods for executing DAX queries and evaluating DAX expressions against your model. These methods work only when model metadata have been loaded directly from an instance of Analysis Services, such as when using the "File > Open > From DB..." option, or when using the Power BI external tools integration of Tabular Editor.
 
-//Move all columns to display folder
-foreach (var c in Model.AllColumns)
-    {
-        c.DisplayFolder = "_Columns";
-        //move all columns into a display folder.  
-        //read why at https://exceleratorbi.com.au/column-sub-folders-better-than-measure-sub-folders/
-    }
+The following methods are available:
 
-// Hide all columns on many side of a join
-foreach (var r in Model.Relationships)
-       // hides all columns on the many side of all joins
-       // make sure you have turned off Auto Calendar Table
-       // Table before using this 
-    { 
-      var c = r.FromColumn.Name;
-      var t = r.FromTable.Name;
-      Model.Tables[t].Columns[c].IsHidden = true;
-    }
-
-
-// Replace Text Strings that appear in many measures
-var FromString = "CALCULATE(SUM(Sales[ExtendedAmount])";
-var ToString = "CALCULATE([Total Sales]";
-
-foreach (var m in Model.AllMeasures)
-    {
-        m.Expression = m.Expression.Replace(FromString,ToString);
-        /* Cycle over all measures in model and replaces the 
-           FromString with the ToString */
-    }
-```
