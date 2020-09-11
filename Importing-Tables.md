@@ -1,7 +1,9 @@
 In this article:
 
-- Importing tables
-- 
+- [Importing tables](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#importing-tables)
+- [Refreshing table metadata](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#refreshing-table-metadata)
+- [Azure Active Directory with MFA](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#azure-active-directory-with-mfa)
+- [Manually importing schema metadata](https://github.com/otykier/TabularEditor/wiki/Importing-Tables#manually-importing-schemametadata)
 
 ## Importing Tables
 
@@ -68,7 +70,7 @@ Changes are detected based on the "Source Column" and "Data Type" properties of 
 
 This mechanism (as well as the Import Table UI) uses the FormatOnly-flag, when querying the metadata from the source. This means that you can have table partitions that use Stored Procedures. The FormatOnly-flag ensures that the Stored Proc is never executed directly. Instead, static analysis is performed by the server, in order to return only metadata describing the result set that would be returned from the Stored Proc upon execution. Depending on your RDBMS, there may be some limitations of the FormatOnly-flag when used with Stored Procedures. For more information on this topic when using SQL Server as a data source, please see [this article](https://docs.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-describe-first-result-set-transact-sql?view=sql-server-2017#remarks).
 
-## CLI support
+### CLI support
 
 You can perform a schema check at the model level from the command line by using the `-SC` flag. Note that the schema check, when executed through the CLI, will only report mapping issues. It will not make any changes to your model. This is useful if you're using Tabular Editor within CI/CD pipelines, as mapping issues could potentially cause problems after deploying your model to a test/production environment.
 
