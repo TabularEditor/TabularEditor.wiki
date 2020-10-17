@@ -469,7 +469,7 @@ Selected.Table.AddMeasure("DumpFilters", dax);
 
 ### CamelCase to Proper Case
 
-A common naming scheme for columns and tables on a relation database, is CamelCase. That is, names do not contain any spaces and individual words start with a capital letter. In a Tabular model, tables and columns that are not hidden, will be visible to business users, and so it would often be preferable to use a "prettier" naming scheme. The following script will convert CamelCased names to ProperCase. Sequences of uppercase letters are kept as-is (acronyms). For example, the script will convert the following:
+A common naming scheme for columns and tables on a relation database, is CamelCase. That is, names do not contain any spaces and individual words start with a capital letter. In a Tabular model, tables and columns that are not hidden, will be visible to business users, and so it would often be preferable to use a "prettier" naming scheme. The following script will convert CamelCased names to Proper Case. Sequences of uppercase letters are kept as-is (acronyms). For example, the script will convert the following:
 
 * `CustomerWorkZipcode` to `Customer Work Zipcode`
 * `CustomerAccountID` to `Customer Account ID`
