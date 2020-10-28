@@ -676,7 +676,8 @@ var password = ""; // Leave blank when using ActiveDirectoryInteractive authenti
 
 // To extract server-, database-, schema- and table-names from the M
 // expression, we assume that these are the first 4 qouted strings
-// encountered (in order) within the M expression:
+// encountered (in order) within the M expression, ignoring strings
+// where a hashtag is encountered before the quote:
 var split = new Func<string, List<string>>(m => { 
     var result = new List<string>();
     var i = 0;
@@ -733,7 +734,8 @@ var password = Environment.GetEnvironmentVariable("SQLUserPassword");
 
 // To extract server-, database-, schema- and table-names from the M
 // expression, we assume that these are the first 4 qouted strings
-// encountered (in order) within the M expression:
+// encountered (in order) within the M expression, ignoring strings
+// where a hashtag is encountered before the quote:
 var split = new Func<string, List<string>>(m => { 
     var result = new List<string>();
     var i = 0;
