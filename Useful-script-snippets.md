@@ -647,3 +647,125 @@ Remember you can save these scripts as Custom Actions by clicking the "+" icon j
 ![image](https://user-images.githubusercontent.com/8976200/91638790-305e0380-ea12-11ea-9d84-313f4388496f.png)
 
 If you come up with some other interesting uses of these methods, please consider sharing them in the [community scripts repository](https://github.com/TabularEditor/Scripts). Thanks!
+
+***
+
+### Replace Power Query data sources and partitions with Legacy
+
+If you are working with a Power BI-based model that uses Power Query (M) expressions for partitions against a SQL Server-based data source, you will unfortunately not be able to use Tabular Editor's Data Import wizard or perform a schema check (i.e. comparing imported columns with columns in the data source).
+
+To solve this issue, you can run the following script on your model, to replace the power query partitions with corresponding native SQL query partitions, and to create a legacy (provider) data source on the model, which will work with Tabular Editor's Import Data wizard:
+
+There are two versions of the script: The first one uses the MSOLEDBSQL provider for the created legacy data source, and hardcoded credentials. This is useful for local development. The second one uses the SQLNCLI provider, which is available on Microsoft-hosted build agents on Azure DevOps, and reads credentials and server/database names from environment variables, making the script useful for integration in Azure Pipeliens.
+
+MSOLEDBSQL version, which reads connection information from M partitions and prompts for user name and password through Azure AD:
+```csharp
+#r "Microsoft.VisualBasic"
+
+// This script replaces all Power Query partitions on this model with a
+// legacy partition using the provided connection string with INTERACTIVE
+// AAD authentication. The script assumes that all Power Query partitions
+// load data from the same SQL Server-based data source.
+
+// Provide the following information:
+var authMode = "ActiveDirectoryInteractive";
+var userId = Microsoft.VisualBasic.Interaction.InputBox("Type your AAD user name", "User name", "name@domain.com", 0, 0);
+if(userId == "") return;
+var password = ""; // Leave blank when using ActiveDirectoryInteractive authentication
+
+// To extract server-, database-, schema- and table-names from the M
+// expression, we assume that these are the first 4 qouted strings
+// encountered (in order) within the M expression:
+var split = new Func<string, List<string>>(m => { 
+    var result = new List<string>();
+    var i = 0;
+    foreach(var s in m.Split('"')) {
+        if(s.EndsWith("#") && i % 2 == 0) i = -2;
+        if(i >= 0 && i % 2 == 1) result.Add(s);
+        i++;
+    }
+    return result;
+});
+var GetServer = new Func<string, string>(m => split(m)[0]);
+var GetDatabase = new Func<string, string>(m => split(m)[1]);
+var GetSchema = new Func<string, string>(m => split(m)[2]);
+var GetTable = new Func<string, string>(m => split(m)[3]);
+
+var server = GetServer(Model.AllPartitions.OfType<MPartition>().First().Expression);
+var database = GetDatabase(Model.AllPartitions.OfType<MPartition>().First().Expression);
+
+// Add a legacy data source to the model:
+var ds = Model.AddDataSource("AzureSQL");
+ds.Provider = "System.Data.OleDb";
+ds.ConnectionString = string.Format(
+    "Provider=MSOLEDBSQL;Data Source={0};Initial Catalog={1};Authentication={2};User ID={3};Password={4}",
+    server,
+    database,
+    authMode,
+    userId,
+    password);
+
+// Remove Power Query partitions from all tables and replace them with a single Legacy partition:
+foreach(var t in Model.Tables)
+{
+    var mPartitions = t.Partitions.OfType<MPartition>();
+    if(!mPartitions.Any()) continue;
+    var schema = GetSchema(mPartitions.First().Expression);
+    var table = GetTable(mPartitions.First().Expression);
+    t.AddPartition(t.Name, string.Format("SELECT * FROM [{0}].[{1}]", schema, table));
+    foreach(var p in mPartitions.ToList()) p.Delete();
+}
+```
+
+SQLNCLI version reading connection info from environment variables:
+```csharp
+// This script replaces all Power Query partitions on this model with a
+// legacy partition, reading the SQL server name, database name, user name
+// and password from corresponding environment variables. The script assumes
+// that all Power Query partitions load data from the same SQL Server-based
+// data source.
+
+var server = Environment.GetEnvironmentVariable("SQLServerName");
+var database = Environment.GetEnvironmentVariable("SQLDatabaseName");
+var userId = Environment.GetEnvironmentVariable("SQLUserName");
+var password = Environment.GetEnvironmentVariable("SQLUserPassword");
+
+// To extract server-, database-, schema- and table-names from the M
+// expression, we assume that these are the first 4 qouted strings
+// encountered (in order) within the M expression:
+var split = new Func<string, List<string>>(m => { 
+    var result = new List<string>();
+    var i = 0;
+    foreach(var s in m.Split('"')) {
+        if(s.EndsWith("#") && i % 2 == 0) i = -2;
+        if(i >= 0 && i % 2 == 1) result.Add(s);
+        i++;
+    }
+    return result;
+});
+var GetServer = new Func<string, string>(m => split(m)[0]);
+var GetDatabase = new Func<string, string>(m => split(m)[1]);
+var GetSchema = new Func<string, string>(m => split(m)[2]);
+var GetTable = new Func<string, string>(m => split(m)[3]);
+
+// Add a legacy data source to the model:
+var ds = Model.AddDataSource("AzureSQL");
+ds.Provider = "System.Data.SqlClient";
+ds.ConnectionString = string.Format(
+    "Server={0};Initial Catalog={1};Persist Security Info=False;User ID={2};Password={3}",
+    server,
+    database,
+    userId,
+    password);
+
+// Remove Power Query partitions from all tables and replace them with a single Legacy partition:
+foreach(var t in Model.Tables)
+{
+    var mPartitions = t.Partitions.OfType<MPartition>();
+    if(!mPartitions.Any()) continue;
+    var schema = GetSchema(mPartitions.First().Expression);
+    var table = GetTable(mPartitions.First().Expression);
+    t.AddPartition(t.Name, string.Format("SELECT * FROM [{0}].[{1}]", schema, table));
+    foreach(var p in mPartitions.ToList()) p.Delete();
+}
+```
