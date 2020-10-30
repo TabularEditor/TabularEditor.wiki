@@ -651,6 +651,57 @@ If you come up with some other interesting uses of these methods, please conside
 
 ***
 
+### Replace Power Query server and database names
+
+Power BI Dataset that import data from SQL Server-based datasources, often contain M expressions that look like the following. Tabular Editor does unfortunately not have any mechanism for "parsing" such an expression, but if we wanted to replace the server and database names in this expression with something else, without knowing the original values, we can exploit the fact that the values are enclosed in double quotes:
+
+```M
+let
+    Source = Sql.Databases("devsql.database.windows.net"),
+    AdventureWorksDW2017 = Source{[Name="AdventureWorks"]}[Data],
+    dbo_DimProduct = AdventureWorksDW2017{[Schema="dbo",Item="DimProduct"]}[Data]
+in
+    dbo_DimProduct
+```
+
+The following script will replace the first occurrence of a value in double quotes with a server name, and the second occurrence of a value in double quotes with a database name. Both replacement values are read from environment variables:
+
+```csharp
+// This script is used to replace the server and database names across
+// all power query partitions, with the ones provided through environment
+// variables:
+var server = "\"" + Environment.GetEnvironmentVariable("SQLServerName") + "\"";
+var database = "\"" + Environment.GetEnvironmentVariable("SQLDatabaseName") + "\"";
+
+// This function will extract all quoted values from the M expression, returning a list of strings
+// with the values extracted (in order), but ignoring any quoted values where a hashtag (#) precedes
+// the quotation mark:
+var split = new Func<string, List<string>>(m => { 
+    var result = new List<string>();
+    var i = 0;
+    foreach(var s in m.Split('"')) {
+        if(s.EndsWith("#") && i % 2 == 0) i = -2;
+        if(i >= 0 && i % 2 == 1) result.Add(s);
+        i++;
+    }
+    return result;
+});
+var GetServer = new Func<string, string>(m => split(m)[0]);    // Server name is usually the 1st encountered string
+var GetDatabase = new Func<string, string>(m => split(m)[1]);  // Database name is usually the 2nd encountered string
+
+// Loop through all partitions on the model, replacing the server and database names from the partitions
+// with the ones specified in environment variables:
+foreach(var p in Model.Partitions.OfType<MPartition>())
+{
+    var oldServer = "\"" + GetServer(p.Expression) + "\"";
+    var oldDatabase = "\"" + GetDatabase(p.Expression) + "\"";
+    p.Expression = p.Expression.Replace(oldServer, server).Replace(oldDatabase, database);
+}
+```
+
+
+***
+
 ### Replace Power Query data sources and partitions with Legacy
 
 If you are working with a Power BI-based model that uses Power Query (M) expressions for partitions against a SQL Server-based data source, you will unfortunately not be able to use Tabular Editor's Data Import wizard or perform a schema check (i.e. comparing imported columns with columns in the data source).
@@ -674,10 +725,9 @@ var userId = Microsoft.VisualBasic.Interaction.InputBox("Type your AAD user name
 if(userId == "") return;
 var password = ""; // Leave blank when using ActiveDirectoryInteractive authentication
 
-// To extract server-, database-, schema- and table-names from the M
-// expression, we assume that these are the first 4 qouted strings
-// encountered (in order) within the M expression, ignoring strings
-// where a hashtag is encountered before the quote:
+// This function will extract all quoted values from the M expression, returning a list of strings
+// with the values extracted (in order), but ignoring any quoted values where a hashtag (#) precedes
+// the quotation mark:
 var split = new Func<string, List<string>>(m => { 
     var result = new List<string>();
     var i = 0;
@@ -688,10 +738,10 @@ var split = new Func<string, List<string>>(m => {
     }
     return result;
 });
-var GetServer = new Func<string, string>(m => split(m)[0]);
-var GetDatabase = new Func<string, string>(m => split(m)[1]);
-var GetSchema = new Func<string, string>(m => split(m)[2]);
-var GetTable = new Func<string, string>(m => split(m)[3]);
+var GetServer = new Func<string, string>(m => split(m)[0]);    // Server name is usually the 1st encountered string
+var GetDatabase = new Func<string, string>(m => split(m)[1]);  // Database name is usually the 2nd encountered string
+var GetSchema = new Func<string, string>(m => split(m)[2]);    // Schema name is usually the 3rd encountered string
+var GetTable = new Func<string, string>(m => split(m)[3]);     // Table name is usually the 4th encountered string
 
 var server = GetServer(Model.AllPartitions.OfType<MPartition>().First().Expression);
 var database = GetDatabase(Model.AllPartitions.OfType<MPartition>().First().Expression);
@@ -732,10 +782,9 @@ var database = Environment.GetEnvironmentVariable("SQLDatabaseName");
 var userId = Environment.GetEnvironmentVariable("SQLUserName");
 var password = Environment.GetEnvironmentVariable("SQLUserPassword");
 
-// To extract server-, database-, schema- and table-names from the M
-// expression, we assume that these are the first 4 qouted strings
-// encountered (in order) within the M expression, ignoring strings
-// where a hashtag is encountered before the quote:
+// This function will extract all quoted values from the M expression, returning a list of strings
+// with the values extracted (in order), but ignoring any quoted values where a hashtag (#) precedes
+// the quotation mark:
 var split = new Func<string, List<string>>(m => { 
     var result = new List<string>();
     var i = 0;
@@ -746,10 +795,10 @@ var split = new Func<string, List<string>>(m => {
     }
     return result;
 });
-var GetServer = new Func<string, string>(m => split(m)[0]);
-var GetDatabase = new Func<string, string>(m => split(m)[1]);
-var GetSchema = new Func<string, string>(m => split(m)[2]);
-var GetTable = new Func<string, string>(m => split(m)[3]);
+var GetServer = new Func<string, string>(m => split(m)[0]);    // Server name is usually the 1st encountered string
+var GetDatabase = new Func<string, string>(m => split(m)[1]);  // Database name is usually the 2nd encountered string
+var GetSchema = new Func<string, string>(m => split(m)[2]);    // Schema name is usually the 3rd encountered string
+var GetTable = new Func<string, string>(m => split(m)[3]);     // Table name is usually the 4th encountered string
 
 // Add a legacy data source to the model:
 var ds = Model.AddDataSource("AzureSQL");
