@@ -19,6 +19,7 @@ If you want to explore other scripts or want to contribute your own, please go t
 * [Export dependencies between tables and measures](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#exporting-dependencies-between-tables-and-measures)
 * [Setting up aggregations](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#setting-up-aggregations-power-bi-dataset-only)
 * [Querying Analysis Services](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#querying-analysis-services)
+* [Replace Power Query server and database names](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#replace-power-query-server-and-database-names)
 * [Replace Power Query data sources and partitions with legacy](https://github.com/otykier/TabularEditor/wiki/Useful-script-snippets#replace-power-query-data-sources-and-partitions-with-legacy)
 
 ***
