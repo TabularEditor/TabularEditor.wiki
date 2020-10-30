@@ -692,7 +692,7 @@ var GetDatabase = new Func<string, string>(m => split(m)[1]);  // Database name 
 
 // Loop through all partitions on the model, replacing the server and database names from the partitions
 // with the ones specified in environment variables:
-foreach(var p in Model.Partitions.OfType<MPartition>())
+foreach(var p in Model.AllPartitions.OfType<MPartition>())
 {
     var oldServer = "\"" + GetServer(p.Expression) + "\"";
     var oldDatabase = "\"" + GetDatabase(p.Expression) + "\"";
