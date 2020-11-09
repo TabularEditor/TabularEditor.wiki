@@ -9,7 +9,7 @@ start /wait TabularEditor.exe /?
 ```
 Output:
 ```
-Tabular Editor 2.12.0 (build 2.12.7541.25787)
+Tabular Editor 2.13.0 (build 2.12.7541.25787)
 --------------------------------
 Usage:
 
