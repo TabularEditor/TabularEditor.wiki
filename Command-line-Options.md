@@ -13,19 +13,25 @@ Tabular Editor 2.12.0 (build 2.12.7541.25787)
 --------------------------------
 Usage:
 
-TABULAREDITOR ( file | server database ) [-S script] [-SC] [(-B | -F) output [id]] [-A [rulefile]] [-V]
+TABULAREDITOR ( file | server database ) [-S script1 [script2] [...]]
+    [-SC] [-A [rules]] [(-B | -F) output [id]] [-V] [-T resultsfile]
     [-D [server database [-L user pass] [-O [-C [plch1 value1 [plch2 value2 [...]]]] [-P] [-R [-M]]]
-        [-X xmla_script]] [-W] [-E]] [-N resultsfile]
+        [-X xmla_script]] [-W] [-E]]
 
 file                Full path of the Model.bim file or database.json model folder to load.
 server              Server\instance name or connection string from which to load the model
 database            Database ID of the model to load
 -S / -SCRIPT        Execute the specified script on the model after loading.
-  script              Full path of a file containing a C# script to execute or an inline script.
+  scriptN             Full path of one or more files containing a C# script to execute or an inline
+                      script.
 -SC / -SCHEMACHECK  Attempts to connect to all Provider Data Sources in order to detect table schema
                     changes. Outputs...
                       ...warnings for mismatched data types and unmapped source columns
                       ...errors for unmapped model columns.
+-A / -ANALYZE       Runs Best Practice Analyzer and outputs the result to the console.
+  rules               Optional path of file or URL of additional BPA rules to be analyzed. If
+                      specified, model is not analyzed against local user/local machine rules,
+                      but rules defined within the model are still applied.
 -B / -BIM / -BUILD  Saves the model (after optional script execution) as a Model.bim file.
   output              Full path of the Model.bim file to save to.
   id                  Optional id/name to assign to the Database object when saving.
@@ -33,10 +39,8 @@ database            Database ID of the model to load
   output              Full path of the folder to save to. Folder is created if it does not exist.
   id                  Optional id/name to assign to the Database object when saving.
 -V / -VSTS          Output Visual Studio Team Services logging commands.
--A / -ANALYZE       Runs Best Practice Analyzer and outputs the result to the console.
-  rulefile            Optional path of file containing additional BPA rules to be analyzed. If
-                      specified, model is not analyzed against local user/local machine rules,
-                      but rules defined within the model are still applied.
+-T / -TRX         Produces a VSTEST (trx) file with details on the execution.
+  resultsfile       File name of the VSTEST XML file.
 -D / -DEPLOY        Command-line deployment
                       If no additional parameters are specified, this switch will save model metadata
                       back to the source (file or database).
@@ -59,8 +63,6 @@ database            Database ID of the model to load
   -W / -WARN        Outputs information about unprocessed objects as warnings.
   -E / -ERR         Returns a non-zero exit code if Analysis Services returns any error messages after
                       the metadata was deployed / updated.
--T / -TRX         Produces a VSTEST (trx) file with details on the execution.
-  resultsfile       File name of the VSTEST XML file.
 ```
 
 ## Connecting to Azure Analysis Services
