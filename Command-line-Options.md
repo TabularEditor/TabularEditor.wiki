@@ -4,9 +4,16 @@ Tabular Editor can be executed from the command-line to perform various tasks, w
 
 To view the command-line options available in Tabular Editor, run the following command:
 
+**Windows Command line:**
 ```shell
 start /wait TabularEditor.exe /?
 ```
+
+**PowerShell:**
+```powershell
+$p = Start-Process -filePath TabularEditor.exe -Wait -NoNewWindow -PassThru -ArgumentList "/?"
+```
+
 Output:
 ```
 Tabular Editor 2.13.0 (build 2.12.7541.25787)
@@ -68,8 +75,15 @@ database            Database ID of the model to load
 ## Connecting to Azure Analysis Services
 You can use any valid SSAS connection string in place of a server name in the command. The following command loads a model from Azure Analysis Services and saves it locally as a Model.bim file:
 
+**Windows Command Line:**
 ```shell
 start /wait TabularEditor.exe "Provider=MSOLAP;Data Source=asazure://northeurope.asazure.windows.net/MyAASServer;User ID=xxxx;Password=xxxx;Persist Security Info=True;Impersonation Level=Impersonate" MyModelDB -B "C:\Projects\FromAzure\Model.bim"
+```
+
+**PowerShell:**
+```powershell
+$p = Start-Process -filePath TabularEditor.exe -Wait -NoNewWindow -PassThru `
+       -ArgumentList "`"Provider=MSOLAP;Data Source=asazure://northeurope.asazure.windows.net/MyAASServer;User ID=xxxx;Password=xxxx;Persist Security Info=True;Impersonation Level=Impersonate`" MyModelDB -B C:\Projects\FromAzure\Model.bim"
 ```
 
 If you prefer to connect using a Service Principal (Application ID and Key) instead of Azure Active Directory authentication, you can use the following connection string:
@@ -81,8 +95,14 @@ Provider=MSOLAP;Data Source=asazure://northeurope.asazure.windows.net/MyAASServe
 ## Automating script changes
 If you have created a script inside Tabular Editor, and you want to apply this script to a Model.bim file prior to deployment, you can use the command-line option "-S" (Script):
 
+**Windows Command Line:**
 ```shell
 start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -S "C:\Projects\MyModel\MyScript.cs" -D localhost\tabular MyModel
+```
+
+**PowerShell:**
+$p = Start-Process -filePath TabularEditor.exe -Wait -NoNewWindow -PassThru `
+       -ArgumentList "`"C:\Projects\MyModel\Model.bim`" -S `"C:\Projects\MyModel\MyScript.cs`" -D `"localhost\tabular`" `"MyModel`""
 ```
 
 This command will load the Model.bim file in Tabular Editor, apply the specified script and deploy the modified model to the "localhost\tabular" server as a new database "MyModel". Use the "-O" (Overwrite) switch if you want to overwrite an existing database on the server with the same name.
@@ -112,8 +132,15 @@ foreach(var ds in Model.DataSources.OfType<ProviderDataSource>())
 
 We can instruct Tabular Editor to execute the script, and then perform placeholder swapping using the following command:
 
+**Windows Command Line:**
 ```shell
 start /wait TabularEditor.exe "Model.bim" -S "ClearConnectionStrings.cs" -D localhost\tabular MyModel -C "SQLDW" "Provider=SQLOLEDB.1;Data Source=sqldwprod;Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=DW"
+```
+
+**PowerShell:**
+```powershell
+$p = Start-Process -filePath TabularEditor.exe -Wait -NoNewWindow -PassThru `
+       -ArgumentList "Model.bim -S ClearConnectionStrings.cs -D localhost\tabular MyModel -C SQLDW `"Provider=SQLOLEDB.1;Data Source=sqldwprod;Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=DW`""
 ```
 
 The command above, will deploy the Model.bim file as a new SSAS database "MyModel" on the "localhost\tabular" SSAS instance. Before deployment, the script is used to replace all connection strings on provider (legacy) data sources, with the name of the data source, to be used as a placeholder. Assuming we only have a single data source called "SQLDW", the -C switch will then update the connection string, replacing "SQLDW" with the entire string specified.
@@ -128,7 +155,7 @@ When performing deployment through the command-line, information about unprocess
 `start /wait` is not necessary when executing TabularEditor.exe within a Command Line Task in an Azure DevOps pipeline. This is because the Command Line Task will not complete, until all threads spawned by the task have terminated. In other words, you need only use `start /wait` if you have additional commands following the call to TabularEditor.exe, and in this case, make sure to use `start /B /wait`. The `/B` switch is required in order for the output from TabularEditor.exe to be correctly piped back to the pipeline log.
 
 ```shell
-TabularEditor.exe "C:\Projects\MyModel\Model.bim" -D ssasserver databasename -O -C -P -V -E -W
+TabularEditor.exe "C:\Projects\My Model\Model.bim" -D ssasserver databasename -O -C -P -V -E -W
 ```
 
 Or with multiple commands:
@@ -145,6 +172,15 @@ The figure below shows what such a build looks like in Azure DevOps:
 If the deployment fails for any reason, Tabular Editor returns the "Failed" status to Azure DevOps, regardless of whether or not you are using the "-W" switch.
 
 For more information on Azure DevOps and Tabular Editor, [take a look at this blog series](https://tabulareditor.github.io/2019/02/20/DevOps1.html) (especially [chapter 3](https://tabulareditor.github.io/2019/10/08/DevOps3.html) and onward).
+
+### Azure DevOps PowerShell Task
+If you prefer to use a PowerShell task instead of a command line task, you must execute TabularEditor.exe using the `Start-Process` cmdlet, as demonstrated above. In addition, make sure to pass the process exit code as the exit parameter in your PowerShell script, so that errors occurring in Tabular Editor will cause the PowerShell task to fail:
+
+```powershell
+$p = Start-Process -filePath TabularEditor.exe -Wait -NoNewWindow -PassThru `
+       -argumentList "`"C:\Projects\My Model\Model.bim`" -D ssasserver databasename -O -C -P -V -E -W"
+exit $p.ExitCode
+```
 
 ## Running the Best Practice Analyzer
 
