@@ -101,6 +101,7 @@ start /wait TabularEditor.exe "C:\Projects\MyModel\Model.bim" -S "C:\Projects\My
 ```
 
 **PowerShell:**
+```powershell
 $p = Start-Process -filePath TabularEditor.exe -Wait -NoNewWindow -PassThru `
        -ArgumentList "`"C:\Projects\MyModel\Model.bim`" -S `"C:\Projects\MyModel\MyScript.cs`" -D `"localhost\tabular`" `"MyModel`""
 ```
