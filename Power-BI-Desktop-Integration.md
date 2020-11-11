@@ -1,1 +1,0 @@
-This page has moved to [docs.tabulareditor.com](https://docs.tabulareditor.com/en/latest/Power-BI-Desktop-Integration.html).
