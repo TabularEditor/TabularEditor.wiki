@@ -1,1 +1,1 @@
-This page has moved to [docs.tabulareditor.com](https://docs.tabulareditor.com/en/latest/index.html).
+This page has moved to [docs.tabulareditor.com](https://docs.tabulareditor.com/index.html).
